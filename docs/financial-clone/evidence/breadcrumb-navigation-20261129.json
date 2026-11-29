@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-29",
+  "scope": "Breadcrumb navigation and matching BreadcrumbList data; prepared locally, not published.",
+  "baseLocalCommit": "30716bde43e14747b5f3c37254e94d30fe84239e",
+  "changes": [
+    "Use a labelled navigation landmark, ordered list and nonlinked current-page name in the shared breadcrumb component.",
+    "Remove duplicate ancestors on all seven category pages and remove the false ancestor on the main directory.",
+    "Include current labels on About, Privacy, Financial disclaimer and Methodology.",
+    "Use Calculators consistently for the directory entry in visible navigation and BreadcrumbList data.",
+    "Share path data between calculator/category/Methodology breadcrumbs and their structured data.",
+    "Increase breadcrumb font to 14px, permit wrapping, and expose keyboard focus."
+  ],
+  "validation": {
+    "tests": {
+      "passed": 3990,
+      "failed": 0
+    },
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "seoBuild": {
+      "passed": true,
+      "configuration": "indexable-test-origin",
+      "pages": 505,
+      "guides": 167,
+      "internal_links_checked": 36898,
+      "calculator_state_links": 3195,
+      "max_contextual_depth": 3,
+      "redirect_rules": 212,
+      "curated_llms_links": 255,
+      "no_live_indexing_or_ranking_claim": true
+    },
+    "canonicalPages": 505,
+    "visibleBreadcrumbs": 504,
+    "breadcrumbSchemas": 500,
+    "breadcrumbIssues": [],
+    "unexpectedContentMetadataOrOtherSchemaChanges": [],
+    "sitemapUnchanged": true,
+    "browserCases": 39,
+    "browserErrors": [],
+    "keyboardFocus": {
+      "visible": true,
+      "outlineStyle": "solid",
+      "outlineWidth": "2px"
+    },
+    "keyboardNavigation": "Directory link opens /financial-calculator",
+    "worksWithoutJavaScript": true,
+    "visualReview": "320px category, Methodology, and long calculator title screenshots reviewed."
+  },
+  "limits": [
+    "About, Privacy, Financial disclaimer and embed resources retain their existing optional schema coverage.",
+    "No Google indexing or rich-result outcome is implied by these checks.",
+    "Content dates, calculator models, canonical URLs and sitemap dates remain unchanged."
+  ]
+}

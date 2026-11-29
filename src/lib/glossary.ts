@@ -1,4 +1,5 @@
 import mcaBackdoorTerms from './mca-backdoor-glossary.json';
+import { calculatorsBreadcrumb, breadcrumbSchema, type BreadcrumbItem } from './breadcrumbs';
 import roaAssumptionTerms from './roa-assumption-glossary.json';
 import rsuEsppTerms from './rsu-espp-glossary.json';
 import ladderIrmaaTerms from './ladder-irmaa-glossary.json';
@@ -68,11 +69,10 @@ export function glossarySchema(term?:GlossaryTerm,config:SiteConfig=siteConfig()
   const graph:Record<string,unknown>[]=[entity];
   if(url){
     graph.push({'@type':'WebPage','@id':url+'#page',url,name:term?.title??'Financial Glossary',mainEntity:{'@id':url+(term?'#term':'#terms')},inLanguage:'en'});
-    graph.push({'@type':'BreadcrumbList',itemListElement:[
-      {'@type':'ListItem',position:1,name:'Financial calculators',item:absoluteURL(directoryPath,config)},
-      {'@type':'ListItem',position:2,name:'Glossary',item:setURL},
-      ...(term?[{'@type':'ListItem',position:3,name:term.name,item:url}]:[]),
-    ]});
+    const breadcrumbItems: BreadcrumbItem[] = [calculatorsBreadcrumb,
+      {name:'Glossary',path:glossaryPath},
+      ...(term?[{name:term.name,path:glossaryTermPath(term.slug)}]:[])];
+    graph.push(breadcrumbSchema(breadcrumbItems,config)!);
   }
   return {'@context':'https://schema.org','@graph':graph};
 }

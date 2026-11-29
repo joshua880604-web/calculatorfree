@@ -8,9 +8,10 @@ import About from '@/components/About';
 import FinancialDisclaimer from '@/components/FinancialDisclaimer';
 
 import SiteLink from "@/components/SiteLink";
+import Breadcrumb from '@/components/Breadcrumb';
+import { calculatorBreadcrumbs, pageBreadcrumbs } from '@/lib/breadcrumbs';
 import {categoryPages,categoryPageBySlug} from '@/lib/category-pages';
 import CategoryLanding from '@/components/CategoryLanding';
-import {calculatorCategory,categoryHref} from '@/lib/calculator-categories';
 import {motherPageCopy} from "@/lib/mother-page-ui";
 import CalculatorDisclaimer from '@/components/CalculatorDisclaimer';
 import SearchTasks from "@/components/SearchTasks";
@@ -101,7 +102,6 @@ export default async function Page({
   if (c && !c.directory) {
     try { initialResult = runCalculation(c.id, c.modes[0].id, defaults(c.modes[0])); } catch { /* Valid empty defaults may need user input. */ }
   }
-  const displayCategory = c ? calculatorCategory(c.id) : undefined;
   const title =
     c?.title ??
     (slug === "about.html"
@@ -113,14 +113,18 @@ export default async function Page({
         : slug === "methodology.html"
           ? "Calculation methodology and sources"
           : "Financial Calculators");
+  const pageLabels: Record<string, string> = {
+    'about.html': 'About', 'privacy.html': 'Privacy',
+    'disclaimer.html': 'Financial disclaimer', 'methodology.html': 'Methodology',
+  };
+  const breadcrumbItems = categoryPage
+    ? pageBreadcrumbs(categoryPage.heading, categoryPage.path)
+    : c ? calculatorBreadcrumbs(c, routeFor(c.id))
+    : pageBreadcrumbs(pageLabels[slug] ?? 'Calculators', '/' + slug);
   return (
     <div className={categoryPage ? "page-wrap calculator-page category-directory-page" : slug === "financial-calculator.html" ? "page-wrap directory-page" : slug === "methodology.html" ? "page-wrap methodology-page" : hasCalculatorWorkspace(c?.id ?? "") ? "page-wrap calculator-page workspace-page compact-calculator-page" + (c?.id === "cd" ? " cd-page" : "") : c && !c.directory ? "page-wrap calculator-page" : "page-wrap"}>
       <main id="main">
-        <div className="breadcrumb">
-          <SiteLink href="/">home</SiteLink> /{" "}
-          <SiteLink href={!categoryPage&&displayCategory ? categoryHref(displayCategory.id) : "/financial-calculator.html"}>{!categoryPage&&displayCategory ? displayCategory.title : "financial"}</SiteLink>
-          {categoryPage ? <> / {categoryPage.heading}</> : c && <> / {c.title.toLowerCase()}</>}
-        </div>
+        <Breadcrumb items={breadcrumbItems}/>
         {c && !c.directory && hasShareTools(c.id)?<div className="calculator-title-row"><h1>{categoryPage?.heading ?? title}</h1><div className="mobile-title-favorite"><FavoriteButton id={c.id}/></div></div>:<h1>{categoryPage?.heading ?? title}</h1>}
         {slug === "financial-calculator.html" && <script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeSchema(directorySchema())}}/>}
         {categoryPage&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeSchema(categoryPageSchema(categoryPage))}}/>}

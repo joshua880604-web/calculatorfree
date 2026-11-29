@@ -158,10 +158,15 @@ main {
   min-width: 0;
 }
 .breadcrumb {
-  font-size: 12px;
+  font-size: .875rem;
   color: #666;
   margin-bottom: 10px;
 }
+.breadcrumb ol { display:flex; flex-wrap:wrap; gap:.25rem .5rem; list-style:none; margin:0; padding:0; }
+.breadcrumb li { display:inline-flex; align-items:baseline; min-width:0; max-width:100%; margin:0; padding:0; }
+.breadcrumb [aria-current="page"] { min-width:0; overflow-wrap:anywhere; }
+.breadcrumb-separator { margin-right:.5rem; flex-shrink:0; }
+.breadcrumb a:focus-visible { outline:2px solid currentColor; outline-offset:2px; border-radius:2px; }
 h1 {
   color: #003b66;
   font-size: 29px;

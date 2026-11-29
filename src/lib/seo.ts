@@ -5,7 +5,8 @@ import {embedResourcesPath,embedResourcesReviewedOn} from './embed-resources';
 import {motherPageIds,motherPageReviewedOn} from './mother-page-ui';
 import {guidesPath,editorialGuides,guideContentDate} from './editorial-guides';
 import {categoryPages,type CategoryPage} from './category-pages';
-import {calculatorCategories,calculatorCategory,categoryPaths} from './calculator-categories';
+import {calculatorCategories} from './calculator-categories';
+import { breadcrumbSchema, calculatorBreadcrumbs, pageBreadcrumbs } from './breadcrumbs';
 import guideInsights from "./guide-insights.json";
 import {keywordTitles,searchTasks} from "./keyword-targets";
 import type { Metadata } from "next";
@@ -177,9 +178,6 @@ export function sitemapEntries(config: SiteConfig = siteConfig()) {
 export function calculatorSchema(calc: Calculator, config = siteConfig()) {
   const path = catalog.find((c) => c.id === calc.id)!.local_route,
     url = absoluteURL(path, config);
-  const parent=calculatorCategory(calc.id);
-  const parentPath=parent ? categoryPaths[parent.id] : undefined;
-  const hasCategoryParent=Boolean(parentPath&&parentPath!==path);
   const app = {
     "@type": "WebApplication",
     name: calc.title,
@@ -219,19 +217,7 @@ export function calculatorSchema(calc: Calculator, config = siteConfig()) {
         { "@type": "WebPageElement", "@id": url + "#scope-assumptions", name: "Scope and assumptions" },
       ],
     });
-    graph.push({
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Financial calculators",
-          item: absoluteURL(directoryPath, config),
-        },
-        ...(hasCategoryParent ? [{"@type":"ListItem",position:2,name:parent!.title,item:absoluteURL(parentPath!,config)}] : []),
-        { "@type": "ListItem", position: hasCategoryParent?3:2, name: calc.title, item: url },
-      ],
-    });
+    graph.push(breadcrumbSchema(calculatorBreadcrumbs(calc, path), config)!);
   }
   return { "@context": "https://schema.org", "@graph": graph };
 }
@@ -255,7 +241,7 @@ export function categoryPageSchema(page:CategoryPage,config=siteConfig()) {
  return {'@context':'https://schema.org','@graph':[
   {'@type':'CollectionPage',name:page.heading,description:page.description,...(url?{'@id':url,url,mainEntity:{'@id':url+'#category-tools'}}:{})},
   {'@type':'ItemList',...(url?{'@id':url+'#category-tools'}:{}),numberOfItems:items.length,itemListElement:items.map((tool,index)=>({'@type':'ListItem',position:index+1,name:tool.title,...(absoluteURL(tool.local_route,config)?{url:absoluteURL(tool.local_route,config)}:{})}))},
-  ...(url?[{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Financial calculators',item:absoluteURL(directoryPath,config)},{'@type':'ListItem',position:2,name:page.heading,item:url}]}]:[])
+  ...(url?[breadcrumbSchema(pageBreadcrumbs(page.heading,page.path),config)!]:[])
  ]};
 }
 

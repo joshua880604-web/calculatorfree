@@ -23,7 +23,7 @@ export default function PracticalGuideArticle({slug}:{slug:string}){
  const linkConcepts=createGuideConceptLinker(meta.path);
  const feeGuide=slug==='mutual-fund-fees-and-investment-costs';const taxGuide=slug==='tax-inclusive-prices-sales-tax-and-vat';const checkedOn=meta.updatedOn??meta.publishedOn;const checkedLabel=new Date(checkedOn+'T00:00:00Z').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'});
  return <div className="page-wrap glossary-page guides-page practical-guide-page"><main id="main"><article className="editorial-article">
- <nav className="breadcrumb" aria-label="Breadcrumb"><SiteLink href="/">Home</SiteLink> / <SiteLink href="/guides/">Guides</SiteLink> / <span aria-current="page">{data.title}</span></nav>
+ <nav className="breadcrumb" aria-label="Breadcrumb"><SiteLink href="/">Calculators</SiteLink> / <SiteLink href="/guides/">Guides</SiteLink> / <span aria-current="page">{data.title}</span></nav>
  <h1>{data.title}</h1><p className="guide-byline">By <SiteLink href="/about">CalculatorFree.io</SiteLink> · Model scope and source context checked <time dateTime={checkedOn}>{checkedLabel}</time>. Educational examples, not personalized advice.</p><ContentReviewNotice kind="guide"/><GuideLinkUpdate path={meta.path}/>
  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeSchema(editorialSchema(meta))}}/>
  <p>{linkConcepts(data.answer)}</p><p>{data.ids.map((id,i)=>{const c=data.cases.find(c=>c.calculatorId===id)!;return <span key={id}>{i>0?' · ':''}<SiteLink href={c.path}>Open {c.tool}</SiteLink></span>})}</p>

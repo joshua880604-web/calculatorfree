@@ -1,4 +1,5 @@
 import { calculatorPresetHref } from './preset-links';
+import { breadcrumbSchema, pageBreadcrumbs } from './breadcrumbs';
 import {calculators,routeFor} from './calculators';
 import rules from './official-rules.json';
 import tax2025 from './tax-2025.json';
@@ -62,6 +63,6 @@ export function methodologySchema(config:SiteConfig=siteConfig()){
  const url=absoluteURL(methodologyPath,config);
  return {'@context':'https://schema.org','@graph':[
   {'@type':'WebPage',name:'Calculation methodology and sources',description:'How calculator models are checked, how illustrative defaults differ from sourced data, and what the models cover.',inLanguage:'en',...(url?{'@id':url,url,hasPart:['validation','default-assumptions','data-sources','model-scope','corrections'].map(id=>({'@type':'WebPageElement','@id':url+'#'+id}))}:{})},
-  ...(url?[{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Financial calculators',item:absoluteURL('/financial-calculator.html',config)},{'@type':'ListItem',position:2,name:'Methodology',item:url}]}]:[]),
+  ...(url?[breadcrumbSchema(pageBreadcrumbs('Methodology',methodologyPath),config)!]:[]),
  ]};
 }

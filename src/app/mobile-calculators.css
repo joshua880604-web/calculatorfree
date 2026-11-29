@@ -7,7 +7,7 @@
 .calculator-page .calculator-help-content .calculator-scope {padding:10px 12px;}
 .calculator-page .calculator-help > summary:focus-visible {outline:2px solid var(--link);outline-offset:2px;border-radius:6px;}
 @media(max-width:700px){
- .calculator-page .breadcrumb {font-size:12px;margin-bottom:10px;}
+ .calculator-page .breadcrumb {font-size:.875rem;margin-bottom:10px;}
  .calculator-page .calculator-intro-row {margin:0 0 8px;}
  .calculator-page .calculator-intro-row > .intro {margin:0;font-size:14px;line-height:1.5;}
  .calculator-page .mobile-mode-picker {margin:8px 0 0;padding:10px;}
