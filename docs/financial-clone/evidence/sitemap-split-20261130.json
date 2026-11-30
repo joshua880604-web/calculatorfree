@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-30",
+  "status": "Prepared and validated locally; not yet published.",
+  "scope": "Split the stable /sitemap.xml endpoint into an index of four static XML child sitemaps.",
+  "baseLocalCommit": "730ec91b94f20ed14c6a86fde48f50a57e23e0b3",
+  "productionHeadAtReview": "5a783ed8ace689fe087143a0fd940a196a63bc87",
+  "groups": [
+    {
+      "file": "sitemap-calculators.xml",
+      "urls": 180,
+      "bytes": 18912,
+      "sha256": "90002166170505a72e5e80e8444f288817c6085947c17df3895740da68730bde"
+    },
+    {
+      "file": "sitemap-guides.xml",
+      "urls": 168,
+      "bytes": 20513,
+      "sha256": "493673715cd762aba7f99a2654b699d705f8699547e032e68f5a91a621698630"
+    },
+    {
+      "file": "sitemap-glossary.xml",
+      "urls": 144,
+      "bytes": 15222,
+      "sha256": "bd7b4977b9151f470bab816e8023282fbb65521e635e977c23007323d9e90baf"
+    },
+    {
+      "file": "sitemap-pages.xml",
+      "urls": 13,
+      "bytes": 1367,
+      "sha256": "6a73f5cab6afe7ca36d8cf1e977671915ab8931d31e23b0e96a8fe8b34ac186c"
+    }
+  ],
+  "validation": {
+    "testsPassed": 3996,
+    "testsFailed": 0,
+    "typecheck": "passed",
+    "productionBuild": "passed",
+    "staticSEO": {
+      "passed": true,
+      "configuration": "indexable-test-origin",
+      "sitemap_index": true,
+      "child_sitemaps": 4,
+      "pages": 505,
+      "guides": 167,
+      "internal_links_checked": 36898,
+      "calculator_state_links": 3195,
+      "max_contextual_depth": 3,
+      "redirect_rules": 212,
+      "curated_llms_links": 255,
+      "no_live_indexing_or_ranking_claim": true
+    },
+    "all505UrlDateMappingsPreserved": true,
+    "duplicateUrls": 0,
+    "missingDatesRemainAbsent": 29,
+    "unchanged505PageContentMetadataAndSchemas": true,
+    "robotsUnchanged": true,
+    "redirectsUnchanged": true,
+    "localHttp": [
+      {
+        "path": "/sitemap.xml",
+        "status": 200,
+        "contentType": "application/xml",
+        "matchesExport": true
+      },
+      {
+        "path": "/sitemap-calculators.xml",
+        "status": 200,
+        "contentType": "application/xml",
+        "matchesExport": true
+      },
+      {
+        "path": "/sitemap-guides.xml",
+        "status": 200,
+        "contentType": "application/xml",
+        "matchesExport": true
+      },
+      {
+        "path": "/sitemap-glossary.xml",
+        "status": 200,
+        "contentType": "application/xml",
+        "matchesExport": true
+      },
+      {
+        "path": "/sitemap-pages.xml",
+        "status": 200,
+        "contentType": "application/xml",
+        "matchesExport": true
+      },
+      {
+        "path": "/robots.txt",
+        "status": 200,
+        "contentType": "text/plain; charset=utf-8",
+        "matchesExport": true
+      }
+    ]
+  },
+  "notes": [
+    "Guides includes its directory hub plus 167 articles.",
+    "Glossary includes its directory hub plus 143 terms.",
+    "Real Estate is a category directory and belongs to sitemap-pages.xml.",
+    "The sitemap index omits optional lastmod; it does not invent document update times.",
+    "The existing missing-origin and disabled-indexing behavior still exposes no sitemap URL entries.",
+    "No deployment or Google Search Console submission was performed."
+  ]
+}

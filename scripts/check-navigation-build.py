@@ -2,6 +2,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit,parse_qs
 import json,xml.etree.ElementTree as E
+from sitemap_build import sitemap_entries
 root=Path(__file__).resolve().parents[1];out=root/'out'
 class Page(HTMLParser):
  def __init__(self):super().__init__();self.links=[];self.title='';self.inside=False;self.seen=False
@@ -13,7 +14,8 @@ class Page(HTMLParser):
  def handle_data(self,t):
   if self.inside:self.title+=t
 links=0;presets=0;titles=[]
-for node in E.fromstring((out/'sitemap.xml').read_text()).findall('{*}url/{*}loc'):
+for entry in sitemap_entries(out):
+ node=entry.find('{*}loc')
  path=urlsplit(node.text).path;file=out/path.lstrip('/')
  file=file/'index.html' if path.endswith('/') else file.with_suffix('.html')
  p=Page();p.feed(file.read_text());assert len(p.title)<=70,(path,len(p.title),p.title);titles.append({'path':path,'title':p.title,'length':len(p.title)})

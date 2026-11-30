@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit, unquote
 import json, re, subprocess, sys
 import xml.etree.ElementTree as ET
+from sitemap_build import sitemap_entries
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'out'
@@ -207,9 +208,22 @@ while queue:
 assert set(depths) == set(pages), 'Some pages cannot be reached from the directory'
 
 ns = {'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
-locations = [u.findtext('s:loc',namespaces=ns) for u in ET.parse(OUT/'sitemap.xml').findall('s:url',ns)]
+sitemap_index = ET.parse(OUT/'sitemap.xml').getroot()
+assert sitemap_index.tag == '{'+ns['s']+'}sitemapindex', 'Stable sitemap URL must be an index'
+child_names = ['sitemap-'+section+'.xml' for section in ('calculators','guides','glossary','pages')]
+assert {p.name for p in OUT.glob('sitemap-*.xml')} == set(child_names), 'Four exported child sitemaps'
+index_locations = [n.findtext('s:loc',namespaces=ns) for n in sitemap_index.findall('s:sitemap',ns)]
+assert index_locations == ([origin+'/'+name for name in child_names] if origin else []), 'Canonical child sitemap locations'
+entries = sitemap_entries(OUT)
+locations = [u.findtext('s:loc',namespaces=ns) for u in entries]
 assert len(locations) == len(set(locations)), 'Duplicate sitemap URL'
 assert set(locations) == ({origin+path for path in pages} if origin else set()), 'Sitemap route coverage'
+for entry in entries:
+    path = urlsplit(entry.findtext('s:loc',namespaces=ns)).path
+    assert entry.findtext('s:lastmod',namespaces=ns) == expected[path], ('Preserve reviewed sitemap date',path)
+if not origin:
+    for name in child_names:
+        assert not ET.parse(OUT/name).findall('s:url',ns), ('No preview sitemap URLs',name)
 robots = (OUT/'robots.txt').read_text()
 assert 'User-Agent: *' in robots and 'Allow: /' in robots
 assert (origin+'/sitemap.xml' in robots) if origin else ('Sitemap:' not in robots)
@@ -224,6 +238,7 @@ for url in llms_links:
     if target.fragment:
         assert target.fragment in pages[target.path].ids, ('Curated fragment',url)
 report = {'passed':True,'configuration':'indexable-test-origin' if origin else 'default-noindex-preview',
+          'sitemap_index':True,'child_sitemaps':len(child_names),
           'pages':len(pages),'guides':len(guides),'internal_links_checked':links_checked,
           'calculator_state_links':state_links,'max_contextual_depth':max(depths.values()),
           'redirect_rules':len(rules),'curated_llms_links':len(llms_links),
