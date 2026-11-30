@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-30",
+  "status": "Prepared locally and validated; not published.",
+  "scope": "Correct the CFPB Your Money, Your Goals toolkit path in the Debt Payoff Calculator reference and its source-use lookup key.",
+  "oldURL": "https://www.consumerfinance.gov/consumer-tools/educator-tool/your-money-your-goals/toolkit/",
+  "newURL": "https://www.consumerfinance.gov/consumer-tools/educator-tools/your-money-your-goals/toolkit/",
+  "sourceVerification": "During the November 30 external-link audit, the singular educator-tool URL returned 404 twice through web retrieval; the official plural educator-tools URL was retrieved and confirmed to be the same toolkit. Direct external HTTP was blocked by the execution environment proxy, so no direct HTTP 200 assertion is made.",
+  "validation": {
+    "testsPassed": 3996,
+    "testsFailed": 0,
+    "productionBuild": "passed (including TypeScript checking)",
+    "seo": {
+      "passed": true,
+      "configuration": "indexable-test-origin",
+      "sitemap_index": true,
+      "child_sitemaps": 4,
+      "pages": 505,
+      "guides": 167,
+      "internal_links_checked": 36898,
+      "calculator_state_links": 3195,
+      "max_contextual_depth": 3,
+      "redirect_rules": 212,
+      "curated_llms_links": 255,
+      "no_live_indexing_or_ranking_claim": true
+    },
+    "pagesCompared": 505,
+    "unexpectedContentMetadataOrSchemaChanges": [],
+    "changedLinks": [
+      {
+        "page": "https://www.calculatorfree.io/debt-payoff-calculator",
+        "replacements": 2
+      }
+    ],
+    "sourceRoleAndScopeNotesPreserved": true,
+    "sitemapsAndDatesUnchanged": true,
+    "robotsAndRedirectsUnchanged": true
+  },
+  "notes": [
+    "The source preview and full source-note list both point to the corrected URL.",
+    "No model, examples, assumptions, review dates or numerical source-check dates changed.",
+    "Eight unverified external addresses from the audit were retained.",
+    "llms.txt was not part of this correction."
+  ]
+}
