@@ -133,11 +133,11 @@
         "interest_extra": "Yes",
         "extra": "50"
       },
-      "inputs": "principal: 5000; rate: 24; minimum: 2; floor: 25; interest_extra: Yes; extra: 50",
+      "inputs": "Credit card balance: $5,000 (USD); annual percentage rate (APR): 24%. The minimum is recalculated each month as 2% of the opening balance plus monthly interest, with a $25 floor. Add $50 above each changing minimum.",
       "steps": [
-        "The first modeled payment is $250.00; the model then follows each monthly interest and principal amount.",
+        "The first month has $100.00 in interest and a $200.00 minimum. Adding $50 makes the first payment $250.00; the second modeled payment falls to $244.00.",
         "The balance is cleared in 53 monthly periods, with $2,273.94 in total interest.",
-        "Interest differs from the stated baseline by $2,351.13. Final payments are capped at the amount owed."
+        "Compared with minimum-only payments under the same rule, interest is $2,351.13 lower. The $50 extra stays fixed; the total payment changes and is capped at the amount owed."
       ],
       "answer": "53 payments; $2,273.94 total interest under these assumptions.",
       "expected": {
@@ -157,11 +157,11 @@
         "interest_extra": "Yes",
         "extra": "100"
       },
-      "inputs": "principal: 5000; rate: 24; minimum: 2; floor: 25; interest_extra: Yes; extra: 100",
+      "inputs": "Credit card balance: $5,000 (USD); annual percentage rate (APR): 24%. The minimum is recalculated each month as 2% of the opening balance plus monthly interest, with a $25 floor. Add $100 above each changing minimum.",
       "steps": [
-        "The first modeled payment is $300.00; the model then follows each monthly interest and principal amount.",
+        "The first month has $100.00 in interest and a $200.00 minimum. Adding $100 makes the first payment $300.00; the second modeled payment falls to $292.00.",
         "The balance is cleared in 34 monthly periods, with $1,567.26 in total interest.",
-        "Interest differs from the stated baseline by $3,057.81. Final payments are capped at the amount owed."
+        "Compared with minimum-only payments under the same rule, interest is $3,057.81 lower. The $100 extra stays fixed; the total payment changes and is capped at the amount owed."
       ],
       "answer": "34 payments; $1,567.26 total interest under these assumptions.",
       "expected": {

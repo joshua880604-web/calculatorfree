@@ -151,12 +151,12 @@
           "new_fees": 6000,
           "horizon_months": 60
         },
-        "inputs": "price: 450000; assumed_balance: 300000; assumed_rate: 3; remaining_months: 240; assumption_fees: 3000; new_rate: 6.5; new_months: 360; new_fees: 6000; horizon_months: 60",
+        "inputs": "Home price: $450,000 (USD). Assume a $300,000 loan at a fixed 3% annual interest rate with 240 months (20 years) remaining. Pay the $150,000 price gap in cash, plus $3,000 in assumption fees. Compare with a $300,000 new mortgage at 6.5% for 360 months (30 years), with $6,000 in fees, over the same 60 months (5 years).",
         "steps": [
-          "450,000 price \u2212 300,000 assumed balance = 150,000 cash toward price.",
-          "Add 3,000 assumption fees for 153,000 cash at closing. The alternative uses the same down payment, plus its own fees."
+          "Cash toward the purchase price = $450,000 price \u2212 $300,000 assumed balance = $150,000. This is separate from closing fees.",
+          "Modeled cash at closing covers only the purchase contribution plus entered fees: $150,000 + $3,000 = $153,000 for assumption, or $150,000 + $6,000 = $156,000 for the new mortgage. Actual closing costs may include other items."
         ],
-        "answer": "Purchase price minus assumed balance: 150,000.00 under these assumptions.",
+        "answer": "The price gap requires $150,000.00 toward the purchase. Adding only the entered $3,000 assumption fee gives $153,000.00 in modeled cash at closing; this is not a complete closing-cost estimate.",
         "expected": {
           "label": "Purchase price minus assumed balance",
           "value": 150000.0,
@@ -181,12 +181,12 @@
           "gap_months": 120,
           "gap_fees": 2000
         },
-        "inputs": "price: 450000; assumed_balance: 300000; assumed_rate: 3; remaining_months: 240; assumption_fees: 3000; new_rate: 6.5; new_months: 360; new_fees: 6000; horizon_months: 60; buyer_cash: 50000; gap_rate: 9; gap_months: 120; gap_fees: 2000",
+        "inputs": "All amounts are USD. Buy for $450,000 using $50,000 in cash toward the price. Assume $300,000 at 3% with 240 months remaining and a $3,000 closing fee. Finance the remaining $100,000 at 9% for 120 months with a $2,000 fee. Compare with a $400,000 new mortgage at 6.5% for 360 months, with $6,000 in fees, over 60 months. All rates are fixed annual interest rates.",
         "steps": [
-          "450,000 \u2212 300,000 \u2212 50,000 buyer cash = 100,000 second loan.",
-          "The alternative new mortgage is 400,000, matching total initial borrowing."
+          "Gap loan = $450,000 price \u2212 $300,000 assumed balance \u2212 $50,000 buyer cash = $100,000. Modeled assumption cash at closing is the $50,000 purchase contribution plus entered fees of $3,000 and $2,000, totaling $55,000; unentered closing costs are excluded.",
+          "The new mortgage is $450,000 \u2212 $50,000 = $400,000, matching total initial debt. Its modeled cash at closing is $50,000 plus the entered $6,000 fee, or $56,000. These figures exclude unentered closing costs. Compare both paths over 60 months; gap financing is only an assumed scenario."
         ],
-        "answer": "Gap loan principal: 100,000.00 under these assumptions.",
+        "answer": "Gap loan principal is $100,000.00 (USD), in addition to the $300,000 assumed loan. The model does not determine whether a lender will allow that second loan.",
         "expected": {
           "label": "Gap loan principal",
           "value": 100000.0,
@@ -211,12 +211,12 @@
           "gap_months": 120,
           "gap_fees": 99999
         },
-        "inputs": "price: 450000; assumed_balance: 300000; assumed_rate: 3; remaining_months: 240; assumption_fees: 3000; new_rate: 6.5; new_months: 360; new_fees: 6000; horizon_months: 60; buyer_cash: 150000; gap_rate: 9; gap_months: 120; gap_fees: 99999",
+        "inputs": "Home price: $450,000 (USD). Assume $300,000 at a fixed 3% annual interest rate for the remaining 240 months, with $3,000 in fees. Pay the entire $150,000 price gap in cash. Compare with a $300,000 new loan at 6.5% for 360 months, with $6,000 in fees, over 60 months. The preset second-loan settings are 9%, 120 months and a $99,999 fee; they do not apply because no second loan is needed.",
         "steps": [
-          "Buyer cash covers the full 150,000 gap, leaving zero gap principal.",
-          "No gap-loan payment, interest or fee is charged; the entered gap fee is ignored."
+          "Buyer cash of $150,000 covers the whole price gap, so the second loan has $0 principal. The assumed loan still has a $300,000 balance.",
+          "With no gap loan, its payment, interest and preset $99,999 fee are ignored. Modeled cash at closing is $150,000 toward the price plus the entered $3,000 assumption fee, or $153,000; other actual closing costs are not included."
         ],
-        "answer": "Gap loan principal: 0.00 under these assumptions.",
+        "answer": "Gap loan principal is $0.00. The preset gap-loan fee is an ignored input in this test, not an actual closing charge.",
         "expected": {
           "label": "Gap loan principal",
           "value": 0.0,
@@ -237,12 +237,12 @@
           "new_fees": 0,
           "horizon_months": 24
         },
-        "inputs": "price: 450000; assumed_balance: 300000; assumed_rate: 0; remaining_months: 12; assumption_fees: 0; new_rate: 0; new_months: 24; new_fees: 0; horizon_months: 24",
+        "inputs": "Home price: $450,000 (USD); assumed balance: $300,000. Pay the $150,000 price gap in cash. Compare the assumed loan at 0% for its remaining 12 months with a $300,000 new loan at 0% for 24 months. Both have $0 in fees; compare them after 24 months.",
         "steps": [
-          "Both zero-rate loans finish by month 24.",
-          "Different payment timing does not create financing profit: interest and fees are zero on both paths."
+          "At 0%, the assumed loan requires $300,000 / 12 = $25,000 per month for 12 months; the new loan requires $300,000 / 24 = $12,500 per month for 24 months.",
+          "Both loans are fully repaid by month 24. Each path has $0 in interest and fees, despite different payment timing; the model does not assign an opportunity cost to the cash."
         ],
-        "answer": "New-loan cost minus assumption cost through horizon: 0.00 under these assumptions.",
+        "answer": "The new-loan cost minus assumption cost is $0.00 after 24 months. Both loans have no modeled interest or fees; different initial monthly payments do not create a financing profit.",
         "expected": {
           "label": "New-loan cost minus assumption cost through horizon",
           "value": 0.0,
@@ -267,12 +267,12 @@
           "gap_months": 120,
           "gap_fees": 2000
         },
-        "inputs": "price: 450000; assumed_balance: 300000; assumed_rate: 12; remaining_months: 240; assumption_fees: 9000; new_rate: 2; new_months: 360; new_fees: 0; horizon_months: 60; buyer_cash: 50000; gap_rate: 9; gap_months: 120; gap_fees: 2000",
+        "inputs": "All amounts are USD. Buy for $450,000 using $50,000 in cash toward the price. Assume $300,000 at a fixed 12% annual interest rate with 240 months remaining and a $9,000 fee. Borrow the $100,000 gap at 9% for 120 months with a $2,000 fee. Compare with a $400,000 new mortgage at 2% for 360 months and $0 fees over 60 months.",
         "steps": [
-          "The assumed first loan has the higher note rate and fees in this hypothetical case.",
-          "The signed cost difference is negative, so the model does not present assumption as universally cheaper."
+          "The assumed-loan and gap-loan scenario has $221,457.95 in interest plus fees through month 60. The new-loan scenario has $37,526.12. These are hypothetical fixed-rate comparisons, not loan quotes.",
+          "New-loan cost minus assumption cost = $37,526.12 \u2212 $221,457.95 = -$183,931.83, rounded for display. The negative sign means the new-loan scenario costs less."
         ],
-        "answer": "New-loan cost minus assumption cost through horizon: -183,931.83 under these assumptions.",
+        "answer": "The signed cost difference is -$183,931.83 over 60 months: the new-loan scenario has $183,931.83 less modeled interest and fees than the assumption scenario.",
         "expected": {
           "label": "New-loan cost minus assumption cost through horizon",
           "value": -183931.82621330972,
@@ -293,12 +293,12 @@
           "new_fees": 6000,
           "horizon_months": 1
         },
-        "inputs": "price: 450000; assumed_balance: 300000; assumed_rate: 3; remaining_months: 240; assumption_fees: 3000; new_rate: 6.5; new_months: 360; new_fees: 6000; horizon_months: 1",
+        "inputs": "Home price: $450,000 (USD). Assume a $300,000 loan at a fixed 3% annual interest rate with 240 months remaining, and pay the $150,000 price gap in cash plus $3,000 in fees. Compare with a $300,000 new mortgage at 6.5% for 360 months and $6,000 in fees. Set the comparison horizon to just 1 month.",
         "steps": [
-          "After one monthly payment, most principal remains outstanding.",
-          "The comparison includes that remaining payoff rather than counting a lower payment as a reduction of debt."
+          "The first assumed-loan principal-and-interest payment is $1,663.79. After that payment, $299,086.21 of principal remains; the lower payment has not erased the debt.",
+          "After the same first payment date, the new mortgage still owes $299,728.80. Include each remaining payoff balance when comparing acquisition cash through the horizon."
         ],
-        "answer": "Assumption total debt remaining at horizon: 299,086.21 under these assumptions.",
+        "answer": "Assumption debt remaining after 1 monthly payment is $299,086.21 (USD). This is outstanding principal, not a payment or an interest saving.",
         "expected": {
           "label": "Assumption total debt remaining at horizon",
           "value": 299086.20720643824,

@@ -80,13 +80,13 @@
     "formulaNote": "One hypothetical USD purchase with an assumed fixed-rate amortizing loan and optional fixed-rate gap financing; compare with one new loan at the same cash contribution and monthly horizon. Fees paid separately. No underwater transaction, escrow/insurance, FHA/VA fee table, eligibility, APR, entitlement/release decision, appreciation or cash opportunity return.",
     "example": {
       "title": "Compare the same 150,000 cash contribution",
-      "intro": "price: 450000; assumed_balance: 300000; assumed_rate: 3; remaining_months: 240; assumption_fees: 3000; new_rate: 6.5; new_months: 360; new_fees: 6000; horizon_months: 60",
+      "intro": "A buyer considers taking over a $300,000 mortgage on a $450,000 home (USD). The loan has a fixed 3% annual interest rate and 240 months left. The buyer pays the $150,000 price gap in cash plus $3,000 in assumption fees. Compare with a $300,000 new mortgage at 6.5% for 360 months, with $6,000 in fees, over 60 months.",
       "steps": [
-        "450,000 price \u2212 300,000 assumed balance = 150,000 cash toward price.",
-        "Add 3,000 assumption fees for 153,000 cash at closing. The alternative uses the same down payment, plus its own fees."
+        "The price gap is $450,000 \u2212 $300,000 = $150,000. This cash goes toward the home price; it is separate from the $3,000 assumption fee.",
+        "Modeled cash at closing includes only the purchase contribution plus entered fees: $150,000 + $3,000 = $153,000 for assumption, or $150,000 + $6,000 = $156,000 for a new mortgage. These figures do not estimate every closing cost."
       ],
-      "answer": "Purchase price minus assumed balance: 150,000.00 under these assumptions.",
-      "assumptions": "One hypothetical USD purchase with an assumed fixed-rate amortizing loan and optional fixed-rate gap financing; compare with one new loan at the same cash contribution and monthly horizon. Fees paid separately. No underwater transaction, escrow/insurance, FHA/VA fee table, eligibility, APR, entitlement/release decision, appreciation or cash opportunity return.",
+      "answer": "The purchase-price gap is $150,000.00 before fees. Add only the entered $3,000 assumption fee for modeled cash at closing of $153,000.00; this excludes other closing costs and does not determine loan approval.",
+      "assumptions": "The entire price gap is paid in cash; there is no second loan. Both mortgages have fixed annual interest rates and monthly payments, and both are compared over 60 months. Fees are paid separately at closing. Property taxes, homeowners and mortgage insurance, escrow, and eligibility or approval decisions are excluded.",
       "calculator": {
         "id": "assumable-mortgage",
         "mode": "cash-gap",
