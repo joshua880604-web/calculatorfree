@@ -1910,13 +1910,13 @@
           "return": "6",
           "tax": "22"
         },
-        "inputs": "Age 35 to 45; opening balance $10,000; $6,000 deposited at each year end; maximum-contribution switch off; 6% annual return; taxable comparison rate 22%.",
+        "inputs": "Project from age 35 to 45 with a $10,000 Roth IRA balance and $6,000 in after-tax cash contributed at each year end (USD). Use that contribution rather than the maximum option and assume a constant 6% annual return before inflation. The taxable-account comparison taxes positive returns annually at an assumed 22% rate. Contribution eligibility is assumed; there is no inflation adjustment.",
         "steps": [
           "Opening balance grows for ten years.",
           "The ten annual deposits total $60,000 and grow for different numbers of years.",
           "Roth ending balance = 10,000 × 1.06^10 + 6,000 × (1.06^10 − 1) / 0.06."
         ],
-        "answer": "Modeled Roth balance is $96,993.25, assuming permitted contributions and qualified distributions.",
+        "answer": "The projected Roth IRA balance at age 45 is $96,993.25 (USD), including the $10,000 opening balance and $60,000 in new contributions. The model assumes qualified Roth treatment; it does not determine whether an actual withdrawal at age 45 would qualify.",
         "expected": {
           "label": "Roth IRA balance",
           "value": 96993.2466197139,
@@ -1935,13 +1935,13 @@
           "return": "0",
           "tax": "22"
         },
-        "inputs": "Keep the $10,000 opening balance and ten $6,000 year-end deposits; change the assumed return to 0%.",
+        "inputs": "Project from age 35 to 45 with $10,000 already in the Roth IRA and ten $6,000 year-end contributions from after-tax cash (USD). Use the entered contribution, a 0% annual return and a 22% tax rate for the taxable comparison. No inflation adjustment applies; eligibility is assumed rather than verified.",
         "steps": [
           "New deposits = 6,000 × 10 = 60,000.",
           "With zero growth, opening balance plus deposits = 10,000 + 60,000.",
           "Both modeled account balances are the same because there are no gains to tax in the taxable comparison."
         ],
-        "answer": "Both modeled balances are $70,000; contribution and withdrawal eligibility still require separate checks.",
+        "answer": "Both modeled balances are $70,000 (USD): $10,000 of starting savings plus $60,000 in new deposits, with no investment gains to tax. The age-45 projection does not establish eligibility for a qualified Roth withdrawal.",
         "expected": {
           "label": "Roth IRA balance",
           "value": 70000.0,
@@ -6452,7 +6452,7 @@
           "tax": "0",
           "inflation": "0"
         },
-        "inputs": "Starting amount: $1,000; Investment length: 1 years; Additional months: 0 months; Annual interest / return rate: 10 %; Compounding: Annually; Annual contribution: $0; Monthly contribution: $0; Contribution timing: End of period; Tax on interest: 0 %; Inflation rate: 0 %. Amounts in USD.",
+        "inputs": "Invest $1,000 (USD) for one year at an assumed 10% nominal annual return compounded annually. Make no monthly or annual deposits, and apply no tax or inflation adjustment. This isolates one year of compound growth.",
         "steps": [
           "Start with $1,000, a 10% nominal rate compounded annually and no contributions.",
           "One-year ending balance = $1,000 × 1.10. Set tax and inflation to zero to isolate growth."
@@ -6479,7 +6479,7 @@
           "inflation": "0",
           "end": "1200"
         },
-        "inputs": "Starting amount: $0; Investment length: 1 years; Additional months: 0 months; Annual interest / return rate: 0 %; Compounding: Annually; Annual contribution: $0; Contribution timing: End of period; Tax on interest: 0 %; Inflation rate: 0 %; Target end amount: $1,200. Amounts in USD.",
+        "inputs": "Find the monthly deposit needed to reach $1,200 (USD) in one year, starting from $0. Assume a 0% annual return, no separate annual contribution, and deposits at each month end. Tax and inflation adjustments are both 0%.",
         "steps": [
           "Start at zero, target $1,200 after 12 months, and set annual additions, tax and inflation to zero.",
           "With no investment return, monthly contribution = $1,200 / 12."
@@ -6506,7 +6506,7 @@
           "inflation": "0",
           "end": "1100"
         },
-        "inputs": "Starting amount: $1,000; Investment length: 1 years; Additional months: 0 months; Compounding: Annually; Annual contribution: $0; Monthly contribution: $0; Contribution timing: End of period; Tax on interest: 0 %; Inflation rate: 0 %; Target end amount: $1,100. Amounts in USD.",
+        "inputs": "Find the nominal annual return needed for $1,000 to reach $1,100 (USD) in one year with annual compounding. Make no monthly or annual deposits, and apply no tax or inflation adjustment. This solves a hypothetical target; it does not identify an available investment return.",
         "steps": [
           "Start with $1,000 and target $1,100 after one year, with no deposits.",
           "Use annual compounding and zero tax/inflation. Required rate = $1,100 / $1,000 − 1."
@@ -6533,7 +6533,7 @@
           "inflation": "0",
           "end": "1100"
         },
-        "inputs": "Investment length: 1 years; Additional months: 0 months; Annual interest / return rate: 10 %; Compounding: Annually; Annual contribution: $0; Monthly contribution: $0; Contribution timing: End of period; Tax on interest: 0 %; Inflation rate: 0 %; Target end amount: $1,100. Amounts in USD.",
+        "inputs": "Find the starting investment needed to reach $1,100 (USD) in one year at an assumed 10% nominal annual return compounded annually. Make no monthly or annual deposits, and set tax and inflation adjustments to 0%.",
         "steps": [
           "Target $1,100 in one year at 10% with annual compounding and no deposits.",
           "Required starting amount = $1,100 / 1.10."
@@ -6559,7 +6559,7 @@
           "inflation": "0",
           "end": "1200"
         },
-        "inputs": "Starting amount: $0; Annual interest / return rate: 0 %; Compounding: Annually; Annual contribution: $0; Monthly contribution: $100; Contribution timing: End of period; Tax on interest: 0 %; Inflation rate: 0 %; Target end amount: $1,200. Amounts in USD.",
+        "inputs": "Find the first whole month when savings reach $1,200 (USD), starting at $0 and depositing $100 at each month end. Assume a 0% annual return, no separate annual contribution, and no tax or inflation adjustment. The search checks complete months, up to the model's 200-year limit.",
         "steps": [
           "Start at zero and contribute $100 at each month-end, with zero return and no annual addition.",
           "Eleven deposits total $1,100; twelve total $1,200."
