@@ -474,3 +474,5 @@ for(const path of ["/prorated-rent-calculator.html", "/basis-point-calculator.ht
 // Live first-payment explanations and task-specific related calculations.
 // Mathematical example/source checking dates are intentionally unchanged.
 for(const path of ['/amortization-calculator.html','/credit-card-minimum-payment-calculator.html'])recordWordingUpdate(path,'2026-11-27');
+
+recordWordingUpdate('/auto-loan-calculator.html', '2026-12-01');

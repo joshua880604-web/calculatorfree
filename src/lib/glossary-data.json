@@ -3229,13 +3229,11 @@
     "title": "Down Payment: Meaning, Formula and Closing Costs",
     "description": "Learn what a down payment is, calculate it as price times percentage, and see why closing costs add to the cash needed to buy a home.",
     "category": "Housing & property",
-    "aliases": [
-      "Buyer’s upfront purchase contribution"
-    ],
-    "definition": "A down payment is the upfront portion of a purchase price that you pay rather than borrow through the base purchase loan.",
-    "explanation": "A larger payment generally reduces the starting loan amount, but cash needed at closing can also include fees, prepaid items and reserves. Required minimums depend on program and eligibility; a down payment is not a universal guarantee of approval or affordability.",
+    "aliases": [],
+    "definition": "A down payment is the portion of a home's purchase price you pay upfront rather than borrow through the base mortgage. It is separate from closing costs.",
+    "explanation": "Your down-payment percentage is the down payment divided by the purchase price, multiplied by 100. Subtract the down payment from the price to find the base loan amount, before any financed charges. A higher down payment alone does not establish loan eligibility or affordability.",
     "formula": "Down payment = purchase price × (down-payment percentage ÷ 100); base loan = purchase price − down payment",
-    "formulaNote": "For 15% down, use 15 ÷ 100 = 0.15. Cash needed for the purchase also includes closing costs paid upfront. Financed fees or program-specific mortgage insurance can raise the final loan above this simplified base amount.",
+    "formulaNote": "The base loan excludes any fees or upfront premiums added to the financed loan balance. The example assumes the property-value basis equals the purchase price and there is no second loan. A lender may use a different value basis; the related LTV glossary explains that distinction.",
     "example": {
       "title": "15% down on a $300,000 purchase",
       "intro": "Ignore financed fees for this first step.",
@@ -3267,7 +3265,7 @@
     },
     "pitfall": {
       "title": "Down payment is not the same as all cash needed to buy",
-      "text": "Closing costs and ownership reserves are separate. With a $300,000 home and 15% down, adding an illustrative $9,000 of closing costs paid upfront brings purchase cash to $54,000: $45,000 down plus $9,000 costs. That is before moving expenses or reserves. The $9,000 is an example, not a quote or required fee. For auto financing, taxes, fees, rebates and trade-in equity also affect the financed amount."
+      "text": "For the same $300,000 purchase with 15% down, the down payment is $45,000 and the simplified base loan is $255,000. Adding an illustrative $9,000 of closing costs paid upfront brings total purchase cash in this example to $54,000. This illustration assumes no deposits already paid, lender credits, seller credits, or other closing adjustments. Moving expenses and reserves are not included.\n\nEarnest money is a separate good-faith deposit made under the purchase contract. If the sale closes, it may be credited toward the down payment or closing costs.\n\nYour Loan Estimate shows an estimated Cash to Close. Your Closing Disclosure shows the final amount due at closing, including applicable adjustments and money already paid. The $54,000 example is not a personalized closing quote or a formal Cash to Close figure."
     },
     "tools": [
       {
@@ -3279,8 +3277,8 @@
         "text": "Include the mortgage’s other financing and ownership assumptions."
       },
       {
-        "id": "auto-loan",
-        "text": "Inspect taxes, trade-in equity, rebates and financed vehicle costs."
+        "id": "closing-cost",
+        "text": "Estimate buyer closing costs separately from your down payment."
       },
       {
         "id": "house-hacking",
@@ -3296,11 +3294,23 @@
       {
         "title": "CFPB: How to Decide How Much to Spend on a Down Payment",
         "url": "https://www.consumerfinance.gov/about-us/blog/how-decide-how-much-spend-your-down-payment/"
+      },
+      {
+        "title": "CFPB: Mortgage key terms — Down payment and Earnest money",
+        "url": "https://www.consumerfinance.gov/consumer-tools/mortgages/answers/key-terms/"
+      },
+      {
+        "title": "CFPB: Loan Estimate Explainer — Estimated Cash to Close",
+        "url": "https://www.consumerfinance.gov/owning-a-home/loan-estimate/"
+      },
+      {
+        "title": "CFPB: Closing Disclosure Explainer — Final Cash to Close",
+        "url": "https://www.consumerfinance.gov/owning-a-home/closing-disclosure/"
       }
     ],
-    "checkedOn": "2026-10-29",
-    "updatedOn": "2026-11-14",
-    "scope": "General financial concept; examples are hypothetical.",
+    "checkedOn": "2026-12-01",
+    "updatedOn": "2026-12-01",
+    "scope": "Home purchases; examples use hypothetical U.S. dollar amounts. This explanation does not determine loan approval or the amount due at closing.",
     "guides": [
       {
         "title": "Down Payment and Closing Costs: Calculate Cash Needed to Buy",
