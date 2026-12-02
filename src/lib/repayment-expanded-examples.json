@@ -17,11 +17,11 @@
         "extra_yearly_start": "12",
         "dated": ""
       },
-      "inputs": "principal: 100000; years: 10; months: 0; rate: 6; start: 2026-10-01; extra_monthly: 0; extra_yearly: 0; extra_once: 0; extra_once_month: 1; extra_start: 1; extra_yearly_start: 12; dated: ",
+      "inputs": "Loan amount: $100,000 (USD); original loan term: 10 years (120 months); annual interest rate: 6%; first schedule month: October 2026. No monthly, yearly, one-time, or additional extra payments are entered.",
       "steps": [
-        "The first modeled payment is $1,110.21; the model then follows each monthly interest and principal amount.",
+        "The monthly interest rate is 6% / 12 = 0.5%, so the first month's interest is $500.00. The first principal-and-interest payment is $1,110.21.",
         "The balance is cleared in 120 monthly periods, with $33,224.60 in total interest.",
-        "Interest differs from the stated baseline by $0.00. Final payments are capped at the amount owed."
+        "With no extra principal payments, this is the comparison baseline. The final payment is capped at the remaining principal plus interest; lender billing may differ."
       ],
       "answer": "120 payments; $33,224.60 total interest under these assumptions.",
       "expected": {
@@ -47,11 +47,11 @@
         "extra_yearly_start": "12",
         "dated": ""
       },
-      "inputs": "principal: 100000; years: 10; months: 0; rate: 6; start: 2026-10-01; extra_monthly: 100; extra_yearly: 0; extra_once: 0; extra_once_month: 1; extra_start: 1; extra_yearly_start: 12; dated: ",
+      "inputs": "Loan amount: $100,000 (USD); original loan term: 10 years (120 months); annual interest rate: 6%; first schedule month: October 2026. Pay an additional $100 toward principal each month, starting with payment 1. No yearly or one-time extras are entered.",
       "steps": [
-        "The first modeled payment is $1,210.21; the model then follows each monthly interest and principal amount.",
+        "The regular principal-and-interest payment is $1,110.21. Adding $100 makes the first modeled payment $1,210.21; monthly interest is 0.5% of the opening balance.",
         "The balance is cleared in 107 monthly periods, with $29,328.37 in total interest.",
-        "Interest differs from the stated baseline by $3,896.24. Final payments are capped at the amount owed."
+        "Compared with the same loan without extra payments, total interest is $3,896.24 lower. The final payment is capped at the amount owed."
       ],
       "answer": "107 payments; $29,328.37 total interest under these assumptions.",
       "expected": {
@@ -77,11 +77,11 @@
         "extra_yearly_start": "12",
         "dated": ""
       },
-      "inputs": "principal: 100000; years: 10; months: 0; rate: 6; start: 2026-10-01; extra_monthly: 0; extra_yearly: 1200; extra_once: 0; extra_once_month: 1; extra_start: 1; extra_yearly_start: 12; dated: ",
+      "inputs": "Loan amount: $100,000 (USD); original loan term: 10 years (120 months); annual interest rate: 6%; first schedule month: October 2026. Pay an additional $1,200 toward principal with payment 12 and every 12 payments after that. No monthly or one-time extras are entered.",
       "steps": [
-        "The first modeled payment is $1,110.21; the model then follows each monthly interest and principal amount.",
+        "The first modeled payment is $1,110.21. Each $1,200 annual extra is applied after that month's interest, beginning with payment 12; monthly interest is 0.5% of the opening balance.",
         "The balance is cleared in 108 monthly periods, with $29,715.84 in total interest.",
-        "Interest differs from the stated baseline by $3,508.76. Final payments are capped at the amount owed."
+        "Compared with the same loan without extra payments, total interest is $3,508.76 lower. The final payment is capped at the amount owed."
       ],
       "answer": "108 payments; $29,715.84 total interest under these assumptions.",
       "expected": {
@@ -107,11 +107,11 @@
         "extra_yearly_start": "12",
         "dated": ""
       },
-      "inputs": "principal: 100000; years: 10; months: 0; rate: 6; start: 2026-10-01; extra_monthly: 0; extra_yearly: 0; extra_once: 5000; extra_once_month: 12; extra_start: 1; extra_yearly_start: 12; dated: ",
+      "inputs": "Loan amount: $100,000 (USD); original loan term: 10 years (120 months); annual interest rate: 6%; first schedule month: October 2026. Add one $5,000 principal payment with payment 12. No recurring extras or additional one-time payments are entered.",
       "steps": [
-        "The first modeled payment is $1,110.21; the model then follows each monthly interest and principal amount.",
+        "The first modeled payment remains $1,110.21. The $5,000 extra reduces principal with payment 12, after that month's interest; monthly interest is 0.5% of the opening balance.",
         "The balance is cleared in 113 monthly periods, with $29,796.97 in total interest.",
-        "Interest differs from the stated baseline by $3,427.64. Final payments are capped at the amount owed."
+        "Compared with the same loan without extra payments, total interest is $3,427.64 lower. The final payment is capped at the amount owed."
       ],
       "answer": "113 payments; $29,796.97 total interest under these assumptions.",
       "expected": {
@@ -133,11 +133,11 @@
         "interest_extra": "Yes",
         "extra": "50"
       },
-      "inputs": "principal: 5000; rate: 24; minimum: 2; floor: 25; interest_extra: Yes; extra: 50",
+      "inputs": "Credit card balance: $5,000 (USD); annual percentage rate (APR): 24%. The minimum is recalculated each month as 2% of the opening balance plus monthly interest, with a $25 floor. Add $50 above each changing minimum.",
       "steps": [
-        "The first modeled payment is $250.00; the model then follows each monthly interest and principal amount.",
+        "The first month has $100.00 in interest and a $200.00 minimum. Adding $50 makes the first payment $250.00; the second modeled payment falls to $244.00.",
         "The balance is cleared in 53 monthly periods, with $2,273.94 in total interest.",
-        "Interest differs from the stated baseline by $2,351.13. Final payments are capped at the amount owed."
+        "Compared with minimum-only payments under the same rule, interest is $2,351.13 lower. The $50 extra stays fixed; the total payment changes and is capped at the amount owed."
       ],
       "answer": "53 payments; $2,273.94 total interest under these assumptions.",
       "expected": {
@@ -157,11 +157,11 @@
         "interest_extra": "Yes",
         "extra": "100"
       },
-      "inputs": "principal: 5000; rate: 24; minimum: 2; floor: 25; interest_extra: Yes; extra: 100",
+      "inputs": "Credit card balance: $5,000 (USD); annual percentage rate (APR): 24%. The minimum is recalculated each month as 2% of the opening balance plus monthly interest, with a $25 floor. Add $100 above each changing minimum.",
       "steps": [
-        "The first modeled payment is $300.00; the model then follows each monthly interest and principal amount.",
+        "The first month has $100.00 in interest and a $200.00 minimum. Adding $100 makes the first payment $300.00; the second modeled payment falls to $292.00.",
         "The balance is cleared in 34 monthly periods, with $1,567.26 in total interest.",
-        "Interest differs from the stated baseline by $3,057.81. Final payments are capped at the amount owed."
+        "Compared with minimum-only payments under the same rule, interest is $3,057.81 lower. The $100 extra stays fixed; the total payment changes and is capped at the amount owed."
       ],
       "answer": "34 payments; $1,567.26 total interest under these assumptions.",
       "expected": {

@@ -1055,11 +1055,11 @@
           "tax": "0",
           "inflation": "0"
         },
-        "inputs": "Illustrative inputs are specified in the steps below; the example link loads the complete settings. Unmentioned settings use the linked defaults.",
+        "inputs": "Project $1,000 (USD) for two years at an assumed 10% nominal annual return compounded annually. Make no monthly or annual deposits, and set the tax and inflation adjustments to 0%.",
         "steps": [
           "Year one: 1,000 × 1.10 = 1,100. Year two: 1,100 × 1.10 = 1,210. There are no deposits, taxes or inflation adjustments."
         ],
-        "answer": "Ending balance: 1,210 USD.",
+        "answer": "The modeled ending balance is $1,210 (USD), including $210 of growth on the $1,000 starting amount. The constant 10% return is an assumption, not an investment guarantee.",
         "expected": {
           "label": "Ending balance",
           "value": 1210,
@@ -1195,7 +1195,7 @@
           "annual_increase": "0",
           "monthly_increase": "0"
         },
-        "inputs": "Illustrative inputs are specified in the steps below; the example link loads the complete settings. Unmentioned settings use the linked defaults.",
+        "inputs": "Start with $1,000 (USD) and deposit a fixed $100 at each month end for one year. Assume 0% interest, no separate annual deposit, no annual increase in deposits, and no tax or inflation adjustment.",
         "steps": [
           "Twelve deposits of 100 add 1,200 to the opening 1,000, giving 2,200. Contribution timing does not change a zero-rate result."
         ],
@@ -1275,7 +1275,7 @@
           "annual_increase": 0,
           "monthly_increase": 0
         },
-        "inputs": "Illustrative 4% APY, $10,000 starting savings, no annual contribution, tax or inflation; deposits at month end. Rate held constant for comparison, not a bank quote.",
+        "inputs": "Start with $10,000 (USD) and deposit a fixed $200 at each month end for one year. Assume a constant 4% annual percentage yield (APY), with no separate annual deposits, deposit increases, tax or inflation adjustment. APY already includes compounding; this is an illustration, not a bank rate quote.",
         "steps": [
           "Starting $10,000 grows to $10,400 over one modeled year.",
           "Twelve $200 month-end deposits add $2,400; each earns only after it is deposited."
@@ -1303,7 +1303,7 @@
           "years": 1,
           "months": 0
         },
-        "inputs": "Illustrative 4% APY, $10,000 starting savings, no annual contribution, tax or inflation; deposits at month end. Rate held constant for comparison, not a bank quote.",
+        "inputs": "Find the monthly deposit needed to grow $10,000 to a $15,000 nominal savings goal (USD) in one year. Assume a constant 4% annual percentage yield (APY) and deposits at each month end, with no separate annual deposits, tax or inflation adjustment. The APY is illustrative, not a bank rate quote.",
         "steps": [
           "The starting $10,000 grows to $10,400 at 4% APY.",
           "The remaining $4,600 is funded by month-end deposits and their growth."
@@ -1330,7 +1330,7 @@
           "end": 15000,
           "monthly": 200
         },
-        "inputs": "Illustrative 4% APY, $10,000 starting savings, no annual contribution, tax or inflation; deposits at month end. Rate held constant for comparison, not a bank quote.",
+        "inputs": "Find the first whole month when $10,000 reaches a $15,000 nominal savings goal (USD) with $200 deposited at each month end. Assume a constant 4% annual percentage yield (APY), no separate annual deposits, and no tax or inflation adjustment. The APY is illustrative, not a bank rate quote.",
         "steps": [
           "Starting with $10,000, add $200 at each month end at 4% APY.",
           "The model first reaches $15,000 in month 21. It checks whole months, rather than rounding a fractional estimate down."
@@ -2064,11 +2064,11 @@
           "return": "0",
           "tax": "0"
         },
-        "inputs": "Illustrative inputs are specified in the steps below; the example link loads the complete settings. Unmentioned settings use the linked defaults.",
+        "inputs": "Project a Roth IRA from age 35 to 36. Start with $1,000 (USD), contribute another $1,000 at year end and assume a 0% annual return. Use the entered contribution rather than the maximum-contribution option. The taxable-account comparison also uses a 0% tax rate; no inflation adjustment is applied.",
         "steps": [
-          "With a zero assumed return over one projection year, opening savings of 1,000 plus a year-end contribution of 1,000 gives 2,000. Contribution eligibility must be checked separately."
+          "With no investment growth, the $1,000 opening balance plus one $1,000 year-end contribution produces a $2,000 balance at age 36. Contribution eligibility is assumed, not checked."
         ],
-        "answer": "Roth IRA balance: 2,000 USD.",
+        "answer": "The projected Roth IRA balance is $2,000 (USD): $1,000 of starting savings plus a $1,000 contribution. This projection does not establish that a withdrawal at age 36 would be qualified or tax-free.",
         "expected": {
           "label": "Roth IRA balance",
           "value": 2000,
@@ -4625,12 +4625,12 @@
           "fund": 0,
           "advisor": 1
         },
-        "inputs": "balance: 10000; deposit: 0; years: 1; rate: 10; basis: Before fund fees; fund: 0; advisor: 1",
+        "inputs": "Start with $10,000 (USD), make no new deposits and model one year at an assumed 10% annual return before fund fees. Set the fund expense ratio to 0% and the annual advisor fee to 1%. The advisor fee is charged after growth; no tax or sales load is modeled.",
         "steps": [
           "Growth produces 10,000 × 1.10 = 11,000.",
           "Advisor fee = 11,000 × 1% = 110; ending balance = 10,890."
         ],
-        "answer": "Ending balance after modeled fees: 10,890",
+        "answer": "The modeled ending balance is $10,890 (USD), after a $110 advisor fee. The 1% fee applies to the $11,000 post-growth balance, not the $10,000 opening investment.",
         "expected": {
           "label": "Ending balance after modeled fees",
           "value": 10890,
@@ -4649,12 +4649,12 @@
           "fund": 1,
           "advisor": 0
         },
-        "inputs": "balance: 10000; deposit: 0; years: 1; rate: 10; basis: After fund fees; fund: 1; advisor: 0",
+        "inputs": "Start with $10,000 (USD), make no new deposits and model one year at an assumed 10% annual return already after fund fees. Enter a 1% fund expense ratio and a 0% advisor fee. Because the return already includes fund fees, the model does not deduct that expense ratio again; no tax or sales load is modeled.",
         "steps": [
           "The entered 10% return is already net of the fund expense ratio.",
           "Do not subtract the fund fee again: 10,000 × 1.10 = 11,000."
         ],
-        "answer": "Ending balance after modeled fees: 11,000",
+        "answer": "The modeled ending balance is $11,000 (USD). Modeled additional fees paid are $0 because the fund expense is already included in the entered return; this does not mean the fund has no fee.",
         "expected": {
           "label": "Ending balance after modeled fees",
           "value": 11000,

@@ -245,7 +245,7 @@
           "inflation": "2.5",
           "withdrawal": "4"
         },
-        "inputs": "age: 35; max_age: 80; balance: 150000; spending: 40000; monthly: 2000; return: 7; inflation: 2.5; withdrawal: 4.",
+        "inputs": "At age 35, start with $150,000 invested and add $2,000 at each month end. All amounts are in today's USD; monthly investments keep the same purchasing power. Fund a $40,000 annual budget using a 4% withdrawal assumption. Assume a constant 7% nominal annual return after fees and 2.5% inflation. Search through age 80 or stop earlier at the full target; the age limit is not a promised retirement date.",
         "steps": [
           "Annual portfolio-funded spending $40,000 / 4% = $1,000,000 in today’s USD.",
           "Exact real return = 1.07 / 1.025 − 1 = approximately 4.39024%. Start with $150,000 and add $2,000 at each month end.",
@@ -271,7 +271,7 @@
           "inflation": "5",
           "withdrawal": "4"
         },
-        "inputs": "age: 40; max_age: 50; balance: 180000; spending: 12000; monthly: 1000; return: 5; inflation: 5; withdrawal: 4.",
+        "inputs": "At age 40, start with $180,000 invested and add $1,000 at each month end in today's USD. Size the target from a $12,000 annual budget and a 4% withdrawal assumption. Use a constant 5% nominal annual return after fees and 5% inflation, so real growth is zero. Search through age 50; monthly investments keep the same purchasing power.",
         "steps": [
           "$12,000 annual budget / 4% = $300,000 target.",
           "Equal 5% nominal return and 5% inflation give zero real growth.",
@@ -297,7 +297,7 @@
           "inflation": "2.5",
           "withdrawal": "4"
         },
-        "inputs": "age: 35; max_age: 80; balance: 1000000; spending: 40000; monthly: 2000; return: 7; inflation: 2.5; withdrawal: 4.",
+        "inputs": "At age 35, enter $1,000,000 invested, a $40,000 annual budget and a 4% withdrawal assumption, all in today's USD. Use a constant 7% nominal annual return after fees and 2.5% inflation, with an age-80 search limit. The preset monthly investment is $2,000 in today's dollars, but no new deposits are counted when current assets already meet the full target.",
         "steps": [
           "A $40,000 budget and 4% assumption imply $1,000,000.",
           "Entered current assets already equal $1,000,000.",

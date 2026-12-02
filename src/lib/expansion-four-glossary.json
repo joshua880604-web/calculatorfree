@@ -82,14 +82,14 @@
     "formulaNote": "One fully collected invoice, one advance today and all fees deducted at collection. Select invoice-face or advance fee base, a constant per-interval rate, prorated or started intervals and separately entered other fees. No default, recourse, upfront deductions, statutory APR, lender quote or financing approval.",
     "example": {
       "title": "Prorate a 45-day fee interval",
-      "intro": "invoice: 10000; advance_rate: 80; fee_rate: 2; interval: 30; days: 45; billing: Prorated periods; fee_base: Invoice face value; other_fees: 50",
+      "intro": "You submit a $10,000 invoice (USD). The factoring company advances 80% today. It charges 2% of the full invoice amount per 30-day billing period, prorated over 45 days until full collection, plus $50 in other fees at collection.",
       "steps": [
-        "Advance = 10,000 \u00d7 80% = 8,000; reserve = 2,000.",
-        "Chargeable periods = 45 / 30 = 1.5. Fee = 10,000 \u00d7 2% \u00d7 1.5 + 50 = 350.",
-        "Final settlement = 2,000 \u2212 350 = 1,650. Total = 8,000 + 1,650 = 9,650."
+        "Advance paid today = $10,000 \u00d7 80% = $8,000. The reserve held back before fees is $10,000 \u2212 $8,000 = $2,000.",
+        "Prorated billing periods = 45 days \u00f7 30 days = 1.5. Total fees = $10,000 \u00d7 2% \u00d7 1.5 + $50 = $350.",
+        "Final settlement after collection = $2,000 reserve \u2212 $350 fees = $1,650. Total net proceeds = $8,000 advance + $1,650 settlement = $9,650."
       ],
-      "answer": "Total net proceeds: 9,650.00 under these assumptions.",
-      "assumptions": "One fully collected invoice, one advance today and all fees deducted at collection. Select invoice-face or advance fee base, a constant per-interval rate, prorated or started intervals and separately entered other fees. No default, recourse, upfront deductions, statutory APR, lender quote or financing approval.",
+      "answer": "Total net proceeds: $9,650.00 (USD), including the $8,000 advance already received; do not add the advance again.",
+      "assumptions": "Assume one invoice collected in full on day 45, with the full advance paid today and all fees deducted at collection. No upfront fee deductions, customer default, or different extension rates are modeled; this is not a lender quote or an annual percentage rate (APR).",
       "calculator": {
         "id": "invoice-factoring",
         "mode": "fees",

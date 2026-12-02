@@ -315,13 +315,13 @@
           "day_basis": "365",
           "fees": 1000
         },
-        "inputs": "commitment: 200000; opening: 0; start: 2026-11-01; end: 2026-11-30; draws: 2026-11-01, 50000\n2026-11-16, 50000; apr: 12; day_basis: 365; fees: 1000",
+        "inputs": "Loan commitment limit: $200,000 (USD); opening principal: $0. Model November 1-30, 2026, including both dates. Draw $50,000 on November 1 and another $50,000 on November 16. Use a constant 12% annual interest rate, actual calendar days divided by 365, and $1,000 in fees paid separately.",
         "steps": [
-          "50,000 is outstanding for November 1\u201315: 15 days.",
-          "100,000 is outstanding for November 16\u201330: 15 days.",
-          "Interest = (50,000 \u00d7 15 + 100,000 \u00d7 15) \u00d7 0.12 / 365 = 739.72602740."
+          "The first $50,000 draw accrues interest for November 1-15: 15 days. The unused commitment does not accrue interest.",
+          "After the second draw, $100,000 is outstanding for November 16-30: 15 days, including the draw date.",
+          "Interest = ($50,000 \u00d7 15 + $100,000 \u00d7 15) \u00d7 12% / 365 = $739.73, rounded for display. The separately paid $1,000 fee is not added to principal."
         ],
-        "answer": "Total construction interest: 739.73 under these assumptions.",
+        "answer": "Total construction interest is $739.73 (USD). Including the separately paid $1,000 fee, the modeled cost is $1,739.73; $100,000 in drawn principal remains outstanding.",
         "expected": {
           "label": "Total construction interest",
           "value": 739.7260273972603,
@@ -341,12 +341,12 @@
           "day_basis": "360",
           "fees": 1000
         },
-        "inputs": "commitment: 200000; opening: 0; start: 2026-11-01; end: 2026-11-30; draws: 2026-11-01, 50000\n2026-11-16, 50000; apr: 12; day_basis: 360; fees: 1000",
+        "inputs": "Loan commitment limit: $200,000 (USD); opening principal: $0. Model November 1-30, 2026, including both dates. Draw $50,000 on November 1 and $50,000 on November 16. Use a constant 12% annual interest rate, actual calendar days divided by 360, and $1,000 in fees paid separately.",
         "steps": [
-          "Use the same draw timeline and divide actual days by 360 instead of 365.",
-          "Interest = 2,250,000 \u00d7 0.12 / 360 = 750. Add separately paid fees of 1,000 for cost of 1,750."
+          "Use $50,000 for the first 15 days and $100,000 for the next 15 days. Actual/360 means counting the actual calendar days and using 360 as the annual rate divisor.",
+          "Interest = ($50,000 \u00d7 15 + $100,000 \u00d7 15) \u00d7 12% / 360 = $750. Add the separately paid $1,000 fee for a total of $1,750."
         ],
-        "answer": "Interest plus entered fees: 1,750.00 under these assumptions.",
+        "answer": "Interest plus entered fees totals $1,750.00 (USD): $750 in interest and $1,000 in fees. The fees do not increase the $100,000 ending principal.",
         "expected": {
           "label": "Interest plus entered fees",
           "value": 1750,
@@ -366,12 +366,12 @@
           "day_basis": "365",
           "fees": 1000
         },
-        "inputs": "commitment: 200000; opening: 0; start: 2026-11-01; end: 2026-11-30; draws: 2026-11-01, 50000\n2026-11-30, 50000; apr: 12; day_basis: 365; fees: 1000",
+        "inputs": "Loan commitment limit: $200,000 (USD); opening principal: $0. Model November 1-30, 2026, including both dates. Draw $50,000 on November 1 and delay the second $50,000 draw until November 30. Use a constant 12% annual interest rate, actual calendar days divided by 365, and $1,000 in fees paid separately.",
         "steps": [
-          "50,000 lasts 29 days, then 100,000 lasts one day.",
-          "Interest = (50,000 \u00d7 29 + 100,000) \u00d7 0.12 / 365 = 509.58904110."
+          "The first $50,000 is outstanding for November 1-29: 29 days. Both draws total $100,000 on November 30, which counts as one interest day.",
+          "Interest = ($50,000 \u00d7 29 + $100,000 \u00d7 1) \u00d7 12% / 365 = $509.59, rounded for display. Add $1,000 in separately paid fees for a modeled cost of $1,509.59."
         ],
-        "answer": "Total construction interest: 509.59 under these assumptions.",
+        "answer": "Total construction interest is $509.59 (USD). Add $1,000 in separately paid fees for a modeled interest-plus-fee cost of $1,509.59. The $100,000 in drawn principal remains outstanding.",
         "expected": {
           "label": "Total construction interest",
           "value": 509.5890410958904,

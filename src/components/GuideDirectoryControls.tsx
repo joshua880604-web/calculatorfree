@@ -1,10 +1,9 @@
 'use client';
-import {useEffect,useRef,type ReactNode} from 'react';
+import {useRef,type ReactNode} from 'react';
 const normalize=(text:string)=>text.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 export default function GuideDirectoryControls({children,total}:{children:ReactNode;total:number}) {
  const root=useRef<HTMLDivElement>(null),input=useRef<HTMLInputElement>(null);
  const savedOpen=useRef<Map<HTMLDetailsElement,boolean>|null>(null);
- useEffect(()=>{const controls=root.current?.querySelector<HTMLElement>('[data-guide-search-controls]');if(controls)controls.hidden=false;},[]);
  function filter(value:string) {
   const el=root.current;if(!el)return;
   const tokens=normalize(value).split(/\s+/).filter(Boolean),active=tokens.length>0;
@@ -32,7 +31,7 @@ export default function GuideDirectoryControls({children,total}:{children:ReactN
   const clear=el.querySelector<HTMLButtonElement>('[data-guide-clear]');if(clear)clear.hidden=!value;
  }
  return <div className="guide-directory" ref={root} onClick={event=>{if((event.target as HTMLElement).closest('[data-guide-category]')&&input.current?.value){input.current.value='';filter('');}}}>
-  <div className="guide-directory-search" data-guide-search-controls hidden><label htmlFor="guide-search">Find a guide</label><div className="guide-search-field"><input ref={input} id="guide-search" type="search" placeholder="Try Coast FIRE, PMI or loan payments" onChange={event=>filter(event.target.value)} onKeyDown={event=>{if(event.key==='Escape'&&input.current){input.current.value='';filter('');}}}/><button type="button" data-guide-clear hidden onClick={()=>{if(input.current){input.current.value='';filter('');input.current.focus();}}}>Clear</button></div><p className="guide-directory-status" data-guide-status role="status" aria-live="polite">{total} guides across 7 topics</p></div>
+  <div className="guide-directory-search" data-guide-search-controls><label htmlFor="guide-search">Find a guide</label><div className="guide-search-field"><input ref={input} id="guide-search" type="search" placeholder="Try Coast FIRE, PMI or loan payments" onChange={event=>filter(event.target.value)} onKeyDown={event=>{if(event.key==='Escape'&&input.current){input.current.value='';filter('');}}}/><button type="button" data-guide-clear hidden onClick={()=>{if(input.current){input.current.value='';filter('');input.current.focus();}}}>Clear</button></div><p className="guide-directory-status" data-guide-status role="status" aria-live="polite">{total} guides across 7 topics</p></div>
   {children}<p data-guide-empty hidden>No matching guides. Try a broader term, such as retirement, mortgage or tax.</p>
  </div>;
 }

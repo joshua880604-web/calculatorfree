@@ -152,7 +152,7 @@
           "monthly_subsidy": "0",
           "months": "6"
         },
-        "inputs": "employee_share: 200; employer_share: 600; admin_rate: 2; monthly_subsidy: 0; months: 6",
+        "inputs": "Previous employee contribution: $200 per month; previous employer contribution: $600 per month, for the same coverage tier. Administrative charge: 2% of the full monthly premium; monthly subsidy: $0; planning period: 6 months. All amounts are in USD.",
         "steps": [
           "Full monthly plan cost is $200 + $600 = $800.",
           "The selected 2% administrative charge adds $16.",
@@ -175,7 +175,7 @@
           "monthly_subsidy": "0",
           "months": "6"
         },
-        "inputs": "total_premium: 800; previous_payment: 200; admin_rate: 2; monthly_subsidy: 0; months: 6",
+        "inputs": "Full plan premium before the administrative charge: $800 per month; previous employee payment: $200 per month. Administrative charge: 2% of the full premium; monthly subsidy: $0; planning period: 6 months. Use matching coverage tiers; all amounts are in USD.",
         "steps": [
           "Start with the already-known full $800 premium; do not add employer contributions again.",
           "At 2% and no subsidy, monthly payment is $816."
@@ -197,7 +197,7 @@
           "monthly_subsidy": "300",
           "months": "6"
         },
-        "inputs": "employee_share: 200; employer_share: 600; admin_rate: 2; monthly_subsidy: 300; months: 6",
+        "inputs": "Previous employee contribution: $200 per month; previous employer contribution: $600 per month, for the same coverage tier. Administrative charge: 2% of the full premium. Entered subsidy: $300 per month for all 6 planning months. All amounts are in USD.",
         "steps": [
           "Keep the $816 premium including the administrative charge.",
           "Subtract the entered $300 monthly subsidy, leaving $516.",
@@ -220,7 +220,7 @@
           "monthly_subsidy": "0",
           "months": "1"
         },
-        "inputs": "total_premium: 800; previous_payment: 200; admin_rate: 0; monthly_subsidy: 0; months: 1",
+        "inputs": "Full plan premium: $800 per month; previous employee payment: $200 per month, for the same coverage tier. No administrative charge (0%); monthly subsidy: $0; planning period: 1 month. All amounts are in USD.",
         "steps": [
           "Select 0% administrative charge on the full $800 premium.",
           "One planning month costs $800; the standard 2% ceiling is not a required fee."

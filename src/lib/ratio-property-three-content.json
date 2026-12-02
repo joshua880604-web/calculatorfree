@@ -267,13 +267,13 @@
           "debt": "240000",
           "equity": "160000"
         },
-        "inputs": "debt basis: Total liabilities; debt: 240000; equity: 160000",
+        "inputs": "At the same balance-sheet date, a company reports $240,000 in total liabilities and $160,000 in book shareholders' equity (assets minus liabilities). Use USD and the same company scope for both amounts. Select total liabilities, not just interest-bearing borrowing.",
         "steps": [
-          "Use $240,000 total liabilities and $160,000 matching book equity.",
-          "D/E = 240,000 / 160,000.",
-          "Selected liabilities / (liabilities + equity) = 240,000 / 400,000."
+          "Use $240,000 in total liabilities and $160,000 in matching book equity.",
+          "Debt-to-equity = $240,000 / $160,000 = 1.5000: $1.50 of liabilities for each $1 of book equity.",
+          "Selected liabilities / (liabilities + book equity) = $240,000 / $400,000 = 60%. This percentage has a different denominator from D/E."
         ],
-        "answer": "D/E is 1.5000 and the selected numerator/capital share is 60%.",
+        "answer": "D/E is 1.5000. Total liabilities are 60% of total liabilities plus book equity; neither figure alone establishes a safe borrowing level.",
         "expected": {
           "label": "Debt-to-equity ratio",
           "value": 1.5,
@@ -288,13 +288,13 @@
           "debt": "160000",
           "equity": "160000"
         },
-        "inputs": "debt basis: Interest-bearing debt; debt: 160000; equity: 160000",
+        "inputs": "For the same company, select $160,000 in interest-bearing debt, meaning borrowing that carries interest, and $160,000 in book shareholders' equity. All amounts are USD at the same date and company scope. This numerator excludes other liabilities.",
         "steps": [
-          "For the same company and $160,000 equity, select $160,000 interest-bearing debt rather than $240,000 total liabilities.",
-          "D/E becomes 160,000 / 160,000 = 1.",
-          "The selected capital denominator is 160,000 + 160,000, excluding $80,000 other liabilities."
+          "Select $160,000 in interest-bearing debt rather than the $240,000 total liabilities used in the first example; book equity stays $160,000.",
+          "D/E = $160,000 / $160,000 = 1.0000.",
+          "Selected debt / (selected debt + book equity) = $160,000 / $320,000 = 50%, excluding the illustrative $80,000 of other liabilities."
         ],
-        "answer": "Borrowing-based D/E is 1.0000 and selected debt/capital is 50%; debt/total assets would instead be 40% if assets are $400,000.",
+        "answer": "Borrowing-based D/E is 1.0000, and selected debt/capital is 50%. If total assets are $400,000, debt/assets would be 40%; that is a separate calculation, not the selected 50% measure.",
         "expected": {
           "label": "Debt-to-equity ratio",
           "value": 1.0,
@@ -311,13 +311,13 @@
           "repayment": "40000",
           "equity_injection": "40000"
         },
-        "inputs": "debt basis: Total liabilities; debt: 240000; equity: 160000; repayment: 40000; equity injection: 40000",
+        "inputs": "Start with $240,000 in total liabilities and $160,000 in book shareholders' equity (USD). Repay $40,000 from existing company cash. Separately raise $40,000 in new equity capital and retain it as company cash. Use matching company scope and balance-sheet amounts.",
         "steps": [
-          "Repay $40,000 from existing company cash: liabilities fall to $200,000 and equity stays $160,000.",
-          "Separately raise $40,000 new equity retained as cash: equity becomes $200,000.",
-          "Apply both independent entries: D/E = 200,000 / 200,000."
+          "Repaying $40,000 from existing cash reduces liabilities to $200,000; book equity stays $160,000.",
+          "The separate $40,000 equity injection increases book equity to $200,000 and is retained as cash; it is not counted as the source of the first repayment.",
+          "Applying both independent changes gives D/E = $200,000 / $200,000 = 1.0000. Cash availability, fees and taxes are not tested by this worksheet."
         ],
-        "answer": "D/E moves from 1.5000 to 1.0000; repayment alone gives 1.2500 and new equity alone gives 1.2000.",
+        "answer": "D/E changes from 1.5000 to 1.0000 with both entries. Repayment alone gives 1.2500; new equity alone gives 1.2000. These are ratios, not percentages.",
         "expected": {
           "label": "Debt-to-equity after entered changes",
           "value": 1.0,
@@ -334,13 +334,13 @@
           "repayment": "0",
           "equity_injection": "70000"
         },
-        "inputs": "debt basis: Total liabilities; debt: 100000; equity: -20000; repayment: 0; equity injection: 70000",
+        "inputs": "A company has $100,000 in total liabilities and -$20,000 in book shareholders' equity (USD). Enter $0 repayment and $70,000 in new equity capital retained as company cash. Keep the same company scope; a negative equity balance represents a book deficit.",
         "steps": [
-          "The initial $−20,000 book equity does not receive a meaningful D/E score.",
-          "A $70,000 new equity injection retained in the company increases equity to $50,000.",
-          "Debt remains $100,000, giving an after-change ratio of 2."
+          "With -$20,000 in book equity, the starting D/E is flagged as not meaningful and cannot be used as a positive-equity leverage comparison.",
+          "The $70,000 equity injection changes book equity to -$20,000 + $70,000 = $50,000. No liabilities are repaid.",
+          "Liabilities remain $100,000, so after-change D/E = $100,000 / $50,000 = 2.0000."
         ],
-        "answer": "The before-change ratio stays flagged. After-change D/E is 2.0000 once equity becomes positive.",
+        "answer": "The before-change ratio remains flagged. After-change D/E is 2.0000 once book equity is positive; restoring a positive denominator does not by itself establish financial health.",
         "expected": {
           "label": "Debt-to-equity after entered changes",
           "value": 2.0,
