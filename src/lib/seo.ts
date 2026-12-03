@@ -476,3 +476,6 @@ for(const path of ["/prorated-rent-calculator.html", "/basis-point-calculator.ht
 for(const path of ['/amortization-calculator.html','/credit-card-minimum-payment-calculator.html'])recordWordingUpdate(path,'2026-11-27');
 
 recordWordingUpdate('/auto-loan-calculator.html', '2026-12-01');
+
+// Reviewed comparison-scope copy changed only these three calculator pages.
+for(const path of ['/investment-fee-calculator.html','/credit-card-minimum-payment-calculator.html','/coast-fire-calculator.html'])recordWordingUpdate(path,'2026-12-03');
