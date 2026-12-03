@@ -1,4 +1,5 @@
 import {tool} from './helpers';
+import {investmentFeePlanningMode} from '../investment-fee-planning';
 import {num,select,date,number as n,money,metric,type Values,type Mode,type Result} from '../types';
 const positive=(x:number,label:string)=>{if(x<=0)throw Error(label+' must be greater than zero.');return x;};
 const percent=(v:Values,k:string)=>n(v,k)/100;
@@ -39,6 +40,7 @@ const feeCalc=(v:Values,compare:boolean):Result=>{if(!Number.isInteger(n(v,'year
 const feeTool=tool('investment-fee',[
  {id:'impact',title:'Fee Impact',fields:feeFields,description:'Estimate expense-ratio and advisor-fee costs and their long-term effect on your balance.',formula:'Balance = opening × (1 + return) × (1 − applicable fund fee) × (1 − advisor fee) + year-end deposit.',calculate:v=>feeCalc(v,false)},
  {id:'compare',title:'Compare Fees',fields:[...feeFields,{...num('fund_b','Option B fund expense ratio',.05,'%'),max:100},{...num('advisor_b','Option B advisor fee',0,'%'),max:100}],description:'Compare two fee structures under the same return and annual contribution assumptions.',formula:'Compare annual balance recurrences for option A and B; advantage = B − A.',calculate:v=>feeCalc(v,true)},
+ investmentFeePlanningMode,
 ], 'Estimate investment fee impact, expense ratio costs and financial advisor fees, or compare two fee structures.');
 const realFields=[{...num('nominal','Nominal annual return',8,'%',-99.999)},num('inflation','Annual inflation rate',3,'%',-99.999)];
 const real=tool('real-return',[

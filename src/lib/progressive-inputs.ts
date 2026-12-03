@@ -3,6 +3,12 @@ const g=(title:string,keys:string,collapsed=false):InputGroup=>({title,keys:keys
 const fireAssumptions=g('Return, inflation & withdrawal assumptions','return inflation withdrawal',true);
 export function progressiveInputGroups(id:string,mode:string):InputGroup[]|null{
  switch(id){
+ case 'investment-fee':return mode==='planning'?[
+  g('Investment and return assumption','balance years rate'),
+  g('Contributions','contribution frequency timing'),
+  g('Comparison','compare_options'),
+  ...['a','b'].map(side=>g('Option '+side.toUpperCase()+' fees',['fund','advisor_type','advisor_rate','advisor_flat','tier_count','tier1_limit','tier1_rate','tier2_limit','tier2_rate','tail_rate'].map(key=>'plan_'+key+'_'+side).join(' '))),
+ ]:null;
  case 'fire':return [g('Your savings timeline','age max_age balance monthly'),g('Retirement budget','spending'),fireAssumptions];
  case 'lean-fire':return [g('Your savings timeline','age max_age balance monthly'),g('Essential monthly budget','housing food utilities transport health essentials'),g('Annual provisions and buffer','annual_extra tax_allowance buffer'),fireAssumptions];
  case 'fat-fire':return [g('Your savings timeline','age max_age balance monthly'),g('Core monthly budget','core'),g('Additional annual lifestyle budget','travel housing_extra family lifestyle health_extra'),g('Annual provisions and buffer','annual_extra tax_allowance buffer'),fireAssumptions];

@@ -123,5 +123,5 @@ test("every enabled curve matches the full computed schedule's exact terminal va
     assert.ok(x.trend.points.every(p => Number.isFinite(p.x) && Number.isFinite(p.balance)));
     assert.ok(x.trend.points.length <= 241);
   }
-  assert.equal(count, 79);
+  assert.equal(count, 80);
 });

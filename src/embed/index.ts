@@ -4,6 +4,7 @@ import {embedReport} from '../lib/embed-reports';
 import { guardAttribution } from './attribution';
 import {stockLotDrafts,type StockLotDraft} from '../lib/stock-lots';
 import {coastFieldVisible} from '../lib/coast-household';
+import {investmentFeePlanningFieldVisible} from '../lib/investment-fee-planning-inputs';
 
 type Widget = { id: string; title: string; category:string; mainURL: string; modes: {id:string;title:string;fields:Field[]}[]; initial: Result };
 const config = JSON.parse(document.getElementById('embed-data')!.textContent!) as Widget;
@@ -112,6 +113,18 @@ function renderFields(){
   syncHousehold();syncStockFees();
 }
 function syncHousehold(){
+  if(config.id==='investment-fee'&&active.id==='planning'){
+    // Read raw controls, including disabled drafts, before toggling visibility.
+    // Keep their values in the DOM so changing fee type or enabling B restores
+    // the entered settings; inactive required controls must not block submit.
+    const values=Object.fromEntries(Array.from(fieldset.querySelectorAll<HTMLInputElement|HTMLSelectElement>('input,select'),input=>[input.name,input.value]));
+    for(const wrap of fieldset.querySelectorAll<HTMLElement>('[data-field]')){
+      const visible=investmentFeePlanningFieldVisible(values,wrap.dataset.field!);
+      wrap.hidden=!visible;
+      const input=wrap.querySelector<HTMLInputElement|HTMLSelectElement>('input,select');if(input)input.disabled=!visible;
+    }
+    return;
+  }
   const context=embedContext(config.id,Object.fromEntries(new FormData(form)) as Values,active.id),aside=document.getElementById('embed-context');
   if(context&&aside){
     const label=aside.querySelector('strong'),paragraphs=aside.querySelectorAll('p');if(label)label.textContent=context.label;

@@ -121,6 +121,16 @@ export function resultTrend(id: string, mode: string, values: Values, result: Re
     start = { x: input("age"), balance: input("balance") }; balanceIndex = 2; xLabel = "Age";
     title = id === "ira" ? "IRA balance before withdrawal tax" : "Roth IRA account balance"; balanceLabel = "IRA account balance";
     help = id === "ira" ? "This curve shows the pre-tax IRA account. After-tax withdrawal value and the taxable-account comparison are separate result figures." : "Account balances follow the entered contribution and return assumptions. Qualified-withdrawal rules are explained in the calculation notes.";
+  } else if (id === 'investment-fee' && mode === 'planning' && (
+    matches(['Period','Time (years)','Contribution','Investment growth','Fund fees','Advisor fees','Balance','No-fee balance']) ||
+    matches(['Period','Time (years)','Contribution','Option A growth','Option B growth','Option A fund fees','Option A advisor fees','Option B fund fees','Option B advisor fees','Option A balance','Option B balance','No-fee balance']))) {
+    const comparison=columns.includes('Option B balance');
+    start={x:0,balance:input('balance'),comparison:input('balance')};xIndex=1;
+    balanceIndex=columns.indexOf(comparison?'Option A balance':'Balance');
+    secondaryIndex=columns.indexOf(comparison?'Option B balance':'No-fee balance');
+    secondaryKey='comparison';secondaryLabel=comparison?'Option B':'No modeled fees';balanceLabel=comparison?'Option A':'After modeled fees';
+    title=comparison?'Compare balances after annual fees':'Investment balance with and without modeled fees';
+    help='Periods follow the selected contribution frequency. Fees are deducted annually after growth and before a year-end end-of-period deposit. The same gross return is assumed; no investment outcome is guaranteed.';
   } else if (id === "investment-fee" && mode === "impact" && matches(["Year", "Balance", "Fund fees", "Advisor fees", "Cumulative fees"])) {
     start = { x: 0, balance: input("balance") }; balanceIndex = 1;
     title = "Balance after modeled fees"; balanceLabel = "After-fee balance";

@@ -1,4 +1,5 @@
 import mcaBackdoorContent from './mca-backdoor-content.json';
+import investmentFeePlanningExamples from './investment-fee-planning-content.json';
 import roaAssumptionContent from './roa-assumption-content.json';
 import rsuEsppContent from './rsu-espp-content.json';
 import ladderIrmaaContent from './ladder-irmaa-content.json';
@@ -1181,3 +1182,6 @@ relatedCalculatorIds["merchant-cash-advance"]=["invoice-factoring", "business-li
 for(const linked of relatedCalculatorIds["merchant-cash-advance"])relatedCalculatorIds[linked]=[...new Set(["merchant-cash-advance",...(relatedCalculatorIds[linked]??[])])];
 relatedCalculatorIds["backdoor-roth-ira"]=["ira", "roth-ira", "roth-conversion-ladder", "income-tax", "irmaa"];
 for(const linked of relatedCalculatorIds["backdoor-roth-ira"])relatedCalculatorIds[linked]=[...new Set(["backdoor-roth-ira",...(relatedCalculatorIds[linked]??[])])];
+
+// Append the new mode's examples without changing the five reviewed legacy cases.
+guides['investment-fee'].examples.push(...investmentFeePlanningExamples as unknown as Guide['examples']);
