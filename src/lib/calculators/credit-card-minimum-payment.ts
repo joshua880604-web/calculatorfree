@@ -1,4 +1,5 @@
 import {tool} from './helpers';
+import {creditMinimumComparisonModeDefinition} from '../credit-minimum-comparison';
 import {minimumPaymentPlan,type MinimumPlan} from '../credit-minimum';
 import {num,select,money,metric,number as read,type Values,type Result} from '../types';
 export function cardMinimumResult(v:Values):Result{
@@ -28,3 +29,4 @@ export const cardMinimumCalculator=tool('credit-card-minimum-payment',[{id:'mini
  {...select('interest_extra','Add monthly interest to the percentage amount?',['Yes','No'],'Yes'),hint:'Yes: percent of opening balance plus interest. No: percent of opening balance alone. The dollar floor applies to the combined minimum.'},
  {...num('extra','Extra above each monthly minimum',0,'$'),max:1e9,hint:'A fixed extra amount on top of the changing minimum, not a fixed total payment.'}
  ],calculate:cardMinimumResult}], 'Use this free credit card minimum payment calculator to estimate the first payment, payoff time and interest. Compare minimum-only payments with paying a little extra each month.');
+cardMinimumCalculator.modes.push(creditMinimumComparisonModeDefinition(cardMinimumCalculator.modes[0].fields));

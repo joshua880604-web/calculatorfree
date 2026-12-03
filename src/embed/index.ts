@@ -5,6 +5,8 @@ import { guardAttribution } from './attribution';
 import {stockLotDrafts,type StockLotDraft} from '../lib/stock-lots';
 import {coastFieldVisible} from '../lib/coast-household';
 import {investmentFeePlanningFieldVisible} from '../lib/investment-fee-planning-inputs';
+import {creditMinimumComparisonFieldVisible} from '../lib/credit-minimum-comparison-inputs';
+import {isCreditMinimumComparison} from '../lib/credit-minimum-comparison-contract';
 
 type Widget = { id: string; title: string; category:string; mainURL: string; modes: {id:string;title:string;fields:Field[]}[]; initial: Result };
 const config = JSON.parse(document.getElementById('embed-data')!.textContent!) as Widget;
@@ -13,6 +15,10 @@ const output = document.getElementById('embed-result')!, status = document.getEl
 const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
 const modePicker = document.querySelector<HTMLSelectElement>('#embed-mode');
 let active = config.modes[0], token = 0;
+let creditMinimumDraft: Values = {};
+function creditMinimumValues(): Values {
+  return {...creditMinimumDraft, ...Object.fromEntries(Array.from(fieldset.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input[name],select[name]'), input => [input.name, input.value]))};
+}
 let model: Promise<typeof import('../lib/calculate-client')> | undefined;
 function loadModel() {
  return model??=import('../lib/calculate-client').catch(()=>{model=undefined;throw new Error('The calculator could not load. Check your connection and try again, or open the full calculator.');});
@@ -31,16 +37,16 @@ function renderResult(result: Result) {
   if(result.notes?.length){const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Assumptions and limitations';details.append(summary);for(const note of result.notes){const p=document.createElement('p');p.textContent=note;details.append(p);}output.append(details);}
   const report=embedReport(config.id,result);
   if(report){
-   const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent=report.title==='Calculation details'?report.title:'Key comparison · '+report.title;details.className='embed-key-report';details.append(summary);let rendered=false;
+   const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent=isCreditMinimumComparison(result)?'Compare your payment strategies':report.title==='Calculation details'?report.title:'Key comparison · '+report.title;details.className='embed-key-report';details.append(summary);let rendered=false;
    details.addEventListener('toggle',()=>{if(!details.open||rendered)return;rendered=true;
     const help=document.createElement('p');help.textContent='Scroll the table horizontally on smaller screens. Figures are model scenarios, not forecasts.';details.append(help);
     const region=document.createElement('div');region.className='embed-report-scroll';region.tabIndex=0;region.setAttribute('role','region');region.setAttribute('aria-label',report.title);
-    const table=document.createElement('table'),caption=document.createElement('caption');caption.textContent=report.title;table.append(caption);
+    const table=document.createElement('table'),caption=document.createElement('caption');caption.textContent=isCreditMinimumComparison(result)?'Payment strategy comparison':report.title;table.append(caption);
     const head=document.createElement('thead'),header=document.createElement('tr');for(const label of report.columns){const th=document.createElement('th');th.scope='col';th.textContent=label;header.append(th);}head.append(header);table.append(head);
     const body=document.createElement('tbody');for(const row of report.rows){const tr=document.createElement('tr');row.forEach((value,i)=>{const cell=document.createElement(i===0?'th':'td');if(i===0)(cell as HTMLTableCellElement).scope='row';cell.textContent=typeof value==='number'?new Intl.NumberFormat('en-US',/tax year/i.test(report.columns[i])?{useGrouping:false,maximumFractionDigits:0}:{maximumFractionDigits:report.columns[i].includes('%')?4:2}).format(value):value;tr.append(cell);});body.append(tr);}table.append(body);region.append(table);details.append(region);
     const note=document.createElement('p');note.textContent=report.note+(report.totalRows>report.rows.length?' Showing the first '+report.rows.length+' of '+report.totalRows+' rows.':'');details.append(note);
     const more=document.createElement('a');more.href=config.mainURL;more.target='_blank';more.rel='nofollow noopener';more.textContent='Open full calculator for complete reports and assumptions →';details.append(more);
-   });output.append(details);
+   });output.append(details);if(isCreditMinimumComparison(result))details.open=true;
   }
   output.hidden=false;
 }
@@ -107,12 +113,20 @@ function renderFields(){
     if(input instanceof HTMLSelectElement){for(const value of field.options??[]){const option=document.createElement('option');option.value=value;option.textContent=value;input.append(option);}}
     else if(input instanceof HTMLTextAreaElement){input.rows=5;input.required=!field.optional;wrap.classList.add('field-wide');}
     else {input.type=field.type==='date'?'date':'number';if(input.type==='number'){input.step=String(field.step??'any');if(field.min!==undefined)input.min=String(field.min);if(field.max!==undefined)input.max=String(field.max);}input.required=!field.optional;}
-    input.value=String(field.value);wrap.append(label,input);
+    input.value=config.id==='credit-card-minimum-payment'?(creditMinimumDraft[field.key]??String(field.value)):String(field.value);wrap.append(label,input);
     if(field.hint){const hint=document.createElement('small');hint.id=input.id+'-hint';hint.textContent=field.hint;input.setAttribute('aria-describedby',hint.id);wrap.append(hint);}fieldset.append(wrap);
   }
   syncHousehold();syncStockFees();
 }
 function syncHousehold(){
+  if(config.id==='credit-card-minimum-payment'&&active.id==='compare-strategies'){
+    const values=creditMinimumValues();
+    for(const wrap of fieldset.querySelectorAll<HTMLElement>('[data-field]')){
+      const visible=creditMinimumComparisonFieldVisible(values,wrap.dataset.field!);wrap.hidden=!visible;
+      const input=wrap.querySelector<HTMLInputElement|HTMLSelectElement>('input,select');if(input)input.disabled=!visible;
+    }
+    return;
+  }
   if(config.id==='investment-fee'&&active.id==='planning'){
     // Read raw controls, including disabled drafts, before toggling visibility.
     // Keep their values in the DOM so changing fee type or enabling B restores
@@ -145,15 +159,15 @@ function syncHousehold(){
 }
 function changed(){syncHousehold();syncStockFees();token++;submit.disabled=false;form.setAttribute('aria-busy','false');output.hidden=true;status.textContent='Inputs changed. Select Calculate to update the result.';}
 form.addEventListener('input',changed);form.addEventListener('change',changed);
-modePicker?.addEventListener('change',()=>{active=config.modes.find(mode=>mode.id===modePicker.value)!;renderFields();changed();});
+modePicker?.addEventListener('change',()=>{if(config.id==='credit-card-minimum-payment')creditMinimumDraft=creditMinimumValues();active=config.modes.find(mode=>mode.id===modePicker.value)!;renderFields();changed();});
 form.addEventListener('submit',async event=>{
-  event.preventDefault();const request=++token,modeId=active.id,values=Object.fromEntries(new FormData(form)) as Values;
+  event.preventDefault();const request=++token,modeId=active.id,values=config.id==='credit-card-minimum-payment'?creditMinimumValues():Object.fromEntries(new FormData(form)) as Values;
   submit.disabled=true;form.setAttribute('aria-busy','true');status.textContent='Calculating…';
   try{const client=await loadModel();if(request!==token)return;const result=await client.runClientCalculation(config.id,config.category,modeId,values);if(request!==token)return;renderResult(result);status.textContent='Calculation updated.';}
   catch(error){if(request!==token)return;output.hidden=true;status.textContent=error instanceof Error?error.message:'The calculator could not load. Check your connection and try again.';}
   finally{if(request===token){submit.disabled=false;form.setAttribute('aria-busy','false');}}
 });
-form.addEventListener('reset',event=>{event.preventDefault();token++;active=config.modes[0];if(modePicker)modePicker.value=active.id;renderFields();renderResult(config.initial);status.textContent='Inputs reset to example values.';submit.disabled=false;form.setAttribute('aria-busy','false');});
+form.addEventListener('reset',event=>{event.preventDefault();token++;if(config.id==='credit-card-minimum-payment')creditMinimumDraft={};active=config.modes[0];if(modePicker)modePicker.value=active.id;renderFields();renderResult(config.initial);status.textContent='Inputs reset to example values.';submit.disabled=false;form.setAttribute('aria-busy','false');});
 // Browser-native validation and the same shared model validation both remain active.
 renderFields();renderResult(config.initial);submit.disabled=false;
 guardAttribution(document.querySelector<HTMLElement>('footer#embed-credit')!,config.mainURL);

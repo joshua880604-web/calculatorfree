@@ -38,6 +38,7 @@ export const savingsChoices: ModeChoice[] = [
 
 // Scopes describe input meaning, not just matching field keys. Nothing is persisted.
 export function modeDraftScope(calculatorId: string, modeId: string): string | undefined {
+  if (calculatorId === 'credit-card-minimum-payment' && ['minimum', 'compare-strategies'].includes(modeId)) return 'credit-minimum';
   if (calculatorId === "cash-on-cash-return" || calculatorId === "cap-rate") return modeId;
   if (calculatorId === "mortgage") return "mortgage";
   if (calculatorId === "mortgage-payoff") return modeId.split("-")[0];
