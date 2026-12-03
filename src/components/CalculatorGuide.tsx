@@ -26,6 +26,7 @@ import GlossaryLinks from './GlossaryLinks';
 import RoiReference from './RoiReference';
 import { longTailHref } from '@/lib/long-tail-content';
 import GuideDisclosure from './GuideDisclosure';
+import CalculatorComparisonNotes from './CalculatorComparisonNotes';
 import {compactReadingIds,compactReadingLeadExamples,compactReadingSections} from '@/lib/compact-reading';
 import './compact-reading.css';
 import FundFeesCdReference,{hasFundFeesCdReference} from './FundFeesCdReference';
@@ -89,6 +90,7 @@ export default function CalculatorGuide({
           {calculator.id==='pmi' && <PmiRateReference/>}{!hasRepaymentComparison(calculator.id)&&!hasFundFeesCdReference(calculator.id)&&!hasTaxPriceReference(calculator.id)&&<RemainingFinanceReference id={calculator.id}/>}<RepaymentComparison id={calculator.id}/><FundFeesCdReference id={calculator.id}/><RefinancePayoffRentBuyReference id={calculator.id}/><TaxPriceReference id={calculator.id}/><h2 id="worked-examples">Worked examples</h2>
           {foldExamples?<>{workedExamples?.[0]}{workedExamples&&workedExamples.length>1&&<GuideDisclosure title={'More worked examples ('+(workedExamples.length-1)+')'}>{workedExamples.slice(1)}</GuideDisclosure>}</>:workedExamples}
           {calculator.id === "rmd" && <RmdReference/>}
+          <CalculatorComparisonNotes id={calculator.id}/>
           <h2 id="common-questions">Common questions</h2>
           {guide.questions.map((item) => foldQuestions ? <details className="guide-disclosure guide-question" key={item.question}>
               <summary><h3>{item.question}</h3></summary>

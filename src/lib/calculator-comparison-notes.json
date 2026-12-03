@@ -1,0 +1,34 @@
+{
+  "investment-fee": {
+    "heading": "How to compare investment-fee calculators",
+    "paragraphs": [
+      "Use this calculator to compare percentage-based fund and advisor fees under a stated return basis. Choose Before fund fees for a gross return, or After fund fees when the entered return already includes fund expenses. In the latter case, the model does not deduct the fund expense ratio again. Annual contributions arrive at year end.",
+      "Fees paid and the ending-balance reduction are different measures: the reduction also includes the growth those deducted fees could have earned. Do not add the two amounts together.",
+      "NerdWallet’s advisor-fee calculator describes fixed-percentage AUM fees, tiered AUM fees and flat annual fees. Those options may suit a contract this tool does not model. Our model excludes flat or tiered advisor fees, taxes, sales loads and trading costs. Match return basis, contribution timing and fee treatment before comparing results."
+    ],
+    "sources": [
+      {
+        "href": "https://www.nerdwallet.com/financial-advisors/calculators/financial-advisor-fee-calculator",
+        "label": "NerdWallet: advisor fee types and calculator"
+      }
+    ]
+  },
+  "credit-card-minimum-payment": {
+    "heading": "Compare the payment rule, not just the payoff date",
+    "paragraphs": [
+      "Choose the minimum-payment percentage, dollar floor and whether monthly interest is added to the percentage amount. The calculator recalculates the minimum as the balance falls, then adds your selected fixed extra amount. This is different from keeping the total monthly payment fixed.",
+      "For a hypothetical $5,000 balance at 24% APR, a 2% minimum plus interest and a $25 floor, minimum-only payments take 138 months and produce $4,625.07 in modeled interest. Adding $50 above each recalculated minimum reduces that to 53 months and $2,273.94 in interest.",
+      "These examples use APR divided by twelve for monthly interest, with no new purchases, fees or rate changes. Your issuer may use daily accrual, different minimum rules and statement rounding. Match those assumptions before comparing calculators, and use your statement for the actual minimum due."
+    ],
+    "sources": []
+  },
+  "coast-fire": {
+    "heading": "Compare Coast FIRE assumptions before comparing numbers",
+    "paragraphs": [
+      "This calculator expresses money in today’s USD and adjusts the assumed nominal return using (1 + return) / (1 + inflation) − 1. With a 7% nominal return and 2.5% inflation assumption, the real annual rate is about 4.39024%. Simple subtraction would give 4.5%, so the two methods need not produce the same target.",
+      "Monthly investments arrive at month end and maintain their purchasing power. On the modeled path, they stop after the first whole month that reaches the Coast threshold. If you meet the threshold today, no future contributions are used; if you do not reach it by your target age, the result says so.",
+      "Reaching Coast FIRE does not fund living costs before retirement or establish that withdrawals are sustainable. This is a constant-return model; taxes, market volatility, account-access rules and benefits are not simulated."
+    ],
+    "sources": []
+  }
+}

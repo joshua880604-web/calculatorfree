@@ -273,3 +273,6 @@ wordingReviewDates["/single-credit-card-payoff-calculator.html"]="2026-11-25";
 Object.assign(wordingReviewDates,Object.fromEntries(["/prorated-rent-calculator.html", "/basis-point-calculator.html", "/credit-utilization-calculator.html", "/operating-cash-flow-calculator.html", "/business-line-of-credit-calculator.html", "/guides/how-to-prorate-rent-by-days/", "/guides/basis-points-vs-percentage-points/", "/guides/how-to-calculate-credit-utilization/", "/guides/operating-cash-flow-vs-net-income/", "/guides/business-line-of-credit-vs-term-loan/", "/guides/"].map(path=>[path,"2026-11-25"])));
 
 Object.assign(wordingReviewDates,Object.fromEntries(['/glossary/','/glossary/down-payment/','/down-payment-calculator.html','/mortgage-calculator.html','/auto-loan-calculator.html','/house-hacking-calculator.html','/closing-cost-calculator.html'].map(path=>[path,'2026-12-01'])));
+
+// Match the three reviewed calculator comparison-note updates.
+Object.assign(wordingReviewDates,Object.fromEntries(['/investment-fee-calculator.html','/credit-card-minimum-payment-calculator.html','/coast-fire-calculator.html'].map(path=>[path,'2026-12-03'])));
