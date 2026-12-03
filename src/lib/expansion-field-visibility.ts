@@ -1,5 +1,7 @@
 import type {Values} from './types';
+import {investmentFeePlanningFieldVisible} from './investment-fee-planning-inputs';
 export function expansionFieldVisible(id:string,values:Values,key:string){
+ if(id==='investment-fee'&&key.startsWith('plan_'))return investmentFeePlanningFieldVisible(values,key);
  if(id==='assumable-mortgage'&&['gap_rate','gap_months','gap_fees'].includes(key)){const gap=Number(values.price)-Number(values.assumed_balance)-Number(values.buyer_cash);return !Number.isFinite(gap)||gap>0;}
  if(id==='rsu-tax'&&key==='prior_supplemental')return values.method==='2026 optional supplemental method';
  if(id==='rsu-tax'&&key==='actual_federal')return values.method==='Enter actual federal withholding';

@@ -1,0 +1,134 @@
+[
+  {
+    "title": "Monthly deposits with no modeled fees",
+    "mode": "planning",
+    "values": {
+      "balance": "1000",
+      "years": "1",
+      "rate": "0",
+      "contribution": "100",
+      "frequency": "Monthly",
+      "timing": "End of period",
+      "compare_options": "No",
+      "plan_fund_a": "0",
+      "plan_advisor_type_a": "Percentage of assets",
+      "plan_advisor_rate_a": "0",
+      "plan_advisor_flat_a": "0",
+      "plan_tier_count_a": "2",
+      "plan_tier1_limit_a": "500000",
+      "plan_tier1_rate_a": "1",
+      "plan_tier2_limit_a": "1000000",
+      "plan_tier2_rate_a": "0.75",
+      "plan_tail_rate_a": "0.5",
+      "plan_fund_b": "0.05",
+      "plan_advisor_type_b": "Percentage of assets",
+      "plan_advisor_rate_b": "0",
+      "plan_advisor_flat_b": "0",
+      "plan_tier_count_b": "2",
+      "plan_tier1_limit_b": "500000",
+      "plan_tier1_rate_b": "1",
+      "plan_tier2_limit_b": "1000000",
+      "plan_tier2_rate_b": "0.75",
+      "plan_tail_rate_b": "0.5"
+    },
+    "inputs": "Start with $1,000 (USD) and contribute $100 at the end of each month for one year. Use a hypothetical 0% annual return and zero fund and advisor fees to isolate the deposits.",
+    "steps": [
+      "Twelve monthly deposits contribute 12 × $100 = $1,200.",
+      "Starting assets plus deposits = $1,000 + $1,200 = $2,200."
+    ],
+    "answer": "The modeled ending balance is $2,200 (USD), with no fees or investment growth. Changing frequency to Annually would make the same $100 input a once-a-year deposit; it does not automatically become $1,200.",
+    "expected": {
+      "label": "Ending balance after modeled fees",
+      "value": 2200,
+      "tolerance": 0.000001
+    }
+  },
+  {
+    "title": "A flat annual fee versus a percentage fee",
+    "mode": "planning",
+    "values": {
+      "balance": "10000",
+      "years": "2",
+      "rate": "0",
+      "contribution": "0",
+      "frequency": "Annually",
+      "timing": "End of period",
+      "compare_options": "Yes",
+      "plan_fund_a": "0",
+      "plan_advisor_type_a": "Flat annual amount",
+      "plan_advisor_rate_a": "0",
+      "plan_advisor_flat_a": "100",
+      "plan_tier_count_a": "2",
+      "plan_tier1_limit_a": "500000",
+      "plan_tier1_rate_a": "1",
+      "plan_tier2_limit_a": "1000000",
+      "plan_tier2_rate_a": "0.75",
+      "plan_tail_rate_a": "0.5",
+      "plan_fund_b": "0",
+      "plan_advisor_type_b": "Percentage of assets",
+      "plan_advisor_rate_b": "1",
+      "plan_advisor_flat_b": "0",
+      "plan_tier_count_b": "2",
+      "plan_tier1_limit_b": "500000",
+      "plan_tier1_rate_b": "1",
+      "plan_tier2_limit_b": "1000000",
+      "plan_tier2_rate_b": "0.75",
+      "plan_tail_rate_b": "0.5"
+    },
+    "inputs": "Compare two hypothetical advisor quotes on $10,000 (USD) for two years, with no deposits, no fund fee and a 0% return. Option A charges $100 per year; Option B charges 1% of year-end assets.",
+    "steps": [
+      "Option A deducts $100 twice: $10,000 − $200 = $9,800.",
+      "Option B charges $100 in year one and $99 in year two: $9,801 remains."
+    ],
+    "answer": "Option B ends $1 (USD) higher in this example. Its $199 in modeled fees is slightly below Option A’s $200. This compares the entered costs only, not the quality or value of the advisors’ services. Both fees are paid from the portfolio before any year-end end-of-period deposit.",
+    "expected": {
+      "label": "Option A ending balance",
+      "value": 9800,
+      "tolerance": 0.000001
+    }
+  },
+  {
+    "title": "Three marginal advisor-fee tiers",
+    "mode": "planning",
+    "values": {
+      "balance": "750000",
+      "years": "1",
+      "rate": "0",
+      "contribution": "0",
+      "frequency": "Annually",
+      "timing": "End of period",
+      "compare_options": "No",
+      "plan_fund_a": "0",
+      "plan_advisor_type_a": "Tiered percentages",
+      "plan_advisor_rate_a": "0",
+      "plan_advisor_flat_a": "0",
+      "plan_tier_count_a": "3",
+      "plan_tier1_limit_a": "500000",
+      "plan_tier1_rate_a": "1",
+      "plan_tier2_limit_a": "1000000",
+      "plan_tier2_rate_a": "0.75",
+      "plan_tail_rate_a": "0.5",
+      "plan_fund_b": "0.05",
+      "plan_advisor_type_b": "Percentage of assets",
+      "plan_advisor_rate_b": "0",
+      "plan_advisor_flat_b": "0",
+      "plan_tier_count_b": "2",
+      "plan_tier1_limit_b": "500000",
+      "plan_tier1_rate_b": "1",
+      "plan_tier2_limit_b": "1000000",
+      "plan_tier2_rate_b": "0.75",
+      "plan_tail_rate_b": "0.5"
+    },
+    "inputs": "Use $750,000 (USD), no deposits, no fund fee and a hypothetical 0% return for one year. The entered advisor rates are 1% on the first $500,000, 0.75% on the next $500,000, and 0.5% above $1 million.",
+    "steps": [
+      "The first $500,000 costs $5,000; the remaining $250,000 costs $1,875.",
+      "Total modeled advisor fee = $6,875; ending balance = $750,000 − $6,875 = $743,125."
+    ],
+    "answer": "The modeled ending balance is $743,125 (USD). Only the assets within each tier receive that tier’s rate; the top rate is not applied to the whole portfolio. No assets reach the final tier in this example. These are illustrative rates, not a quoted market fee schedule.",
+    "expected": {
+      "label": "Ending balance after modeled fees",
+      "value": 743125,
+      "tolerance": 0.000001
+    }
+  }
+]

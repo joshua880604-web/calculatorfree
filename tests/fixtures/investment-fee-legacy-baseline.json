@@ -1,0 +1,3008 @@
+[
+  {
+    "origin": "default",
+    "caseName": "impact",
+    "mode": "impact",
+    "values": {
+      "balance": "10000",
+      "deposit": "1000",
+      "years": "20",
+      "rate": "8",
+      "basis": "Before fund fees",
+      "fund": "0.2",
+      "advisor": "0"
+    },
+    "result": {
+      "metrics": [
+        {
+          "label": "Ending balance after modeled fees",
+          "value": 89461.83266586284,
+          "format": "money"
+        },
+        {
+          "label": "Modeled fees paid",
+          "value": 1650.0200225881763,
+          "format": "money"
+        },
+        {
+          "label": "Ending balance without modeled fees",
+          "value": 92371.53573660941,
+          "format": "money"
+        },
+        {
+          "label": "Balance reduction including lost growth",
+          "value": 2909.7030707465747,
+          "format": "money"
+        }
+      ],
+      "columns": [
+        "Year",
+        "Balance",
+        "Fund fees",
+        "Advisor fees",
+        "Cumulative fees"
+      ],
+      "rows": [
+        [
+          1,
+          11778.4,
+          21.6,
+          0,
+          21.6
+        ],
+        [
+          2,
+          13695.230656,
+          25.441344,
+          0,
+          47.041344
+        ],
+        [
+          3,
+          15761.26741026304,
+          29.581698216960003,
+          0,
+          76.62304221696
+        ],
+        [
+          4,
+          17988.12446547792,
+          34.04433760616817,
+          0,
+          110.66737982312817
+        ],
+        [
+          5,
+          20388.320073870724,
+          38.85434884543231,
+          0,
+          149.52172866856048
+        ],
+        [
+          6,
+          22975.346908420823,
+          44.03877135956076,
+          0,
+          193.56050002812125
+        ],
+        [
+          7,
+          25763.7479117723,
+          49.626749322188985,
+          0,
+          243.18724935031025
+        ],
+        [
+          8,
+          28769.19804922466,
+          55.649695489428176,
+          0,
+          298.8369448397384
+        ],
+        [
+          9,
+          32008.592425376308,
+          62.141467786325265,
+          0,
+          360.9784126260637
+        ],
+        [
+          10,
+          35500.1412597676,
+          69.13855963881284,
+          0,
+          430.1169722648765
+        ],
+        [
+          11,
+          39263.47225542792,
+          76.68030512109803,
+          0,
+          506.79727738597455
+        ],
+        [
+          12,
+          43319.74093579043,
+          84.80910007172432,
+          0,
+          591.6063774576988
+        ],
+        [
+          13,
+          47691.749570232365,
+          93.57064042130735,
+          0,
+          685.1770178790061
+        ],
+        [
+          14,
+          52404.075356779256,
+          103.01417907170192,
+          0,
+          788.1911969507081
+        ],
+        [
+          15,
+          57483.20858255096,
+          113.19280277064321,
+          0,
+          901.3839997213513
+        ],
+        [
+          16,
+          62957.701538616726,
+          124.16373053831008,
+          0,
+          1025.5477302596614
+        ],
+        [
+          17,
+          68858.32902638265,
+          135.98863532341213,
+          0,
+          1161.5363655830736
+        ],
+        [
+          18,
+          75218.26135779628,
+          148.73399069698652,
+          0,
+          1310.27035628006
+        ],
+        [
+          19,
+          82073.25082188714,
+          162.47144453283997,
+          0,
+          1472.7418008129
+        ],
+        [
+          20,
+          89461.83266586284,
+          177.27822177527625,
+          0,
+          1650.0200225881763
+        ]
+      ],
+      "notes": [
+        "Annual model: returns apply to the opening balance, fund fees (if not already in return) then advisor fees are charged on post-growth assets; the contribution is deposited at year end. Published fund returns often already include the expense ratio: choose After fund fees to avoid deducting it twice. This simplified annual deduction differs from daily fund accrual.",
+        "The comparison keeps the same entered return and contributions. For After fund fees, fund fees are not deducted again and different funds require comparable net-return assumptions. Reported total fees exclude fund fees already embedded in a net return. No tax, loads, trading fees or fee tiers are modeled."
+      ]
+    },
+    "presetHref": "/investment-fee-calculator#calc=share_version=1&mode=impact&balance=10000&deposit=1000&years=20&rate=8&basis=Before+fund+fees&fund=0.2&advisor=0",
+    "shareHref": "https://www.calculatorfree.io/investment-fee-calculator#calc=share_version=1&mode=impact&balance=10000&deposit=1000&years=20&rate=8&basis=Before+fund+fees&fund=0.2&advisor=0"
+  },
+  {
+    "origin": "default",
+    "caseName": "compare",
+    "mode": "compare",
+    "values": {
+      "balance": "10000",
+      "deposit": "1000",
+      "years": "20",
+      "rate": "8",
+      "basis": "Before fund fees",
+      "fund": "0.2",
+      "advisor": "0",
+      "fund_b": "0.05",
+      "advisor_b": "0"
+    },
+    "result": {
+      "metrics": [
+        {
+          "label": "Option A ending balance",
+          "value": 89461.83266586284,
+          "format": "money"
+        },
+        {
+          "label": "Option B ending balance",
+          "value": 91634.83866509792,
+          "format": "money"
+        },
+        {
+          "label": "Option B balance advantage",
+          "value": 2173.005999235087,
+          "format": "money"
+        },
+        {
+          "label": "Option A modeled fees paid",
+          "value": 1650.0200225881763,
+          "format": "money"
+        },
+        {
+          "label": "Option B modeled fees paid",
+          "value": 418.8624827479593,
+          "format": "money"
+        }
+      ],
+      "columns": [
+        "Year",
+        "Option A balance",
+        "Option B balance"
+      ],
+      "rows": [
+        [
+          1,
+          11778.4,
+          11794.6
+        ],
+        [
+          2,
+          13695.230656,
+          13731.798916000002
+        ],
+        [
+          3,
+          15761.26741026304,
+          15822.927657865363
+        ],
+        [
+          4,
+          17988.12446547792,
+          18080.217489559345
+        ],
+        [
+          5,
+          20388.320073870724,
+          20516.87157127973
+        ],
+        [
+          6,
+          22975.346908420823,
+          23147.14218633362
+        ],
+        [
+          7,
+          25763.7479117723,
+          25986.41410445969
+        ],
+        [
+          8,
+          28769.19804922466,
+          29051.294569200058
+        ],
+        [
+          9,
+          32008.592425376308,
+          32359.710435668698
+        ],
+        [
+          10,
+          35500.1412597676,
+          35931.01302688693
+        ],
+        [
+          11,
+          39263.47225542792,
+          39786.09132200337
+        ],
+        [
+          12,
+          43319.74093579043,
+          43947.494138449765
+        ],
+        [
+          13,
+          47691.749570232365,
+          48439.56202269099
+        ],
+        [
+          14,
+          52404.075356779256,
+          53288.569621014016
+        ],
+        [
+          15,
+          57483.20858255096,
+          58522.8793630998
+        ],
+        [
+          16,
+          62957.701538616726,
+          64173.10735729171
+        ],
+        [
+          17,
+          68858.32902638265,
+          70272.3024679021
+        ],
+        [
+          18,
+          75218.26135779628,
+          76856.13962200162
+        ],
+        [
+          19,
+          82073.25082188714,
+          83963.12847636588
+        ],
+        [
+          20,
+          89461.83266586284,
+          91634.83866509792
+        ]
+      ],
+      "notes": [
+        "Annual model: returns apply to the opening balance, fund fees (if not already in return) then advisor fees are charged on post-growth assets; the contribution is deposited at year end. Published fund returns often already include the expense ratio: choose After fund fees to avoid deducting it twice. This simplified annual deduction differs from daily fund accrual.",
+        "The comparison keeps the same entered return and contributions. For After fund fees, fund fees are not deducted again and different funds require comparable net-return assumptions. Reported total fees exclude fund fees already embedded in a net return. No tax, loads, trading fees or fee tiers are modeled."
+      ]
+    },
+    "presetHref": "/investment-fee-calculator#calc=share_version=1&mode=compare&balance=10000&deposit=1000&years=20&rate=8&basis=Before+fund+fees&fund=0.2&advisor=0&fund_b=0.05&advisor_b=0",
+    "shareHref": "https://www.calculatorfree.io/investment-fee-calculator#calc=share_version=1&mode=compare&balance=10000&deposit=1000&years=20&rate=8&basis=Before+fund+fees&fund=0.2&advisor=0&fund_b=0.05&advisor_b=0"
+  },
+  {
+    "origin": "worked examples",
+    "caseName": "One year of a 1% advisor fee",
+    "mode": "impact",
+    "values": {
+      "balance": "10000",
+      "deposit": "0",
+      "years": "1",
+      "rate": "10",
+      "basis": "Before fund fees",
+      "fund": "0",
+      "advisor": "1"
+    },
+    "original": {
+      "title": "One year of a 1% advisor fee",
+      "mode": "impact",
+      "values": {
+        "balance": 10000,
+        "deposit": 0,
+        "years": 1,
+        "rate": 10,
+        "basis": "Before fund fees",
+        "fund": 0,
+        "advisor": 1
+      },
+      "inputs": "Start with $10,000 (USD), make no new deposits and model one year at an assumed 10% annual return before fund fees. Set the fund expense ratio to 0% and the annual advisor fee to 1%. The advisor fee is charged after growth; no tax or sales load is modeled.",
+      "steps": [
+        "Growth produces 10,000 × 1.10 = 11,000.",
+        "Advisor fee = 11,000 × 1% = 110; ending balance = 10,890."
+      ],
+      "answer": "The modeled ending balance is $10,890 (USD), after a $110 advisor fee. The 1% fee applies to the $11,000 post-growth balance, not the $10,000 opening investment.",
+      "expected": {
+        "label": "Ending balance after modeled fees",
+        "value": 10890,
+        "tolerance": 0.00001
+      }
+    },
+    "result": {
+      "metrics": [
+        {
+          "label": "Ending balance after modeled fees",
+          "value": 10890,
+          "format": "money"
+        },
+        {
+          "label": "Modeled fees paid",
+          "value": 110,
+          "format": "money"
+        },
+        {
+          "label": "Ending balance without modeled fees",
+          "value": 11000,
+          "format": "money"
+        },
+        {
+          "label": "Balance reduction including lost growth",
+          "value": 110,
+          "format": "money"
+        }
+      ],
+      "columns": [
+        "Year",
+        "Balance",
+        "Fund fees",
+        "Advisor fees",
+        "Cumulative fees"
+      ],
+      "rows": [
+        [
+          1,
+          10890,
+          0,
+          110,
+          110
+        ]
+      ],
+      "notes": [
+        "Annual model: returns apply to the opening balance, fund fees (if not already in return) then advisor fees are charged on post-growth assets; the contribution is deposited at year end. Published fund returns often already include the expense ratio: choose After fund fees to avoid deducting it twice. This simplified annual deduction differs from daily fund accrual.",
+        "The comparison keeps the same entered return and contributions. For After fund fees, fund fees are not deducted again and different funds require comparable net-return assumptions. Reported total fees exclude fund fees already embedded in a net return. No tax, loads, trading fees or fee tiers are modeled."
+      ]
+    },
+    "presetHref": "/investment-fee-calculator#calc=share_version=1&mode=impact&balance=10000&deposit=0&years=1&rate=10&basis=Before+fund+fees&fund=0&advisor=1",
+    "shareHref": "https://www.calculatorfree.io/investment-fee-calculator#calc=share_version=1&mode=impact&balance=10000&deposit=0&years=1&rate=10&basis=Before+fund+fees&fund=0&advisor=1"
+  },
+  {
+    "origin": "worked examples",
+    "caseName": "Fund fees already in the quoted return",
+    "mode": "impact",
+    "values": {
+      "balance": "10000",
+      "deposit": "0",
+      "years": "1",
+      "rate": "10",
+      "basis": "After fund fees",
+      "fund": "1",
+      "advisor": "0"
+    },
+    "original": {
+      "title": "Fund fees already in the quoted return",
+      "mode": "impact",
+      "values": {
+        "balance": 10000,
+        "deposit": 0,
+        "years": 1,
+        "rate": 10,
+        "basis": "After fund fees",
+        "fund": 1,
+        "advisor": 0
+      },
+      "inputs": "Start with $10,000 (USD), make no new deposits and model one year at an assumed 10% annual return already after fund fees. Enter a 1% fund expense ratio and a 0% advisor fee. Because the return already includes fund fees, the model does not deduct that expense ratio again; no tax or sales load is modeled.",
+      "steps": [
+        "The entered 10% return is already net of the fund expense ratio.",
+        "Do not subtract the fund fee again: 10,000 × 1.10 = 11,000."
+      ],
+      "answer": "The modeled ending balance is $11,000 (USD). Modeled additional fees paid are $0 because the fund expense is already included in the entered return; this does not mean the fund has no fee.",
+      "expected": {
+        "label": "Ending balance after modeled fees",
+        "value": 11000,
+        "tolerance": 0.00001
+      }
+    },
+    "result": {
+      "metrics": [
+        {
+          "label": "Ending balance after modeled fees",
+          "value": 11000,
+          "format": "money"
+        },
+        {
+          "label": "Modeled fees paid",
+          "value": 0,
+          "format": "money"
+        },
+        {
+          "label": "Ending balance without modeled fees",
+          "value": 11000,
+          "format": "money"
+        },
+        {
+          "label": "Balance reduction including lost growth",
+          "value": 0,
+          "format": "money"
+        }
+      ],
+      "columns": [
+        "Year",
+        "Balance",
+        "Fund fees",
+        "Advisor fees",
+        "Cumulative fees"
+      ],
+      "rows": [
+        [
+          1,
+          11000,
+          0,
+          0,
+          0
+        ]
+      ],
+      "notes": [
+        "Annual model: returns apply to the opening balance, fund fees (if not already in return) then advisor fees are charged on post-growth assets; the contribution is deposited at year end. Published fund returns often already include the expense ratio: choose After fund fees to avoid deducting it twice. This simplified annual deduction differs from daily fund accrual.",
+        "The comparison keeps the same entered return and contributions. For After fund fees, fund fees are not deducted again and different funds require comparable net-return assumptions. Reported total fees exclude fund fees already embedded in a net return. No tax, loads, trading fees or fee tiers are modeled."
+      ]
+    },
+    "presetHref": "/investment-fee-calculator#calc=share_version=1&mode=impact&balance=10000&deposit=0&years=1&rate=10&basis=After+fund+fees&fund=1&advisor=0",
+    "shareHref": "https://www.calculatorfree.io/investment-fee-calculator#calc=share_version=1&mode=impact&balance=10000&deposit=0&years=1&rate=10&basis=After+fund+fees&fund=1&advisor=0"
+  },
+  {
+    "origin": "worked examples",
+    "caseName": "0.20% fund fee; no advisor fee",
+    "mode": "impact",
+    "values": {
+      "balance": "10000",
+      "deposit": "1000",
+      "years": "20",
+      "rate": "8",
+      "basis": "Before fund fees",
+      "fund": "0.2",
+      "advisor": "0"
+    },
+    "original": {
+      "title": "0.20% fund fee; no advisor fee",
+      "mode": "impact",
+      "values": {
+        "balance": "10000",
+        "deposit": "1000",
+        "years": "20",
+        "rate": "8",
+        "basis": "Before fund fees",
+        "fund": "0.2",
+        "advisor": "0"
+      },
+      "inputs": "Start with $10,000 and add $1,000 at each year end for twenty years. Entered return 8%, before fund fees. Fund fee A 0.20%, advisor fee 0%; no sales load or tax is modeled.",
+      "steps": [
+        "Apply the stated return, then only fees not already embedded in that return, before adding the year-end contribution.",
+        "Track actual additional charges separately from the balance reduction that includes their lost growth.",
+        "Hold deposits and return conventions fixed when comparing fee options."
+      ],
+      "answer": "Balance reduction including lost growth: $2,909.70.",
+      "expected": {
+        "label": "Balance reduction including lost growth",
+        "value": 2909.7030707465524,
+        "tolerance": 0.000001
+      }
+    },
+    "result": {
+      "metrics": [
+        {
+          "label": "Ending balance after modeled fees",
+          "value": 89461.83266586284,
+          "format": "money"
+        },
+        {
+          "label": "Modeled fees paid",
+          "value": 1650.0200225881763,
+          "format": "money"
+        },
+        {
+          "label": "Ending balance without modeled fees",
+          "value": 92371.53573660941,
+          "format": "money"
+        },
+        {
+          "label": "Balance reduction including lost growth",
+          "value": 2909.7030707465747,
+          "format": "money"
+        }
+      ],
+      "columns": [
+        "Year",
+        "Balance",
+        "Fund fees",
+        "Advisor fees",
+        "Cumulative fees"
+      ],
+      "rows": [
+        [
+          1,
+          11778.4,
+          21.6,
+          0,
+          21.6
+        ],
+        [
+          2,
+          13695.230656,
+          25.441344,
+          0,
+          47.041344
+        ],
+        [
+          3,
+          15761.26741026304,
+          29.581698216960003,
+          0,
+          76.62304221696
+        ],
+        [
+          4,
+          17988.12446547792,
+          34.04433760616817,
+          0,
+          110.66737982312817
+        ],
+        [
+          5,
+          20388.320073870724,
+          38.85434884543231,
+          0,
+          149.52172866856048
+        ],
+        [
+          6,
+          22975.346908420823,
+          44.03877135956076,
+          0,
+          193.56050002812125
+        ],
+        [
+          7,
+          25763.7479117723,
+          49.626749322188985,
+          0,
+          243.18724935031025
+        ],
+        [
+          8,
+          28769.19804922466,
+          55.649695489428176,
+          0,
+          298.8369448397384
+        ],
+        [
+          9,
+          32008.592425376308,
+          62.141467786325265,
+          0,
+          360.9784126260637
+        ],
+        [
+          10,
+          35500.1412597676,
+          69.13855963881284,
+          0,
+          430.1169722648765
+        ],
+        [
+          11,
+          39263.47225542792,
+          76.68030512109803,
+          0,
+          506.79727738597455
+        ],
+        [
+          12,
+          43319.74093579043,
+          84.80910007172432,
+          0,
+          591.6063774576988
+        ],
+        [
+          13,
+          47691.749570232365,
+          93.57064042130735,
+          0,
+          685.1770178790061
+        ],
+        [
+          14,
+          52404.075356779256,
+          103.01417907170192,
+          0,
+          788.1911969507081
+        ],
+        [
+          15,
+          57483.20858255096,
+          113.19280277064321,
+          0,
+          901.3839997213513
+        ],
+        [
+          16,
+          62957.701538616726,
+          124.16373053831008,
+          0,
+          1025.5477302596614
+        ],
+        [
+          17,
+          68858.32902638265,
+          135.98863532341213,
+          0,
+          1161.5363655830736
+        ],
+        [
+          18,
+          75218.26135779628,
+          148.73399069698652,
+          0,
+          1310.27035628006
+        ],
+        [
+          19,
+          82073.25082188714,
+          162.47144453283997,
+          0,
+          1472.7418008129
+        ],
+        [
+          20,
+          89461.83266586284,
+          177.27822177527625,
+          0,
+          1650.0200225881763
+        ]
+      ],
+      "notes": [
+        "Annual model: returns apply to the opening balance, fund fees (if not already in return) then advisor fees are charged on post-growth assets; the contribution is deposited at year end. Published fund returns often already include the expense ratio: choose After fund fees to avoid deducting it twice. This simplified annual deduction differs from daily fund accrual.",
+        "The comparison keeps the same entered return and contributions. For After fund fees, fund fees are not deducted again and different funds require comparable net-return assumptions. Reported total fees exclude fund fees already embedded in a net return. No tax, loads, trading fees or fee tiers are modeled."
+      ]
+    },
+    "presetHref": "/investment-fee-calculator#calc=share_version=1&mode=impact&balance=10000&deposit=1000&years=20&rate=8&basis=Before+fund+fees&fund=0.2&advisor=0",
+    "shareHref": "https://www.calculatorfree.io/investment-fee-calculator#calc=share_version=1&mode=impact&balance=10000&deposit=1000&years=20&rate=8&basis=Before+fund+fees&fund=0.2&advisor=0"
+  },
+  {
+    "origin": "worked examples",
+    "caseName": "Equivalent return already after fund fees",
+    "mode": "impact",
+    "values": {
+      "balance": "10000",
+      "deposit": "1000",
+      "years": "20",
+      "rate": "7.784",
+      "basis": "After fund fees",
+      "fund": "0.2",
+      "advisor": "0"
+    },
+    "original": {
+      "title": "Equivalent return already after fund fees",
+      "mode": "impact",
+      "values": {
+        "balance": "10000",
+        "deposit": "1000",
+        "years": "20",
+        "rate": "7.784",
+        "basis": "After fund fees",
+        "fund": "0.2",
+        "advisor": "0"
+      },
+      "inputs": "Start with $10,000 and add $1,000 at each year end for twenty years. Entered return 7.784%, after fund fees. Fund fee A 0.20%, advisor fee 0%; no sales load or tax is modeled.",
+      "steps": [
+        "Apply the stated return, then only fees not already embedded in that return, before adding the year-end contribution.",
+        "Track actual additional charges separately from the balance reduction that includes their lost growth.",
+        "Hold deposits and return conventions fixed when comparing fee options."
+      ],
+      "answer": "Ending balance after modeled fees: $89,461.83.",
+      "expected": {
+        "label": "Ending balance after modeled fees",
+        "value": 89461.83266586275,
+        "tolerance": 0.000001
+      }
+    },
+    "result": {
+      "metrics": [
+        {
+          "label": "Ending balance after modeled fees",
+          "value": 89461.83266586265,
+          "format": "money"
+        },
+        {
+          "label": "Modeled fees paid",
+          "value": 0,
+          "format": "money"
+        },
+        {
+          "label": "Ending balance without modeled fees",
+          "value": 89461.83266586265,
+          "format": "money"
+        },
+        {
+          "label": "Balance reduction including lost growth",
+          "value": 0,
+          "format": "money"
+        }
+      ],
+      "columns": [
+        "Year",
+        "Balance",
+        "Fund fees",
+        "Advisor fees",
+        "Cumulative fees"
+      ],
+      "rows": [
+        [
+          1,
+          11778.4,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          13695.230655999998,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          15761.267410263037,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          17988.12446547791,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          20388.32007387071,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          22975.346908420805,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          25763.74791177228,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          28769.198049224633,
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          32008.592425376275,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          35500.14125976756,
+          0,
+          0,
+          0
+        ],
+        [
+          11,
+          39263.47225542786,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          43319.74093579037,
+          0,
+          0,
+          0
+        ],
+        [
+          13,
+          47691.749570232285,
+          0,
+          0,
+          0
+        ],
+        [
+          14,
+          52404.07535677916,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          57483.20858255085,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          62957.7015386166,
+          0,
+          0,
+          0
+        ],
+        [
+          17,
+          68858.32902638252,
+          0,
+          0,
+          0
+        ],
+        [
+          18,
+          75218.26135779613,
+          0,
+          0,
+          0
+        ],
+        [
+          19,
+          82073.25082188698,
+          0,
+          0,
+          0
+        ],
+        [
+          20,
+          89461.83266586265,
+          0,
+          0,
+          0
+        ]
+      ],
+      "notes": [
+        "Annual model: returns apply to the opening balance, fund fees (if not already in return) then advisor fees are charged on post-growth assets; the contribution is deposited at year end. Published fund returns often already include the expense ratio: choose After fund fees to avoid deducting it twice. This simplified annual deduction differs from daily fund accrual.",
+        "The comparison keeps the same entered return and contributions. For After fund fees, fund fees are not deducted again and different funds require comparable net-return assumptions. Reported total fees exclude fund fees already embedded in a net return. No tax, loads, trading fees or fee tiers are modeled."
+      ]
+    },
+    "presetHref": "/investment-fee-calculator#calc=share_version=1&mode=impact&balance=10000&deposit=1000&years=20&rate=7.784&basis=After+fund+fees&fund=0.2&advisor=0",
+    "shareHref": "https://www.calculatorfree.io/investment-fee-calculator#calc=share_version=1&mode=impact&balance=10000&deposit=1000&years=20&rate=7.784&basis=After+fund+fees&fund=0.2&advisor=0"
+  },
+  {
+    "origin": "worked examples",
+    "caseName": "Compare 0.20% and 0.05% fund fees",
+    "mode": "compare",
+    "values": {
+      "balance": "10000",
+      "deposit": "1000",
+      "years": "20",
+      "rate": "8",
+      "basis": "Before fund fees",
+      "fund": "0.2",
+      "advisor": "0",
+      "fund_b": "0.05",
+      "advisor_b": "0"
+    },
+    "original": {
+      "title": "Compare 0.20% and 0.05% fund fees",
+      "mode": "compare",
+      "values": {
+        "balance": "10000",
+        "deposit": "1000",
+        "years": "20",
+        "rate": "8",
+        "basis": "Before fund fees",
+        "fund": "0.2",
+        "advisor": "0",
+        "fund_b": "0.05",
+        "advisor_b": "0"
+      },
+      "inputs": "Start with $10,000 and add $1,000 at each year end for twenty years. Entered return 8%, before fund fees. Fund fee A 0.20%, advisor fee 0%; fund fee B 0.05% for the comparison.",
+      "steps": [
+        "Apply the stated return, then only fees not already embedded in that return, before adding the year-end contribution.",
+        "Track actual additional charges separately from the balance reduction that includes their lost growth.",
+        "Hold deposits and return conventions fixed when comparing fee options."
+      ],
+      "answer": "Option B balance advantage: $2,173.01.",
+      "expected": {
+        "label": "Option B balance advantage",
+        "value": 2173.005999235074,
+        "tolerance": 0.000001
+      }
+    },
+    "result": {
+      "metrics": [
+        {
+          "label": "Option A ending balance",
+          "value": 89461.83266586284,
+          "format": "money"
+        },
+        {
+          "label": "Option B ending balance",
+          "value": 91634.83866509792,
+          "format": "money"
+        },
+        {
+          "label": "Option B balance advantage",
+          "value": 2173.005999235087,
+          "format": "money"
+        },
+        {
+          "label": "Option A modeled fees paid",
+          "value": 1650.0200225881763,
+          "format": "money"
+        },
+        {
+          "label": "Option B modeled fees paid",
+          "value": 418.8624827479593,
+          "format": "money"
+        }
+      ],
+      "columns": [
+        "Year",
+        "Option A balance",
+        "Option B balance"
+      ],
+      "rows": [
+        [
+          1,
+          11778.4,
+          11794.6
+        ],
+        [
+          2,
+          13695.230656,
+          13731.798916000002
+        ],
+        [
+          3,
+          15761.26741026304,
+          15822.927657865363
+        ],
+        [
+          4,
+          17988.12446547792,
+          18080.217489559345
+        ],
+        [
+          5,
+          20388.320073870724,
+          20516.87157127973
+        ],
+        [
+          6,
+          22975.346908420823,
+          23147.14218633362
+        ],
+        [
+          7,
+          25763.7479117723,
+          25986.41410445969
+        ],
+        [
+          8,
+          28769.19804922466,
+          29051.294569200058
+        ],
+        [
+          9,
+          32008.592425376308,
+          32359.710435668698
+        ],
+        [
+          10,
+          35500.1412597676,
+          35931.01302688693
+        ],
+        [
+          11,
+          39263.47225542792,
+          39786.09132200337
+        ],
+        [
+          12,
+          43319.74093579043,
+          43947.494138449765
+        ],
+        [
+          13,
+          47691.749570232365,
+          48439.56202269099
+        ],
+        [
+          14,
+          52404.075356779256,
+          53288.569621014016
+        ],
+        [
+          15,
+          57483.20858255096,
+          58522.8793630998
+        ],
+        [
+          16,
+          62957.701538616726,
+          64173.10735729171
+        ],
+        [
+          17,
+          68858.32902638265,
+          70272.3024679021
+        ],
+        [
+          18,
+          75218.26135779628,
+          76856.13962200162
+        ],
+        [
+          19,
+          82073.25082188714,
+          83963.12847636588
+        ],
+        [
+          20,
+          89461.83266586284,
+          91634.83866509792
+        ]
+      ],
+      "notes": [
+        "Annual model: returns apply to the opening balance, fund fees (if not already in return) then advisor fees are charged on post-growth assets; the contribution is deposited at year end. Published fund returns often already include the expense ratio: choose After fund fees to avoid deducting it twice. This simplified annual deduction differs from daily fund accrual.",
+        "The comparison keeps the same entered return and contributions. For After fund fees, fund fees are not deducted again and different funds require comparable net-return assumptions. Reported total fees exclude fund fees already embedded in a net return. No tax, loads, trading fees or fee tiers are modeled."
+      ]
+    },
+    "presetHref": "/investment-fee-calculator#calc=share_version=1&mode=compare&balance=10000&deposit=1000&years=20&rate=8&basis=Before+fund+fees&fund=0.2&advisor=0&fund_b=0.05&advisor_b=0",
+    "shareHref": "https://www.calculatorfree.io/investment-fee-calculator#calc=share_version=1&mode=compare&balance=10000&deposit=1000&years=20&rate=8&basis=Before+fund+fees&fund=0.2&advisor=0&fund_b=0.05&advisor_b=0"
+  },
+  {
+    "origin": "reference table",
+    "caseName": "0.20% fund fee; no advisor fee",
+    "mode": "impact",
+    "values": {
+      "balance": "10000",
+      "deposit": "1000",
+      "years": "20",
+      "rate": "8",
+      "basis": "Before fund fees",
+      "fund": "0.2",
+      "advisor": "0"
+    },
+    "original": {
+      "label": "0.20% fund fee; no advisor fee",
+      "mode": "impact",
+      "values": {
+        "balance": "10000",
+        "deposit": "1000",
+        "years": "20",
+        "rate": "8",
+        "basis": "Before fund fees",
+        "fund": "0.2",
+        "advisor": "0"
+      },
+      "metrics": {
+        "Ending balance after modeled fees": 89461.83266586275,
+        "Modeled fees paid": 1650.0200225881747,
+        "Ending balance without modeled fees": 92371.5357366093,
+        "Balance reduction including lost growth": 2909.7030707465524
+      },
+      "display": [
+        "8% before fund fees",
+        "$89,461.83",
+        "$1,650.02",
+        "$2,909.70",
+        "—"
+      ]
+    },
+    "result": {
+      "metrics": [
+        {
+          "label": "Ending balance after modeled fees",
+          "value": 89461.83266586284,
+          "format": "money"
+        },
+        {
+          "label": "Modeled fees paid",
+          "value": 1650.0200225881763,
+          "format": "money"
+        },
+        {
+          "label": "Ending balance without modeled fees",
+          "value": 92371.53573660941,
+          "format": "money"
+        },
+        {
+          "label": "Balance reduction including lost growth",
+          "value": 2909.7030707465747,
+          "format": "money"
+        }
+      ],
+      "columns": [
+        "Year",
+        "Balance",
+        "Fund fees",
+        "Advisor fees",
+        "Cumulative fees"
+      ],
+      "rows": [
+        [
+          1,
+          11778.4,
+          21.6,
+          0,
+          21.6
+        ],
+        [
+          2,
+          13695.230656,
+          25.441344,
+          0,
+          47.041344
+        ],
+        [
+          3,
+          15761.26741026304,
+          29.581698216960003,
+          0,
+          76.62304221696
+        ],
+        [
+          4,
+          17988.12446547792,
+          34.04433760616817,
+          0,
+          110.66737982312817
+        ],
+        [
+          5,
+          20388.320073870724,
+          38.85434884543231,
+          0,
+          149.52172866856048
+        ],
+        [
+          6,
+          22975.346908420823,
+          44.03877135956076,
+          0,
+          193.56050002812125
+        ],
+        [
+          7,
+          25763.7479117723,
+          49.626749322188985,
+          0,
+          243.18724935031025
+        ],
+        [
+          8,
+          28769.19804922466,
+          55.649695489428176,
+          0,
+          298.8369448397384
+        ],
+        [
+          9,
+          32008.592425376308,
+          62.141467786325265,
+          0,
+          360.9784126260637
+        ],
+        [
+          10,
+          35500.1412597676,
+          69.13855963881284,
+          0,
+          430.1169722648765
+        ],
+        [
+          11,
+          39263.47225542792,
+          76.68030512109803,
+          0,
+          506.79727738597455
+        ],
+        [
+          12,
+          43319.74093579043,
+          84.80910007172432,
+          0,
+          591.6063774576988
+        ],
+        [
+          13,
+          47691.749570232365,
+          93.57064042130735,
+          0,
+          685.1770178790061
+        ],
+        [
+          14,
+          52404.075356779256,
+          103.01417907170192,
+          0,
+          788.1911969507081
+        ],
+        [
+          15,
+          57483.20858255096,
+          113.19280277064321,
+          0,
+          901.3839997213513
+        ],
+        [
+          16,
+          62957.701538616726,
+          124.16373053831008,
+          0,
+          1025.5477302596614
+        ],
+        [
+          17,
+          68858.32902638265,
+          135.98863532341213,
+          0,
+          1161.5363655830736
+        ],
+        [
+          18,
+          75218.26135779628,
+          148.73399069698652,
+          0,
+          1310.27035628006
+        ],
+        [
+          19,
+          82073.25082188714,
+          162.47144453283997,
+          0,
+          1472.7418008129
+        ],
+        [
+          20,
+          89461.83266586284,
+          177.27822177527625,
+          0,
+          1650.0200225881763
+        ]
+      ],
+      "notes": [
+        "Annual model: returns apply to the opening balance, fund fees (if not already in return) then advisor fees are charged on post-growth assets; the contribution is deposited at year end. Published fund returns often already include the expense ratio: choose After fund fees to avoid deducting it twice. This simplified annual deduction differs from daily fund accrual.",
+        "The comparison keeps the same entered return and contributions. For After fund fees, fund fees are not deducted again and different funds require comparable net-return assumptions. Reported total fees exclude fund fees already embedded in a net return. No tax, loads, trading fees or fee tiers are modeled."
+      ]
+    },
+    "presetHref": "/investment-fee-calculator#calc=share_version=1&mode=impact&balance=10000&deposit=1000&years=20&rate=8&basis=Before+fund+fees&fund=0.2&advisor=0",
+    "shareHref": "https://www.calculatorfree.io/investment-fee-calculator#calc=share_version=1&mode=impact&balance=10000&deposit=1000&years=20&rate=8&basis=Before+fund+fees&fund=0.2&advisor=0"
+  },
+  {
+    "origin": "reference table",
+    "caseName": "Add a 1% advisor fee",
+    "mode": "impact",
+    "values": {
+      "balance": "10000",
+      "deposit": "1000",
+      "years": "20",
+      "rate": "8",
+      "basis": "Before fund fees",
+      "fund": "0.2",
+      "advisor": "1"
+    },
+    "original": {
+      "label": "Add a 1% advisor fee",
+      "mode": "impact",
+      "values": {
+        "balance": "10000",
+        "deposit": "1000",
+        "years": "20",
+        "rate": "8",
+        "basis": "Before fund fees",
+        "fund": "0.2",
+        "advisor": "1"
+      },
+      "metrics": {
+        "Ending balance after modeled fees": 76329.86538792554,
+        "Modeled fees paid": 8938.562908357926,
+        "Ending balance without modeled fees": 92371.5357366093,
+        "Balance reduction including lost growth": 16041.670348683754
+      },
+      "display": [
+        "8% before fund fees",
+        "$76,329.87",
+        "$8,938.56",
+        "$16,041.67",
+        "—"
+      ]
+    },
+    "result": {
+      "metrics": [
+        {
+          "label": "Ending balance after modeled fees",
+          "value": 76329.86538792566,
+          "format": "money"
+        },
+        {
+          "label": "Modeled fees paid",
+          "value": 8938.562908357935,
+          "format": "money"
+        },
+        {
+          "label": "Ending balance without modeled fees",
+          "value": 92371.53573660941,
+          "format": "money"
+        },
+        {
+          "label": "Balance reduction including lost growth",
+          "value": 16041.67034868375,
+          "format": "money"
+        }
+      ],
+      "columns": [
+        "Year",
+        "Balance",
+        "Fund fees",
+        "Advisor fees",
+        "Cumulative fees"
+      ],
+      "rows": [
+        [
+          1,
+          11670.616,
+          21.6,
+          107.78399999999999,
+          129.384
+        ],
+        [
+          2,
+          13453.266181945603,
+          25.208530560000003,
+          125.79056749440002,
+          280.3830980544
+        ],
+        [
+          3,
+          15355.463737332766,
+          29.0590549530025,
+          145.00468421548248,
+          454.446837222885
+        ],
+        [
+          4,
+          17385.225704300283,
+          33.16780167263878,
+          165.5073303464675,
+          653.1219692419913
+        ],
+        [
+          5,
+          19551.10675639179,
+          37.55208752128862,
+          187.3849167312302,
+          878.0589734945102
+        ],
+        [
+          6,
+          21862.235257246233,
+          42.23039059380627,
+          210.7296490630933,
+          1131.0190131514098
+        ],
+        [
+          7,
+          24328.35173317358,
+          47.22242815565187,
+          235.63991649670282,
+          1413.8813578037646
+        ],
+        [
+          8,
+          26959.849925762977,
+          52.54923974365494,
+          262.22070632083813,
+          1728.6513038682576
+        ],
+        [
+          9,
+          29767.820597544527,
+          58.23327583964804,
+          290.5840464398437,
+          2077.4686261477495
+        ],
+        [
+          10,
+          32764.098275328823,
+          64.29849249069619,
+          320.84947752857397,
+          2462.6165961670195
+        ],
+        [
+          11,
+          35961.311128229616,
+          70.77045227471027,
+          353.14455685080424,
+          2886.531605292534
+        ],
+        [
+          12,
+          39372.9341905865,
+          77.67643203697598,
+          387.60539586451017,
+          3351.81343319402
+        ],
+        [
+          13,
+          43013.34615410194,
+          85.04553785166685,
+          424.3772338798176,
+          3861.2362049255044
+        ],
+        [
+          14,
+          46897.88996854987,
+          92.9088276928602,
+          463.6150501873724,
+          4417.760082805737
+        ],
+        [
+          15,
+          51042.937506464776,
+          101.29944233206773,
+          505.48421723701796,
+          5024.543742374823
+        ],
+        [
+          16,
+          55465.95856434832,
+          110.25274501396393,
+          550.16119761968,
+          5684.957685008467
+        ],
+        [
+          17,
+          60185.59449120722,
+          119.80647049899238,
+          597.834287789972,
+          6402.598443297431
+        ],
+        [
+          18,
+          65221.73675473878,
+          130.0008841010076,
+          648.704411664028,
+          7181.303739062467
+        ],
+        [
+          19,
+          70595.61077629038,
+          140.87895139023578,
+          702.9859674372766,
+          8025.168657889979
+        ],
+        [
+          20,
+          76329.86538792566,
+          152.48651927678725,
+          760.9077311911683,
+          8938.562908357935
+        ]
+      ],
+      "notes": [
+        "Annual model: returns apply to the opening balance, fund fees (if not already in return) then advisor fees are charged on post-growth assets; the contribution is deposited at year end. Published fund returns often already include the expense ratio: choose After fund fees to avoid deducting it twice. This simplified annual deduction differs from daily fund accrual.",
+        "The comparison keeps the same entered return and contributions. For After fund fees, fund fees are not deducted again and different funds require comparable net-return assumptions. Reported total fees exclude fund fees already embedded in a net return. No tax, loads, trading fees or fee tiers are modeled."
+      ]
+    },
+    "presetHref": "/investment-fee-calculator#calc=share_version=1&mode=impact&balance=10000&deposit=1000&years=20&rate=8&basis=Before+fund+fees&fund=0.2&advisor=1",
+    "shareHref": "https://www.calculatorfree.io/investment-fee-calculator#calc=share_version=1&mode=impact&balance=10000&deposit=1000&years=20&rate=8&basis=Before+fund+fees&fund=0.2&advisor=1"
+  },
+  {
+    "origin": "reference table",
+    "caseName": "Equivalent return already after fund fees",
+    "mode": "impact",
+    "values": {
+      "balance": "10000",
+      "deposit": "1000",
+      "years": "20",
+      "rate": "7.784",
+      "basis": "After fund fees",
+      "fund": "0.2",
+      "advisor": "0"
+    },
+    "original": {
+      "label": "Equivalent return already after fund fees",
+      "mode": "impact",
+      "values": {
+        "balance": "10000",
+        "deposit": "1000",
+        "years": "20",
+        "rate": "7.784",
+        "basis": "After fund fees",
+        "fund": "0.2",
+        "advisor": "0"
+      },
+      "metrics": {
+        "Ending balance after modeled fees": 89461.83266586275,
+        "Modeled fees paid": 0,
+        "Ending balance without modeled fees": 89461.83266586275,
+        "Balance reduction including lost growth": 0
+      },
+      "display": [
+        "7.784% after fund fees",
+        "$89,461.83",
+        "$0.00",
+        "$0.00",
+        "—"
+      ]
+    },
+    "result": {
+      "metrics": [
+        {
+          "label": "Ending balance after modeled fees",
+          "value": 89461.83266586265,
+          "format": "money"
+        },
+        {
+          "label": "Modeled fees paid",
+          "value": 0,
+          "format": "money"
+        },
+        {
+          "label": "Ending balance without modeled fees",
+          "value": 89461.83266586265,
+          "format": "money"
+        },
+        {
+          "label": "Balance reduction including lost growth",
+          "value": 0,
+          "format": "money"
+        }
+      ],
+      "columns": [
+        "Year",
+        "Balance",
+        "Fund fees",
+        "Advisor fees",
+        "Cumulative fees"
+      ],
+      "rows": [
+        [
+          1,
+          11778.4,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          13695.230655999998,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          15761.267410263037,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          17988.12446547791,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          20388.32007387071,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          22975.346908420805,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          25763.74791177228,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          28769.198049224633,
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          32008.592425376275,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          35500.14125976756,
+          0,
+          0,
+          0
+        ],
+        [
+          11,
+          39263.47225542786,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          43319.74093579037,
+          0,
+          0,
+          0
+        ],
+        [
+          13,
+          47691.749570232285,
+          0,
+          0,
+          0
+        ],
+        [
+          14,
+          52404.07535677916,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          57483.20858255085,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          62957.7015386166,
+          0,
+          0,
+          0
+        ],
+        [
+          17,
+          68858.32902638252,
+          0,
+          0,
+          0
+        ],
+        [
+          18,
+          75218.26135779613,
+          0,
+          0,
+          0
+        ],
+        [
+          19,
+          82073.25082188698,
+          0,
+          0,
+          0
+        ],
+        [
+          20,
+          89461.83266586265,
+          0,
+          0,
+          0
+        ]
+      ],
+      "notes": [
+        "Annual model: returns apply to the opening balance, fund fees (if not already in return) then advisor fees are charged on post-growth assets; the contribution is deposited at year end. Published fund returns often already include the expense ratio: choose After fund fees to avoid deducting it twice. This simplified annual deduction differs from daily fund accrual.",
+        "The comparison keeps the same entered return and contributions. For After fund fees, fund fees are not deducted again and different funds require comparable net-return assumptions. Reported total fees exclude fund fees already embedded in a net return. No tax, loads, trading fees or fee tiers are modeled."
+      ]
+    },
+    "presetHref": "/investment-fee-calculator#calc=share_version=1&mode=impact&balance=10000&deposit=1000&years=20&rate=7.784&basis=After+fund+fees&fund=0.2&advisor=0",
+    "shareHref": "https://www.calculatorfree.io/investment-fee-calculator#calc=share_version=1&mode=impact&balance=10000&deposit=1000&years=20&rate=7.784&basis=After+fund+fees&fund=0.2&advisor=0"
+  },
+  {
+    "origin": "reference table",
+    "caseName": "Net return plus a separate 1% advisor fee",
+    "mode": "impact",
+    "values": {
+      "balance": "10000",
+      "deposit": "1000",
+      "years": "20",
+      "rate": "7.784",
+      "basis": "After fund fees",
+      "fund": "0.2",
+      "advisor": "1"
+    },
+    "original": {
+      "label": "Net return plus a separate 1% advisor fee",
+      "mode": "impact",
+      "values": {
+        "balance": "10000",
+        "deposit": "1000",
+        "years": "20",
+        "rate": "7.784",
+        "basis": "After fund fees",
+        "fund": "0.2",
+        "advisor": "1"
+      },
+      "metrics": {
+        "Ending balance after modeled fees": 76329.86538792554,
+        "Modeled fees paid": 7446.315344358271,
+        "Ending balance without modeled fees": 89461.83266586275,
+        "Balance reduction including lost growth": 13131.967277937201
+      },
+      "display": [
+        "7.784% after fund fees",
+        "$76,329.87",
+        "$7,446.32",
+        "$13,131.97",
+        "—"
+      ]
+    },
+    "result": {
+      "metrics": [
+        {
+          "label": "Ending balance after modeled fees",
+          "value": 76329.86538792546,
+          "format": "money"
+        },
+        {
+          "label": "Modeled fees paid",
+          "value": 7446.315344358265,
+          "format": "money"
+        },
+        {
+          "label": "Ending balance without modeled fees",
+          "value": 89461.83266586265,
+          "format": "money"
+        },
+        {
+          "label": "Balance reduction including lost growth",
+          "value": 13131.96727793719,
+          "format": "money"
+        }
+      ],
+      "columns": [
+        "Year",
+        "Balance",
+        "Fund fees",
+        "Advisor fees",
+        "Cumulative fees"
+      ],
+      "rows": [
+        [
+          1,
+          11670.616,
+          0,
+          107.78399999999999,
+          107.78399999999999
+        ],
+        [
+          2,
+          13453.266181945599,
+          0,
+          125.79056749439998,
+          233.57456749439996
+        ],
+        [
+          3,
+          15355.46373733276,
+          0,
+          145.00468421548243,
+          378.5792517098824
+        ],
+        [
+          4,
+          17385.225704300276,
+          0,
+          165.50733034646743,
+          544.0865820563498
+        ],
+        [
+          5,
+          19551.10675639178,
+          0,
+          187.38491673123008,
+          731.4714987875799
+        ],
+        [
+          6,
+          21862.23525724622,
+          0,
+          210.72964906309312,
+          942.201147850673
+        ],
+        [
+          7,
+          24328.351733173557,
+          0,
+          235.63991649670263,
+          1177.8410643473755
+        ],
+        [
+          8,
+          26959.84992576295,
+          0,
+          262.22070632083785,
+          1440.0617706682133
+        ],
+        [
+          9,
+          29767.82059754449,
+          0,
+          290.58404643984335,
+          1730.6458171080567
+        ],
+        [
+          10,
+          32764.09827532878,
+          0,
+          320.8494775285735,
+          2051.49529463663
+        ],
+        [
+          11,
+          35961.311128229565,
+          0,
+          353.1445568508037,
+          2404.639851487434
+        ],
+        [
+          12,
+          39372.93419058644,
+          0,
+          387.6053958645095,
+          2792.2452473519434
+        ],
+        [
+          13,
+          43013.34615410187,
+          0,
+          424.37723387981686,
+          3216.62248123176
+        ],
+        [
+          14,
+          46897.88996854978,
+          0,
+          463.61505018737154,
+          3680.2375314191318
+        ],
+        [
+          15,
+          51042.937506464674,
+          0,
+          505.48421723701694,
+          4185.7217486561485
+        ],
+        [
+          16,
+          55465.9585643482,
+          0,
+          550.1611976196788,
+          4735.882946275828
+        ],
+        [
+          17,
+          60185.594491207085,
+          0,
+          597.8342877899705,
+          5333.717234065798
+        ],
+        [
+          18,
+          65221.73675473862,
+          0,
+          648.7044116640265,
+          5982.421645729824
+        ],
+        [
+          19,
+          70595.6107762902,
+          0,
+          702.9859674372747,
+          6685.407613167099
+        ],
+        [
+          20,
+          76329.86538792546,
+          0,
+          760.9077311911662,
+          7446.315344358265
+        ]
+      ],
+      "notes": [
+        "Annual model: returns apply to the opening balance, fund fees (if not already in return) then advisor fees are charged on post-growth assets; the contribution is deposited at year end. Published fund returns often already include the expense ratio: choose After fund fees to avoid deducting it twice. This simplified annual deduction differs from daily fund accrual.",
+        "The comparison keeps the same entered return and contributions. For After fund fees, fund fees are not deducted again and different funds require comparable net-return assumptions. Reported total fees exclude fund fees already embedded in a net return. No tax, loads, trading fees or fee tiers are modeled."
+      ]
+    },
+    "presetHref": "/investment-fee-calculator#calc=share_version=1&mode=impact&balance=10000&deposit=1000&years=20&rate=7.784&basis=After+fund+fees&fund=0.2&advisor=1",
+    "shareHref": "https://www.calculatorfree.io/investment-fee-calculator#calc=share_version=1&mode=impact&balance=10000&deposit=1000&years=20&rate=7.784&basis=After+fund+fees&fund=0.2&advisor=1"
+  },
+  {
+    "origin": "reference table",
+    "caseName": "Compare 0.20% and 0.05% fund fees",
+    "mode": "compare",
+    "values": {
+      "balance": "10000",
+      "deposit": "1000",
+      "years": "20",
+      "rate": "8",
+      "basis": "Before fund fees",
+      "fund": "0.2",
+      "advisor": "0",
+      "fund_b": "0.05",
+      "advisor_b": "0"
+    },
+    "original": {
+      "label": "Compare 0.20% and 0.05% fund fees",
+      "mode": "compare",
+      "values": {
+        "balance": "10000",
+        "deposit": "1000",
+        "years": "20",
+        "rate": "8",
+        "basis": "Before fund fees",
+        "fund": "0.2",
+        "advisor": "0",
+        "fund_b": "0.05",
+        "advisor_b": "0"
+      },
+      "metrics": {
+        "Option A ending balance": 89461.83266586275,
+        "Option B ending balance": 91634.83866509782,
+        "Option B balance advantage": 2173.005999235074,
+        "Option A modeled fees paid": 1650.0200225881747,
+        "Option B modeled fees paid": 418.862482747959
+      },
+      "display": [
+        "8% before fund fees",
+        "$89,461.83",
+        "$1,650.02",
+        "$2,909.70",
+        "$91,634.84"
+      ]
+    },
+    "result": {
+      "metrics": [
+        {
+          "label": "Option A ending balance",
+          "value": 89461.83266586284,
+          "format": "money"
+        },
+        {
+          "label": "Option B ending balance",
+          "value": 91634.83866509792,
+          "format": "money"
+        },
+        {
+          "label": "Option B balance advantage",
+          "value": 2173.005999235087,
+          "format": "money"
+        },
+        {
+          "label": "Option A modeled fees paid",
+          "value": 1650.0200225881763,
+          "format": "money"
+        },
+        {
+          "label": "Option B modeled fees paid",
+          "value": 418.8624827479593,
+          "format": "money"
+        }
+      ],
+      "columns": [
+        "Year",
+        "Option A balance",
+        "Option B balance"
+      ],
+      "rows": [
+        [
+          1,
+          11778.4,
+          11794.6
+        ],
+        [
+          2,
+          13695.230656,
+          13731.798916000002
+        ],
+        [
+          3,
+          15761.26741026304,
+          15822.927657865363
+        ],
+        [
+          4,
+          17988.12446547792,
+          18080.217489559345
+        ],
+        [
+          5,
+          20388.320073870724,
+          20516.87157127973
+        ],
+        [
+          6,
+          22975.346908420823,
+          23147.14218633362
+        ],
+        [
+          7,
+          25763.7479117723,
+          25986.41410445969
+        ],
+        [
+          8,
+          28769.19804922466,
+          29051.294569200058
+        ],
+        [
+          9,
+          32008.592425376308,
+          32359.710435668698
+        ],
+        [
+          10,
+          35500.1412597676,
+          35931.01302688693
+        ],
+        [
+          11,
+          39263.47225542792,
+          39786.09132200337
+        ],
+        [
+          12,
+          43319.74093579043,
+          43947.494138449765
+        ],
+        [
+          13,
+          47691.749570232365,
+          48439.56202269099
+        ],
+        [
+          14,
+          52404.075356779256,
+          53288.569621014016
+        ],
+        [
+          15,
+          57483.20858255096,
+          58522.8793630998
+        ],
+        [
+          16,
+          62957.701538616726,
+          64173.10735729171
+        ],
+        [
+          17,
+          68858.32902638265,
+          70272.3024679021
+        ],
+        [
+          18,
+          75218.26135779628,
+          76856.13962200162
+        ],
+        [
+          19,
+          82073.25082188714,
+          83963.12847636588
+        ],
+        [
+          20,
+          89461.83266586284,
+          91634.83866509792
+        ]
+      ],
+      "notes": [
+        "Annual model: returns apply to the opening balance, fund fees (if not already in return) then advisor fees are charged on post-growth assets; the contribution is deposited at year end. Published fund returns often already include the expense ratio: choose After fund fees to avoid deducting it twice. This simplified annual deduction differs from daily fund accrual.",
+        "The comparison keeps the same entered return and contributions. For After fund fees, fund fees are not deducted again and different funds require comparable net-return assumptions. Reported total fees exclude fund fees already embedded in a net return. No tax, loads, trading fees or fee tiers are modeled."
+      ]
+    },
+    "presetHref": "/investment-fee-calculator#calc=share_version=1&mode=compare&balance=10000&deposit=1000&years=20&rate=8&basis=Before+fund+fees&fund=0.2&advisor=0&fund_b=0.05&advisor_b=0",
+    "shareHref": "https://www.calculatorfree.io/investment-fee-calculator#calc=share_version=1&mode=compare&balance=10000&deposit=1000&years=20&rate=8&basis=Before+fund+fees&fund=0.2&advisor=0&fund_b=0.05&advisor_b=0"
+  },
+  {
+    "origin": "task preset",
+    "caseName": "Expense ratio calculator",
+    "mode": "impact",
+    "values": {
+      "balance": "10000",
+      "deposit": "1000",
+      "years": "20",
+      "rate": "8",
+      "basis": "Before fund fees",
+      "fund": "0.2",
+      "advisor": "0"
+    },
+    "original": {
+      "keyword": "Expense ratio calculator",
+      "mode": "impact",
+      "description": "Estimate the long-term effect of fund expense ratios and advisor fees using a transparent annual model. Compare amounts paid as fees with the balance reduction that also reflects lost growth, without deducting fund fees twice.",
+      "values": {
+        "balance": "10000",
+        "deposit": "1000",
+        "years": "20",
+        "rate": "8",
+        "basis": "Before fund fees",
+        "fund": "0.2",
+        "advisor": "0"
+      },
+      "aliases": []
+    },
+    "result": {
+      "metrics": [
+        {
+          "label": "Ending balance after modeled fees",
+          "value": 89461.83266586284,
+          "format": "money"
+        },
+        {
+          "label": "Modeled fees paid",
+          "value": 1650.0200225881763,
+          "format": "money"
+        },
+        {
+          "label": "Ending balance without modeled fees",
+          "value": 92371.53573660941,
+          "format": "money"
+        },
+        {
+          "label": "Balance reduction including lost growth",
+          "value": 2909.7030707465747,
+          "format": "money"
+        }
+      ],
+      "columns": [
+        "Year",
+        "Balance",
+        "Fund fees",
+        "Advisor fees",
+        "Cumulative fees"
+      ],
+      "rows": [
+        [
+          1,
+          11778.4,
+          21.6,
+          0,
+          21.6
+        ],
+        [
+          2,
+          13695.230656,
+          25.441344,
+          0,
+          47.041344
+        ],
+        [
+          3,
+          15761.26741026304,
+          29.581698216960003,
+          0,
+          76.62304221696
+        ],
+        [
+          4,
+          17988.12446547792,
+          34.04433760616817,
+          0,
+          110.66737982312817
+        ],
+        [
+          5,
+          20388.320073870724,
+          38.85434884543231,
+          0,
+          149.52172866856048
+        ],
+        [
+          6,
+          22975.346908420823,
+          44.03877135956076,
+          0,
+          193.56050002812125
+        ],
+        [
+          7,
+          25763.7479117723,
+          49.626749322188985,
+          0,
+          243.18724935031025
+        ],
+        [
+          8,
+          28769.19804922466,
+          55.649695489428176,
+          0,
+          298.8369448397384
+        ],
+        [
+          9,
+          32008.592425376308,
+          62.141467786325265,
+          0,
+          360.9784126260637
+        ],
+        [
+          10,
+          35500.1412597676,
+          69.13855963881284,
+          0,
+          430.1169722648765
+        ],
+        [
+          11,
+          39263.47225542792,
+          76.68030512109803,
+          0,
+          506.79727738597455
+        ],
+        [
+          12,
+          43319.74093579043,
+          84.80910007172432,
+          0,
+          591.6063774576988
+        ],
+        [
+          13,
+          47691.749570232365,
+          93.57064042130735,
+          0,
+          685.1770178790061
+        ],
+        [
+          14,
+          52404.075356779256,
+          103.01417907170192,
+          0,
+          788.1911969507081
+        ],
+        [
+          15,
+          57483.20858255096,
+          113.19280277064321,
+          0,
+          901.3839997213513
+        ],
+        [
+          16,
+          62957.701538616726,
+          124.16373053831008,
+          0,
+          1025.5477302596614
+        ],
+        [
+          17,
+          68858.32902638265,
+          135.98863532341213,
+          0,
+          1161.5363655830736
+        ],
+        [
+          18,
+          75218.26135779628,
+          148.73399069698652,
+          0,
+          1310.27035628006
+        ],
+        [
+          19,
+          82073.25082188714,
+          162.47144453283997,
+          0,
+          1472.7418008129
+        ],
+        [
+          20,
+          89461.83266586284,
+          177.27822177527625,
+          0,
+          1650.0200225881763
+        ]
+      ],
+      "notes": [
+        "Annual model: returns apply to the opening balance, fund fees (if not already in return) then advisor fees are charged on post-growth assets; the contribution is deposited at year end. Published fund returns often already include the expense ratio: choose After fund fees to avoid deducting it twice. This simplified annual deduction differs from daily fund accrual.",
+        "The comparison keeps the same entered return and contributions. For After fund fees, fund fees are not deducted again and different funds require comparable net-return assumptions. Reported total fees exclude fund fees already embedded in a net return. No tax, loads, trading fees or fee tiers are modeled."
+      ]
+    },
+    "presetHref": "/investment-fee-calculator#calc=share_version=1&mode=impact&balance=10000&deposit=1000&years=20&rate=8&basis=Before+fund+fees&fund=0.2&advisor=0",
+    "shareHref": "https://www.calculatorfree.io/investment-fee-calculator#calc=share_version=1&mode=impact&balance=10000&deposit=1000&years=20&rate=8&basis=Before+fund+fees&fund=0.2&advisor=0"
+  },
+  {
+    "origin": "task preset",
+    "caseName": "Investment fee calculator",
+    "mode": "impact",
+    "values": {
+      "balance": "10000",
+      "deposit": "1000",
+      "years": "20",
+      "rate": "8",
+      "basis": "Before fund fees",
+      "fund": "0.2",
+      "advisor": "0"
+    },
+    "original": {
+      "keyword": "Investment fee calculator",
+      "mode": "impact",
+      "aliases": [
+        "ETF expense ratio calculator",
+        "Investment management fee calculator"
+      ],
+      "description": "Estimate the long-term effect of fund expense ratios and advisor fees using a transparent annual model. Compare amounts paid as fees with the balance reduction that also reflects lost growth, without deducting fund fees twice.",
+      "values": {
+        "balance": "10000",
+        "deposit": "1000",
+        "years": "20",
+        "rate": "8",
+        "basis": "Before fund fees",
+        "fund": "0.2",
+        "advisor": "0"
+      }
+    },
+    "result": {
+      "metrics": [
+        {
+          "label": "Ending balance after modeled fees",
+          "value": 89461.83266586284,
+          "format": "money"
+        },
+        {
+          "label": "Modeled fees paid",
+          "value": 1650.0200225881763,
+          "format": "money"
+        },
+        {
+          "label": "Ending balance without modeled fees",
+          "value": 92371.53573660941,
+          "format": "money"
+        },
+        {
+          "label": "Balance reduction including lost growth",
+          "value": 2909.7030707465747,
+          "format": "money"
+        }
+      ],
+      "columns": [
+        "Year",
+        "Balance",
+        "Fund fees",
+        "Advisor fees",
+        "Cumulative fees"
+      ],
+      "rows": [
+        [
+          1,
+          11778.4,
+          21.6,
+          0,
+          21.6
+        ],
+        [
+          2,
+          13695.230656,
+          25.441344,
+          0,
+          47.041344
+        ],
+        [
+          3,
+          15761.26741026304,
+          29.581698216960003,
+          0,
+          76.62304221696
+        ],
+        [
+          4,
+          17988.12446547792,
+          34.04433760616817,
+          0,
+          110.66737982312817
+        ],
+        [
+          5,
+          20388.320073870724,
+          38.85434884543231,
+          0,
+          149.52172866856048
+        ],
+        [
+          6,
+          22975.346908420823,
+          44.03877135956076,
+          0,
+          193.56050002812125
+        ],
+        [
+          7,
+          25763.7479117723,
+          49.626749322188985,
+          0,
+          243.18724935031025
+        ],
+        [
+          8,
+          28769.19804922466,
+          55.649695489428176,
+          0,
+          298.8369448397384
+        ],
+        [
+          9,
+          32008.592425376308,
+          62.141467786325265,
+          0,
+          360.9784126260637
+        ],
+        [
+          10,
+          35500.1412597676,
+          69.13855963881284,
+          0,
+          430.1169722648765
+        ],
+        [
+          11,
+          39263.47225542792,
+          76.68030512109803,
+          0,
+          506.79727738597455
+        ],
+        [
+          12,
+          43319.74093579043,
+          84.80910007172432,
+          0,
+          591.6063774576988
+        ],
+        [
+          13,
+          47691.749570232365,
+          93.57064042130735,
+          0,
+          685.1770178790061
+        ],
+        [
+          14,
+          52404.075356779256,
+          103.01417907170192,
+          0,
+          788.1911969507081
+        ],
+        [
+          15,
+          57483.20858255096,
+          113.19280277064321,
+          0,
+          901.3839997213513
+        ],
+        [
+          16,
+          62957.701538616726,
+          124.16373053831008,
+          0,
+          1025.5477302596614
+        ],
+        [
+          17,
+          68858.32902638265,
+          135.98863532341213,
+          0,
+          1161.5363655830736
+        ],
+        [
+          18,
+          75218.26135779628,
+          148.73399069698652,
+          0,
+          1310.27035628006
+        ],
+        [
+          19,
+          82073.25082188714,
+          162.47144453283997,
+          0,
+          1472.7418008129
+        ],
+        [
+          20,
+          89461.83266586284,
+          177.27822177527625,
+          0,
+          1650.0200225881763
+        ]
+      ],
+      "notes": [
+        "Annual model: returns apply to the opening balance, fund fees (if not already in return) then advisor fees are charged on post-growth assets; the contribution is deposited at year end. Published fund returns often already include the expense ratio: choose After fund fees to avoid deducting it twice. This simplified annual deduction differs from daily fund accrual.",
+        "The comparison keeps the same entered return and contributions. For After fund fees, fund fees are not deducted again and different funds require comparable net-return assumptions. Reported total fees exclude fund fees already embedded in a net return. No tax, loads, trading fees or fee tiers are modeled."
+      ]
+    },
+    "presetHref": "/investment-fee-calculator#calc=share_version=1&mode=impact&balance=10000&deposit=1000&years=20&rate=8&basis=Before+fund+fees&fund=0.2&advisor=0",
+    "shareHref": "https://www.calculatorfree.io/investment-fee-calculator#calc=share_version=1&mode=impact&balance=10000&deposit=1000&years=20&rate=8&basis=Before+fund+fees&fund=0.2&advisor=0"
+  },
+  {
+    "origin": "task preset",
+    "caseName": "Expense ratio comparison calculator",
+    "mode": "compare",
+    "values": {
+      "balance": "10000",
+      "deposit": "1000",
+      "years": "20",
+      "rate": "8",
+      "basis": "Before fund fees",
+      "fund": "0.2",
+      "advisor": "0",
+      "fund_b": "0.05",
+      "advisor_b": "0"
+    },
+    "original": {
+      "keyword": "Expense ratio comparison calculator",
+      "mode": "compare",
+      "aliases": [
+        "Fund fee comparison calculator"
+      ],
+      "description": "Estimate the long-term effect of fund expense ratios and advisor fees using a transparent annual model. Compare amounts paid as fees with the balance reduction that also reflects lost growth, without deducting fund fees twice.",
+      "values": {
+        "balance": "10000",
+        "deposit": "1000",
+        "years": "20",
+        "rate": "8",
+        "basis": "Before fund fees",
+        "fund": "0.2",
+        "advisor": "0",
+        "fund_b": "0.05",
+        "advisor_b": "0"
+      }
+    },
+    "result": {
+      "metrics": [
+        {
+          "label": "Option A ending balance",
+          "value": 89461.83266586284,
+          "format": "money"
+        },
+        {
+          "label": "Option B ending balance",
+          "value": 91634.83866509792,
+          "format": "money"
+        },
+        {
+          "label": "Option B balance advantage",
+          "value": 2173.005999235087,
+          "format": "money"
+        },
+        {
+          "label": "Option A modeled fees paid",
+          "value": 1650.0200225881763,
+          "format": "money"
+        },
+        {
+          "label": "Option B modeled fees paid",
+          "value": 418.8624827479593,
+          "format": "money"
+        }
+      ],
+      "columns": [
+        "Year",
+        "Option A balance",
+        "Option B balance"
+      ],
+      "rows": [
+        [
+          1,
+          11778.4,
+          11794.6
+        ],
+        [
+          2,
+          13695.230656,
+          13731.798916000002
+        ],
+        [
+          3,
+          15761.26741026304,
+          15822.927657865363
+        ],
+        [
+          4,
+          17988.12446547792,
+          18080.217489559345
+        ],
+        [
+          5,
+          20388.320073870724,
+          20516.87157127973
+        ],
+        [
+          6,
+          22975.346908420823,
+          23147.14218633362
+        ],
+        [
+          7,
+          25763.7479117723,
+          25986.41410445969
+        ],
+        [
+          8,
+          28769.19804922466,
+          29051.294569200058
+        ],
+        [
+          9,
+          32008.592425376308,
+          32359.710435668698
+        ],
+        [
+          10,
+          35500.1412597676,
+          35931.01302688693
+        ],
+        [
+          11,
+          39263.47225542792,
+          39786.09132200337
+        ],
+        [
+          12,
+          43319.74093579043,
+          43947.494138449765
+        ],
+        [
+          13,
+          47691.749570232365,
+          48439.56202269099
+        ],
+        [
+          14,
+          52404.075356779256,
+          53288.569621014016
+        ],
+        [
+          15,
+          57483.20858255096,
+          58522.8793630998
+        ],
+        [
+          16,
+          62957.701538616726,
+          64173.10735729171
+        ],
+        [
+          17,
+          68858.32902638265,
+          70272.3024679021
+        ],
+        [
+          18,
+          75218.26135779628,
+          76856.13962200162
+        ],
+        [
+          19,
+          82073.25082188714,
+          83963.12847636588
+        ],
+        [
+          20,
+          89461.83266586284,
+          91634.83866509792
+        ]
+      ],
+      "notes": [
+        "Annual model: returns apply to the opening balance, fund fees (if not already in return) then advisor fees are charged on post-growth assets; the contribution is deposited at year end. Published fund returns often already include the expense ratio: choose After fund fees to avoid deducting it twice. This simplified annual deduction differs from daily fund accrual.",
+        "The comparison keeps the same entered return and contributions. For After fund fees, fund fees are not deducted again and different funds require comparable net-return assumptions. Reported total fees exclude fund fees already embedded in a net return. No tax, loads, trading fees or fee tiers are modeled."
+      ]
+    },
+    "presetHref": "/investment-fee-calculator#calc=share_version=1&mode=compare&balance=10000&deposit=1000&years=20&rate=8&basis=Before+fund+fees&fund=0.2&advisor=0&fund_b=0.05&advisor_b=0",
+    "shareHref": "https://www.calculatorfree.io/investment-fee-calculator#calc=share_version=1&mode=compare&balance=10000&deposit=1000&years=20&rate=8&basis=Before+fund+fees&fund=0.2&advisor=0&fund_b=0.05&advisor_b=0"
+  },
+  {
+    "origin": "task preset",
+    "caseName": "Financial advisor fee calculator",
+    "mode": "impact",
+    "values": {
+      "balance": "10000",
+      "deposit": "1000",
+      "years": "20",
+      "rate": "8",
+      "basis": "Before fund fees",
+      "fund": "0",
+      "advisor": "1"
+    },
+    "original": {
+      "keyword": "Financial advisor fee calculator",
+      "mode": "impact",
+      "description": "Estimate a separate 1% annual advisor charge with no additional fund expense in this example. Match the return basis and your actual contract; tiered and flat fees are not inferred.",
+      "values": {
+        "balance": "10000",
+        "deposit": "1000",
+        "years": "20",
+        "rate": "8",
+        "basis": "Before fund fees",
+        "fund": "0",
+        "advisor": "1"
+      }
+    },
+    "result": {
+      "metrics": [
+        {
+          "label": "Ending balance after modeled fees",
+          "value": 78761.44189285758,
+          "format": "money"
+        },
+        {
+          "label": "Modeled fees paid",
+          "value": 7610.167231833258,
+          "format": "money"
+        },
+        {
+          "label": "Ending balance without modeled fees",
+          "value": 92371.53573660941,
+          "format": "money"
+        },
+        {
+          "label": "Balance reduction including lost growth",
+          "value": 13610.093843751834,
+          "format": "money"
+        }
+      ],
+      "columns": [
+        "Year",
+        "Balance",
+        "Fund fees",
+        "Advisor fees",
+        "Cumulative fees"
+      ],
+      "rows": [
+        [
+          1,
+          11692,
+          0,
+          108,
+          108
+        ],
+        [
+          2,
+          13501.0864,
+          0,
+          126.2736,
+          234.2736
+        ],
+        [
+          3,
+          15435.361578880002,
+          0,
+          145.81173312,
+          380.08533312
+        ],
+        [
+          4,
+          17503.4886001385,
+          0,
+          166.70190505190405,
+          546.787238171904
+        ],
+        [
+          5,
+          19714.730011268082,
+          0,
+          189.0376768814958,
+          735.8249150533999
+        ],
+        [
+          6,
+          22078.989328047835,
+          0,
+          212.9190841216953,
+          948.7439991750952
+        ],
+        [
+          7,
+          24606.85538954875,
+          0,
+          238.45308474291664,
+          1187.1970839180117
+        ],
+        [
+          8,
+          27309.649782505523,
+          0,
+          265.7540382071265,
+          1452.9511221251382
+        ],
+        [
+          9,
+          30199.477547454906,
+          0,
+          294.94421765105966,
+          1747.895339776198
+        ],
+        [
+          10,
+          33289.281393738784,
+          0,
+          326.154357512513,
+          2074.049697288711
+        ],
+        [
+          11,
+          36592.89966618551,
+          0,
+          359.5242390523789,
+          2433.57393634109
+        ],
+        [
+          12,
+          40125.12832308555,
+          0,
+          395.20331639480355,
+          2828.7772527358934
+        ],
+        [
+          13,
+          43901.787203043066,
+          0,
+          433.3513858893239,
+          3262.1286386252173
+        ],
+        [
+          14,
+          47939.79087749365,
+          0,
+          474.1393017928652,
+          3736.2679404180826
+        ],
+        [
+          15,
+          52257.22440621621,
+          0,
+          517.7497414769315,
+          4254.017681895014
+        ],
+        [
+          16,
+          56873.42433512638,
+          0,
+          564.3780235871352,
+          4818.395705482149
+        ],
+        [
+          17,
+          61809.06529911713,
+          0,
+          614.2329828193649,
+          5432.628688301515
+        ],
+        [
+          18,
+          67086.25261781605,
+          0,
+          667.5379052304651,
+          6100.16659353198
+        ],
+        [
+          19,
+          72728.62129896892,
+          0,
+          724.5315282724134,
+          6824.698121804393
+        ],
+        [
+          20,
+          78761.44189285758,
+          0,
+          785.4691100288644,
+          7610.167231833258
+        ]
+      ],
+      "notes": [
+        "Annual model: returns apply to the opening balance, fund fees (if not already in return) then advisor fees are charged on post-growth assets; the contribution is deposited at year end. Published fund returns often already include the expense ratio: choose After fund fees to avoid deducting it twice. This simplified annual deduction differs from daily fund accrual.",
+        "The comparison keeps the same entered return and contributions. For After fund fees, fund fees are not deducted again and different funds require comparable net-return assumptions. Reported total fees exclude fund fees already embedded in a net return. No tax, loads, trading fees or fee tiers are modeled."
+      ]
+    },
+    "presetHref": "/investment-fee-calculator#calc=share_version=1&mode=impact&balance=10000&deposit=1000&years=20&rate=8&basis=Before+fund+fees&fund=0&advisor=1",
+    "shareHref": "https://www.calculatorfree.io/investment-fee-calculator#calc=share_version=1&mode=impact&balance=10000&deposit=1000&years=20&rate=8&basis=Before+fund+fees&fund=0&advisor=1"
+  }
+]

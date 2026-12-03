@@ -1,0 +1,4062 @@
+{
+  "precision": 60,
+  "meaning": "Independent proposed-model acceptance references only, not production features or competitor outputs",
+  "cases": [
+    {
+      "name": "R01 Annual end deposit",
+      "proposed_inputs": {
+        "balance": 1000,
+        "contribution": 100,
+        "rate": 10
+      },
+      "closed_form_expected_ending": "1200",
+      "reference_result": {
+        "ending": "1200.0",
+        "no_fee_ending": "1200.0",
+        "fund_fees": "0.0",
+        "advisor_fees": "0.0",
+        "fees_paid": "0.0",
+        "balance_impact": "0.0",
+        "growth_effect_beyond_fees": "0.0",
+        "contributions": "100",
+        "rows": [
+          {
+            "period": 1,
+            "time_years": "1",
+            "opening": "1000",
+            "contribution": "100",
+            "growth": "100.0",
+            "fund_fee": "0.0",
+            "advisor_fee": "0.0",
+            "balance": "1200.0",
+            "no_fee_balance": "1200.0"
+          }
+        ]
+      },
+      "status": "Reference arithmetic checked; production not implemented"
+    },
+    {
+      "name": "R02 Annual beginning deposit",
+      "proposed_inputs": {
+        "balance": 1000,
+        "contribution": 100,
+        "rate": 10,
+        "timing": "Beginning of period"
+      },
+      "closed_form_expected_ending": "1210",
+      "reference_result": {
+        "ending": "1210.0",
+        "no_fee_ending": "1210.0",
+        "fund_fees": "0.0",
+        "advisor_fees": "0.0",
+        "fees_paid": "0.0",
+        "balance_impact": "0.0",
+        "growth_effect_beyond_fees": "0.0",
+        "contributions": "100",
+        "rows": [
+          {
+            "period": 1,
+            "time_years": "1",
+            "opening": "1000",
+            "contribution": "100",
+            "growth": "110.0",
+            "fund_fee": "0.0",
+            "advisor_fee": "0.0",
+            "balance": "1210.0",
+            "no_fee_balance": "1210.0"
+          }
+        ]
+      },
+      "status": "Reference arithmetic checked; production not implemented"
+    },
+    {
+      "name": "R03 Monthly zero return",
+      "proposed_inputs": {
+        "balance": 1000,
+        "contribution": 100,
+        "frequency": "Monthly"
+      },
+      "closed_form_expected_ending": "2200",
+      "reference_result": {
+        "ending": "2200",
+        "no_fee_ending": "2200",
+        "fund_fees": "0",
+        "advisor_fees": "0",
+        "fees_paid": "0",
+        "balance_impact": "0",
+        "growth_effect_beyond_fees": "0",
+        "contributions": "1200",
+        "rows": [
+          {
+            "period": 1,
+            "time_years": "0.0833333333333333333333333333333333333333333333333333333333333",
+            "opening": "1000",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "1100",
+            "no_fee_balance": "1100"
+          },
+          {
+            "period": 2,
+            "time_years": "0.166666666666666666666666666666666666666666666666666666666667",
+            "opening": "1100",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "1200",
+            "no_fee_balance": "1200"
+          },
+          {
+            "period": 3,
+            "time_years": "0.25",
+            "opening": "1200",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "1300",
+            "no_fee_balance": "1300"
+          },
+          {
+            "period": 4,
+            "time_years": "0.333333333333333333333333333333333333333333333333333333333333",
+            "opening": "1300",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "1400",
+            "no_fee_balance": "1400"
+          },
+          {
+            "period": 5,
+            "time_years": "0.416666666666666666666666666666666666666666666666666666666667",
+            "opening": "1400",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "1500",
+            "no_fee_balance": "1500"
+          },
+          {
+            "period": 6,
+            "time_years": "0.5",
+            "opening": "1500",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "1600",
+            "no_fee_balance": "1600"
+          },
+          {
+            "period": 7,
+            "time_years": "0.583333333333333333333333333333333333333333333333333333333333",
+            "opening": "1600",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "1700",
+            "no_fee_balance": "1700"
+          },
+          {
+            "period": 8,
+            "time_years": "0.666666666666666666666666666666666666666666666666666666666667",
+            "opening": "1700",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "1800",
+            "no_fee_balance": "1800"
+          },
+          {
+            "period": 9,
+            "time_years": "0.75",
+            "opening": "1800",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "1900",
+            "no_fee_balance": "1900"
+          },
+          {
+            "period": 10,
+            "time_years": "0.833333333333333333333333333333333333333333333333333333333333",
+            "opening": "1900",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "2000",
+            "no_fee_balance": "2000"
+          },
+          {
+            "period": 11,
+            "time_years": "0.916666666666666666666666666666666666666666666666666666666667",
+            "opening": "2000",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "2100",
+            "no_fee_balance": "2100"
+          },
+          {
+            "period": 12,
+            "time_years": "1",
+            "opening": "2100",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "2200",
+            "no_fee_balance": "2200"
+          }
+        ]
+      },
+      "status": "Reference arithmetic checked; production not implemented"
+    },
+    {
+      "name": "R04 Annual zero return same annual deposits",
+      "proposed_inputs": {
+        "balance": 1000,
+        "contribution": 1200
+      },
+      "closed_form_expected_ending": "2200",
+      "reference_result": {
+        "ending": "2200",
+        "no_fee_ending": "2200",
+        "fund_fees": "0",
+        "advisor_fees": "0",
+        "fees_paid": "0",
+        "balance_impact": "0",
+        "growth_effect_beyond_fees": "0",
+        "contributions": "1200",
+        "rows": [
+          {
+            "period": 1,
+            "time_years": "1",
+            "opening": "1000",
+            "contribution": "1200",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "2200",
+            "no_fee_balance": "2200"
+          }
+        ]
+      },
+      "status": "Reference arithmetic checked; production not implemented"
+    },
+    {
+      "name": "R05 Growth then fund then advisor",
+      "proposed_inputs": {
+        "balance": 10000,
+        "rate": 10,
+        "fund": 1,
+        "advisor_rate": 1
+      },
+      "closed_form_expected_ending": "10781.1",
+      "reference_result": {
+        "ending": "10781.10000",
+        "no_fee_ending": "11000.0",
+        "fund_fees": "110.000",
+        "advisor_fees": "108.90000",
+        "fees_paid": "218.90000",
+        "balance_impact": "218.90000",
+        "growth_effect_beyond_fees": "0.00000",
+        "contributions": "0",
+        "rows": [
+          {
+            "period": 1,
+            "time_years": "1",
+            "opening": "10000",
+            "contribution": "0",
+            "growth": "1000.0",
+            "fund_fee": "110.000",
+            "advisor_fee": "108.90000",
+            "balance": "10781.10000",
+            "no_fee_balance": "11000.0"
+          }
+        ]
+      },
+      "status": "Reference arithmetic checked; production not implemented"
+    },
+    {
+      "name": "R06 Flat fee two years",
+      "proposed_inputs": {
+        "balance": 10000,
+        "years": 2,
+        "advisor_type": "Flat annual amount",
+        "advisor_flat": 100
+      },
+      "closed_form_expected_ending": "9800",
+      "reference_result": {
+        "ending": "9800",
+        "no_fee_ending": "10000",
+        "fund_fees": "0",
+        "advisor_fees": "200",
+        "fees_paid": "200",
+        "balance_impact": "200",
+        "growth_effect_beyond_fees": "0",
+        "contributions": "0",
+        "rows": [
+          {
+            "period": 1,
+            "time_years": "1",
+            "opening": "10000",
+            "contribution": "0",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "100",
+            "balance": "9900",
+            "no_fee_balance": "10000"
+          },
+          {
+            "period": 2,
+            "time_years": "2",
+            "opening": "9900",
+            "contribution": "0",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "100",
+            "balance": "9800",
+            "no_fee_balance": "10000"
+          }
+        ]
+      },
+      "status": "Reference arithmetic checked; production not implemented"
+    },
+    {
+      "name": "R07 Percentage fee two years",
+      "proposed_inputs": {
+        "balance": 10000,
+        "years": 2,
+        "advisor_rate": 1
+      },
+      "closed_form_expected_ending": "9801",
+      "reference_result": {
+        "ending": "9801.0000",
+        "no_fee_ending": "10000",
+        "fund_fees": "0.00",
+        "advisor_fees": "199.0000",
+        "fees_paid": "199.0000",
+        "balance_impact": "199.0000",
+        "growth_effect_beyond_fees": "0.0000",
+        "contributions": "0",
+        "rows": [
+          {
+            "period": 1,
+            "time_years": "1",
+            "opening": "10000",
+            "contribution": "0",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "100.00",
+            "balance": "9900.00",
+            "no_fee_balance": "10000"
+          },
+          {
+            "period": 2,
+            "time_years": "2",
+            "opening": "9900.00",
+            "contribution": "0",
+            "growth": "0.00",
+            "fund_fee": "0.00",
+            "advisor_fee": "99.0000",
+            "balance": "9801.0000",
+            "no_fee_balance": "10000"
+          }
+        ]
+      },
+      "status": "Reference arithmetic checked; production not implemented"
+    },
+    {
+      "name": "R08 Three tiers $750000",
+      "proposed_inputs": {
+        "balance": 750000,
+        "advisor_type": "Tiered percentages",
+        "tiers": [
+          {
+            "upper": 500000,
+            "rate": 1
+          },
+          {
+            "upper": 1000000,
+            "rate": ".75"
+          },
+          {
+            "upper": null,
+            "rate": ".5"
+          }
+        ]
+      },
+      "closed_form_expected_ending": "743125",
+      "reference_result": {
+        "ending": "743125.00",
+        "no_fee_ending": "750000",
+        "fund_fees": "0",
+        "advisor_fees": "6875.00",
+        "fees_paid": "6875.00",
+        "balance_impact": "6875.00",
+        "growth_effect_beyond_fees": "0.00",
+        "contributions": "0",
+        "rows": [
+          {
+            "period": 1,
+            "time_years": "1",
+            "opening": "750000",
+            "contribution": "0",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "6875.00",
+            "balance": "743125.00",
+            "no_fee_balance": "750000"
+          }
+        ]
+      },
+      "status": "Reference arithmetic checked; production not implemented"
+    },
+    {
+      "name": "R09 Two tiers $750000",
+      "proposed_inputs": {
+        "balance": 750000,
+        "advisor_type": "Tiered percentages",
+        "tiers": [
+          {
+            "upper": 500000,
+            "rate": 1
+          },
+          {
+            "upper": null,
+            "rate": ".5"
+          }
+        ]
+      },
+      "closed_form_expected_ending": "743750",
+      "reference_result": {
+        "ending": "743750.0",
+        "no_fee_ending": "750000",
+        "fund_fees": "0",
+        "advisor_fees": "6250.0",
+        "fees_paid": "6250.0",
+        "balance_impact": "6250.0",
+        "growth_effect_beyond_fees": "0.0",
+        "contributions": "0",
+        "rows": [
+          {
+            "period": 1,
+            "time_years": "1",
+            "opening": "750000",
+            "contribution": "0",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "6250.0",
+            "balance": "743750.0",
+            "no_fee_balance": "750000"
+          }
+        ]
+      },
+      "status": "Reference arithmetic checked; production not implemented"
+    },
+    {
+      "name": "R10 Boundary $500000",
+      "proposed_inputs": {
+        "balance": 500000,
+        "advisor_type": "Tiered percentages",
+        "tiers": [
+          {
+            "upper": 500000,
+            "rate": 1
+          },
+          {
+            "upper": 1000000,
+            "rate": ".75"
+          },
+          {
+            "upper": null,
+            "rate": ".5"
+          }
+        ]
+      },
+      "closed_form_expected_ending": "495000",
+      "reference_result": {
+        "ending": "495000.00",
+        "no_fee_ending": "500000",
+        "fund_fees": "0",
+        "advisor_fees": "5000.00",
+        "fees_paid": "5000.00",
+        "balance_impact": "5000.00",
+        "growth_effect_beyond_fees": "0.00",
+        "contributions": "0",
+        "rows": [
+          {
+            "period": 1,
+            "time_years": "1",
+            "opening": "500000",
+            "contribution": "0",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "5000.00",
+            "balance": "495000.00",
+            "no_fee_balance": "500000"
+          }
+        ]
+      },
+      "status": "Reference arithmetic checked; production not implemented"
+    },
+    {
+      "name": "R11 Boundary $1000000",
+      "proposed_inputs": {
+        "balance": 1000000,
+        "advisor_type": "Tiered percentages",
+        "tiers": [
+          {
+            "upper": 500000,
+            "rate": 1
+          },
+          {
+            "upper": 1000000,
+            "rate": ".75"
+          },
+          {
+            "upper": null,
+            "rate": ".5"
+          }
+        ]
+      },
+      "closed_form_expected_ending": "991250",
+      "reference_result": {
+        "ending": "991250.00",
+        "no_fee_ending": "1000000",
+        "fund_fees": "0",
+        "advisor_fees": "8750.00",
+        "fees_paid": "8750.00",
+        "balance_impact": "8750.00",
+        "growth_effect_beyond_fees": "0.00",
+        "contributions": "0",
+        "rows": [
+          {
+            "period": 1,
+            "time_years": "1",
+            "opening": "1000000",
+            "contribution": "0",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "8750.00",
+            "balance": "991250.00",
+            "no_fee_balance": "1000000"
+          }
+        ]
+      },
+      "status": "Reference arithmetic checked; production not implemented"
+    },
+    {
+      "name": "R12 Above last tier",
+      "proposed_inputs": {
+        "balance": 1250000,
+        "advisor_type": "Tiered percentages",
+        "tiers": [
+          {
+            "upper": 500000,
+            "rate": 1
+          },
+          {
+            "upper": 1000000,
+            "rate": ".75"
+          },
+          {
+            "upper": null,
+            "rate": ".5"
+          }
+        ]
+      },
+      "closed_form_expected_ending": "1240000",
+      "reference_result": {
+        "ending": "1240000.00",
+        "no_fee_ending": "1250000",
+        "fund_fees": "0",
+        "advisor_fees": "10000.00",
+        "fees_paid": "10000.00",
+        "balance_impact": "10000.00",
+        "growth_effect_beyond_fees": "0.00",
+        "contributions": "0",
+        "rows": [
+          {
+            "period": 1,
+            "time_years": "1",
+            "opening": "1250000",
+            "contribution": "0",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "10000.00",
+            "balance": "1240000.00",
+            "no_fee_balance": "1250000"
+          }
+        ]
+      },
+      "status": "Reference arithmetic checked; production not implemented"
+    },
+    {
+      "name": "R13 Zero assets zero flat",
+      "proposed_inputs": {
+        "balance": 0,
+        "advisor_type": "Flat annual amount",
+        "advisor_flat": 0
+      },
+      "closed_form_expected_ending": "0",
+      "reference_result": {
+        "ending": "0",
+        "no_fee_ending": "0",
+        "fund_fees": "0",
+        "advisor_fees": "0",
+        "fees_paid": "0",
+        "balance_impact": "0",
+        "growth_effect_beyond_fees": "0",
+        "contributions": "0",
+        "rows": [
+          {
+            "period": 1,
+            "time_years": "1",
+            "opening": "0",
+            "contribution": "0",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "0",
+            "no_fee_balance": "0"
+          }
+        ]
+      },
+      "status": "Reference arithmetic checked; production not implemented"
+    },
+    {
+      "name": "R14 Flat exactly exhausts assets",
+      "proposed_inputs": {
+        "balance": 100,
+        "advisor_type": "Flat annual amount",
+        "advisor_flat": 100
+      },
+      "closed_form_expected_ending": "0",
+      "reference_result": {
+        "ending": "0",
+        "no_fee_ending": "100",
+        "fund_fees": "0",
+        "advisor_fees": "100",
+        "fees_paid": "100",
+        "balance_impact": "100",
+        "growth_effect_beyond_fees": "0",
+        "contributions": "0",
+        "rows": [
+          {
+            "period": 1,
+            "time_years": "1",
+            "opening": "100",
+            "contribution": "0",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "100",
+            "balance": "0",
+            "no_fee_balance": "100"
+          }
+        ]
+      },
+      "status": "Reference arithmetic checked; production not implemented"
+    },
+    {
+      "name": "R15 Flat unaffordable",
+      "proposed_inputs": {
+        "balance": 99,
+        "advisor_type": "Flat annual amount",
+        "advisor_flat": 100
+      },
+      "proposed_error": "Insufficient portfolio assets in year 1",
+      "status": "Proposed validation behavior checked; production not implemented"
+    },
+    {
+      "name": "R16 No use of future annual end deposit to pay fee",
+      "proposed_inputs": {
+        "balance": 0,
+        "contribution": 1200,
+        "advisor_type": "Flat annual amount",
+        "advisor_flat": 100
+      },
+      "proposed_error": "Insufficient portfolio assets in year 1",
+      "status": "Proposed validation behavior checked; production not implemented"
+    },
+    {
+      "name": "R17 Annual beginning deposit can fund fee",
+      "proposed_inputs": {
+        "balance": 0,
+        "contribution": 1200,
+        "timing": "Beginning of period",
+        "advisor_type": "Flat annual amount",
+        "advisor_flat": 100
+      },
+      "closed_form_expected_ending": "1100",
+      "reference_result": {
+        "ending": "1100",
+        "no_fee_ending": "1200",
+        "fund_fees": "0",
+        "advisor_fees": "100",
+        "fees_paid": "100",
+        "balance_impact": "100",
+        "growth_effect_beyond_fees": "0",
+        "contributions": "1200",
+        "rows": [
+          {
+            "period": 1,
+            "time_years": "1",
+            "opening": "0",
+            "contribution": "1200",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "100",
+            "balance": "1100",
+            "no_fee_balance": "1200"
+          }
+        ]
+      },
+      "status": "Reference arithmetic checked; production not implemented"
+    },
+    {
+      "name": "R18 Negative return signed growth effect",
+      "proposed_inputs": {
+        "balance": 1000,
+        "rate": -10,
+        "years": 2,
+        "advisor_type": "Flat annual amount",
+        "advisor_flat": 100
+      },
+      "closed_form_expected_ending": "620",
+      "reference_result": {
+        "ending": "620.00",
+        "no_fee_ending": "810.00",
+        "fund_fees": "0.00",
+        "advisor_fees": "200",
+        "fees_paid": "200.00",
+        "balance_impact": "190.00",
+        "growth_effect_beyond_fees": "-10.00",
+        "contributions": "0",
+        "rows": [
+          {
+            "period": 1,
+            "time_years": "1",
+            "opening": "1000",
+            "contribution": "0",
+            "growth": "-100.0",
+            "fund_fee": "0.0",
+            "advisor_fee": "100",
+            "balance": "800.0",
+            "no_fee_balance": "900.0"
+          },
+          {
+            "period": 2,
+            "time_years": "2",
+            "opening": "800.0",
+            "contribution": "0",
+            "growth": "-80.00",
+            "fund_fee": "0.00",
+            "advisor_fee": "100",
+            "balance": "620.00",
+            "no_fee_balance": "810.00"
+          }
+        ]
+      },
+      "status": "Reference arithmetic checked; production not implemented"
+    },
+    {
+      "name": "R19 Monthly end deposits annual fee cutoff",
+      "proposed_inputs": {
+        "balance": 10000,
+        "contribution": 100,
+        "frequency": "Monthly",
+        "fund": 1
+      },
+      "closed_form_expected_ending": "11089",
+      "reference_result": {
+        "ending": "11089.00",
+        "no_fee_ending": "11200",
+        "fund_fees": "111.00",
+        "advisor_fees": "0.00",
+        "fees_paid": "111.00",
+        "balance_impact": "111.00",
+        "growth_effect_beyond_fees": "0.00",
+        "contributions": "1200",
+        "rows": [
+          {
+            "period": 1,
+            "time_years": "0.0833333333333333333333333333333333333333333333333333333333333",
+            "opening": "10000",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10100",
+            "no_fee_balance": "10100"
+          },
+          {
+            "period": 2,
+            "time_years": "0.166666666666666666666666666666666666666666666666666666666667",
+            "opening": "10100",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10200",
+            "no_fee_balance": "10200"
+          },
+          {
+            "period": 3,
+            "time_years": "0.25",
+            "opening": "10200",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10300",
+            "no_fee_balance": "10300"
+          },
+          {
+            "period": 4,
+            "time_years": "0.333333333333333333333333333333333333333333333333333333333333",
+            "opening": "10300",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10400",
+            "no_fee_balance": "10400"
+          },
+          {
+            "period": 5,
+            "time_years": "0.416666666666666666666666666666666666666666666666666666666667",
+            "opening": "10400",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10500",
+            "no_fee_balance": "10500"
+          },
+          {
+            "period": 6,
+            "time_years": "0.5",
+            "opening": "10500",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10600",
+            "no_fee_balance": "10600"
+          },
+          {
+            "period": 7,
+            "time_years": "0.583333333333333333333333333333333333333333333333333333333333",
+            "opening": "10600",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10700",
+            "no_fee_balance": "10700"
+          },
+          {
+            "period": 8,
+            "time_years": "0.666666666666666666666666666666666666666666666666666666666667",
+            "opening": "10700",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10800",
+            "no_fee_balance": "10800"
+          },
+          {
+            "period": 9,
+            "time_years": "0.75",
+            "opening": "10800",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10900",
+            "no_fee_balance": "10900"
+          },
+          {
+            "period": 10,
+            "time_years": "0.833333333333333333333333333333333333333333333333333333333333",
+            "opening": "10900",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "11000",
+            "no_fee_balance": "11000"
+          },
+          {
+            "period": 11,
+            "time_years": "0.916666666666666666666666666666666666666666666666666666666667",
+            "opening": "11000",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "11100",
+            "no_fee_balance": "11100"
+          },
+          {
+            "period": 12,
+            "time_years": "1",
+            "opening": "11100",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "111.00",
+            "advisor_fee": "0.00",
+            "balance": "11089.00",
+            "no_fee_balance": "11200"
+          }
+        ]
+      },
+      "status": "Reference arithmetic checked; production not implemented"
+    },
+    {
+      "name": "R20 Annual end same annual contributions different fee base",
+      "proposed_inputs": {
+        "balance": 10000,
+        "contribution": 1200,
+        "fund": 1
+      },
+      "closed_form_expected_ending": "11100",
+      "reference_result": {
+        "ending": "11100.00",
+        "no_fee_ending": "11200",
+        "fund_fees": "100.00",
+        "advisor_fees": "0.00",
+        "fees_paid": "100.00",
+        "balance_impact": "100.00",
+        "growth_effect_beyond_fees": "0.00",
+        "contributions": "1200",
+        "rows": [
+          {
+            "period": 1,
+            "time_years": "1",
+            "opening": "10000",
+            "contribution": "1200",
+            "growth": "0",
+            "fund_fee": "100.00",
+            "advisor_fee": "0.00",
+            "balance": "11100.00",
+            "no_fee_balance": "11200"
+          }
+        ]
+      },
+      "status": "Reference arithmetic checked; production not implemented"
+    },
+    {
+      "name": "R21 Monthly beginning deposits fee cutoff",
+      "proposed_inputs": {
+        "balance": 10000,
+        "contribution": 100,
+        "frequency": "Monthly",
+        "timing": "Beginning of period",
+        "fund": 1
+      },
+      "closed_form_expected_ending": "11088",
+      "reference_result": {
+        "ending": "11088.00",
+        "no_fee_ending": "11200",
+        "fund_fees": "112.00",
+        "advisor_fees": "0.00",
+        "fees_paid": "112.00",
+        "balance_impact": "112.00",
+        "growth_effect_beyond_fees": "0.00",
+        "contributions": "1200",
+        "rows": [
+          {
+            "period": 1,
+            "time_years": "0.0833333333333333333333333333333333333333333333333333333333333",
+            "opening": "10000",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10100",
+            "no_fee_balance": "10100"
+          },
+          {
+            "period": 2,
+            "time_years": "0.166666666666666666666666666666666666666666666666666666666667",
+            "opening": "10100",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10200",
+            "no_fee_balance": "10200"
+          },
+          {
+            "period": 3,
+            "time_years": "0.25",
+            "opening": "10200",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10300",
+            "no_fee_balance": "10300"
+          },
+          {
+            "period": 4,
+            "time_years": "0.333333333333333333333333333333333333333333333333333333333333",
+            "opening": "10300",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10400",
+            "no_fee_balance": "10400"
+          },
+          {
+            "period": 5,
+            "time_years": "0.416666666666666666666666666666666666666666666666666666666667",
+            "opening": "10400",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10500",
+            "no_fee_balance": "10500"
+          },
+          {
+            "period": 6,
+            "time_years": "0.5",
+            "opening": "10500",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10600",
+            "no_fee_balance": "10600"
+          },
+          {
+            "period": 7,
+            "time_years": "0.583333333333333333333333333333333333333333333333333333333333",
+            "opening": "10600",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10700",
+            "no_fee_balance": "10700"
+          },
+          {
+            "period": 8,
+            "time_years": "0.666666666666666666666666666666666666666666666666666666666667",
+            "opening": "10700",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10800",
+            "no_fee_balance": "10800"
+          },
+          {
+            "period": 9,
+            "time_years": "0.75",
+            "opening": "10800",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10900",
+            "no_fee_balance": "10900"
+          },
+          {
+            "period": 10,
+            "time_years": "0.833333333333333333333333333333333333333333333333333333333333",
+            "opening": "10900",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "11000",
+            "no_fee_balance": "11000"
+          },
+          {
+            "period": 11,
+            "time_years": "0.916666666666666666666666666666666666666666666666666666666667",
+            "opening": "11000",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "11100",
+            "no_fee_balance": "11100"
+          },
+          {
+            "period": 12,
+            "time_years": "1",
+            "opening": "11100",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "112.00",
+            "advisor_fee": "0.00",
+            "balance": "11088.00",
+            "no_fee_balance": "11200"
+          }
+        ]
+      },
+      "status": "Reference arithmetic checked; production not implemented"
+    },
+    {
+      "name": "R22 Monthly effective 12% no deposits",
+      "proposed_inputs": {
+        "balance": 10000,
+        "rate": 12,
+        "frequency": "Monthly"
+      },
+      "closed_form_expected_ending": "11200",
+      "reference_result": {
+        "ending": "11200.0000000000000000000000000000000000000000000000000000003",
+        "no_fee_ending": "11200.0000000000000000000000000000000000000000000000000000003",
+        "fund_fees": "0E-55",
+        "advisor_fees": "0E-55",
+        "fees_paid": "0E-55",
+        "balance_impact": "0E-55",
+        "growth_effect_beyond_fees": "0E-55",
+        "contributions": "0",
+        "rows": [
+          {
+            "period": 1,
+            "time_years": "0.0833333333333333333333333333333333333333333333333333333333333",
+            "opening": "10000",
+            "contribution": "0",
+            "growth": "94.8879293458297412635506919349395639446070084578947568747",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10094.8879293458297412635506919349395639446070084578947568747",
+            "no_fee_balance": "10094.8879293458297412635506919349395639446070084578947568747"
+          },
+          {
+            "period": 2,
+            "time_years": "0.166666666666666666666666666666666666666666666666666666666667",
+            "opening": "10094.8879293458297412635506919349395639446070084578947568747",
+            "contribution": "0",
+            "growth": "95.7883012593836589625313465980256891505724587800475981386",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10190.6762306052134002260820385329652530951794672379423550133",
+            "no_fee_balance": "10190.6762306052134002260820385329652530951794672379423550133"
+          },
+          {
+            "period": 3,
+            "time_years": "0.25",
+            "opening": "10190.6762306052134002260820385329652530951794672379423550133",
+            "contribution": "0",
+            "growth": "96.6972166155894040281318051731352295100522920731571799023",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10287.3734472208028042542138437061004826052317593110995349156",
+            "no_fee_balance": "10287.3734472208028042542138437061004826052317593110995349156"
+          },
+          {
+            "period": 4,
+            "time_years": "0.333333333333333333333333333333333333333333333333333333333333",
+            "opening": "10287.3734472208028042542138437061004826052317593110995349156",
+            "contribution": "0",
+            "growth": "97.6147564814052481346966534967877084703687969582939836977",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10384.9882037022080523889104972028881910756005562693935186133",
+            "no_fee_balance": "10384.9882037022080523889104972028881910756005562693935186133"
+          },
+          {
+            "period": 5,
+            "time_years": "0.416666666666666666666666666666666666666666666666666666666667",
+            "opening": "10384.9882037022080523889104972028881910756005562693935186133",
+            "contribution": "0",
+            "growth": "98.5410026930170438329667898353615734961667647667496925157",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10483.5292063952250962218772870382497645717673210361432111290",
+            "no_fee_balance": "10483.5292063952250962218772870382497645717673210361432111290"
+          },
+          {
+            "period": 6,
+            "time_years": "0.5",
+            "opening": "10483.5292063952250962218772870382497645717673210361432111290",
+            "contribution": "0",
+            "growth": "99.4760378631372657845857275187919382692694112936575103444",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10583.0052442583623620064630145570417028410367323298007214734",
+            "no_fee_balance": "10583.0052442583623620064630145570417028410367323298007214734"
+          },
+          {
+            "period": 7,
+            "time_years": "0.583333333333333333333333333333333333333333333333333333333333",
+            "opening": "10583.0052442583623620064630145570417028410367323298007214734",
+            "contribution": "0",
+            "growth": "100.4199453883733110875011107678643375525158317618942029540",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10683.4251896467356730939641253249060403935525640916949244274",
+            "no_fee_balance": "10683.4251896467356730939641253249060403935525640916949244274"
+          },
+          {
+            "period": 8,
+            "time_years": "0.666666666666666666666666666666666666666666666666666666666667",
+            "opening": "10683.4251896467356730939641253249060403935525640916949244274",
+            "contribution": "0",
+            "growth": "101.3728094566657158774337858540483189198352180771429723444",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10784.7979991034013889713979111789543593133877821688378967718",
+            "no_fee_balance": "10784.7979991034013889713979111789543593133877821688378967718"
+          },
+          {
+            "period": 9,
+            "time_years": "0.75",
+            "opening": "10784.7979991034013889713979111789543593133877821688378967718",
+            "contribution": "0",
+            "growth": "102.3347150547969516264807897635968878597903979257508945934",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10887.1327141581983405978787009425512471731781800945887913652",
+            "no_fee_balance": "10887.1327141581983405978787009425512471731781800945887913652"
+          },
+          {
+            "period": 10,
+            "time_years": "0.833333333333333333333333333333333333333333333333333333333333",
+            "opening": "10887.1327141581983405978787009425512471731781800945887913652",
+            "contribution": "0",
+            "growth": "103.3057479759714708549837456885152980478764953544845310965",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10990.4384621341698114528624466310665452210546754490733224617",
+            "no_fee_balance": "10990.4384621341698114528624466310665452210546754490733224617"
+          },
+          {
+            "period": 11,
+            "time_years": "0.916666666666666666666666666666666666666666666666666666666667",
+            "opening": "10990.4384621341698114528624466310665452210546754490733224617",
+            "contribution": "0",
+            "growth": "104.2859948274676783275918513191290717031758371218935247433",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "11094.7244569616374897804542979501956169242305125709668472050",
+            "no_fee_balance": "11094.7244569616374897804542979501956169242305125709668472050"
+          },
+          {
+            "period": 12,
+            "time_years": "1",
+            "opening": "11094.7244569616374897804542979501956169242305125709668472050",
+            "contribution": "0",
+            "growth": "105.2755430383625102195457020498043830757694874290331527953",
+            "fund_fee": "0E-55",
+            "advisor_fee": "0E-55",
+            "balance": "11200.0000000000000000000000000000000000000000000000000000003",
+            "no_fee_balance": "11200.0000000000000000000000000000000000000000000000000000003"
+          }
+        ]
+      },
+      "status": "Reference arithmetic checked; production not implemented"
+    },
+    {
+      "name": "R23 Non-integer years",
+      "proposed_inputs": {
+        "years": 1.5
+      },
+      "proposed_error": "Invalid active inputs",
+      "status": "Proposed validation behavior checked; production not implemented"
+    },
+    {
+      "name": "R24 Non-ascending tiers",
+      "proposed_inputs": {
+        "advisor_type": "Tiered percentages",
+        "tiers": [
+          {
+            "upper": 1000000,
+            "rate": 1
+          },
+          {
+            "upper": 500000,
+            "rate": ".75"
+          },
+          {
+            "upper": null,
+            "rate": ".5"
+          }
+        ]
+      },
+      "proposed_error": "Invalid tier boundaries/rates",
+      "status": "Proposed validation behavior checked; production not implemented"
+    },
+    {
+      "name": "R25 Return -100%",
+      "proposed_inputs": {
+        "rate": -100
+      },
+      "proposed_error": "Invalid active inputs",
+      "status": "Proposed validation behavior checked; production not implemented"
+    },
+    {
+      "name": "R26 Fund 100% then positive flat fee",
+      "proposed_inputs": {
+        "balance": 1000,
+        "fund": 100,
+        "advisor_type": "Flat annual amount",
+        "advisor_flat": 1
+      },
+      "proposed_error": "Insufficient portfolio assets in year 1",
+      "status": "Proposed validation behavior checked; production not implemented"
+    },
+    {
+      "name": "R27 Fund 100% then end deposit",
+      "proposed_inputs": {
+        "balance": 1000,
+        "fund": 100,
+        "contribution": 100
+      },
+      "closed_form_expected_ending": "100",
+      "reference_result": {
+        "ending": "100",
+        "no_fee_ending": "1100",
+        "fund_fees": "1000",
+        "advisor_fees": "0",
+        "fees_paid": "1000",
+        "balance_impact": "1000",
+        "growth_effect_beyond_fees": "0",
+        "contributions": "100",
+        "rows": [
+          {
+            "period": 1,
+            "time_years": "1",
+            "opening": "1000",
+            "contribution": "100",
+            "growth": "0",
+            "fund_fee": "1000",
+            "advisor_fee": "0",
+            "balance": "100",
+            "no_fee_balance": "1100"
+          }
+        ]
+      },
+      "status": "Reference arithmetic checked; production not implemented"
+    },
+    {
+      "name": "R28 All zero tier rates",
+      "proposed_inputs": {
+        "balance": 750000,
+        "advisor_type": "Tiered percentages",
+        "tiers": [
+          {
+            "upper": 500000,
+            "rate": 0
+          },
+          {
+            "upper": null,
+            "rate": 0
+          }
+        ]
+      },
+      "closed_form_expected_ending": "750000",
+      "reference_result": {
+        "ending": "750000",
+        "no_fee_ending": "750000",
+        "fund_fees": "0",
+        "advisor_fees": "0",
+        "fees_paid": "0",
+        "balance_impact": "0",
+        "growth_effect_beyond_fees": "0",
+        "contributions": "0",
+        "rows": [
+          {
+            "period": 1,
+            "time_years": "1",
+            "opening": "750000",
+            "contribution": "0",
+            "growth": "0",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "750000",
+            "no_fee_balance": "750000"
+          }
+        ]
+      },
+      "status": "Reference arithmetic checked; production not implemented"
+    },
+    {
+      "name": "R29 Monthly 20-year no-fee annuity identity",
+      "proposed_inputs": {
+        "balance": 10000,
+        "rate": 8,
+        "contribution": 100,
+        "frequency": "Monthly",
+        "years": 20
+      },
+      "independent_fv": "103509.478359309967946888928575848937621031444603095638398372",
+      "reference_result": {
+        "ending": "103509.478359309967946888928575848937621031444603095638398373",
+        "no_fee_ending": "103509.478359309967946888928575848937621031444603095638398373",
+        "fund_fees": "0E-55",
+        "advisor_fees": "0E-55",
+        "fees_paid": "0E-55",
+        "balance_impact": "0E-54",
+        "growth_effect_beyond_fees": "0E-55",
+        "contributions": "24000",
+        "rows": [
+          {
+            "period": 1,
+            "time_years": "0.0833333333333333333333333333333333333333333333333333333333333",
+            "opening": "10000",
+            "contribution": "100",
+            "growth": "64.3403011000345483391717928725186506402042734200809768181",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10164.3403011000345483391717928725186506402042734200809768181",
+            "no_fee_balance": "10164.3403011000345483391717928725186506402042734200809768181"
+          },
+          {
+            "period": 2,
+            "time_years": "0.166666666666666666666666666666666666666666666666666666666667",
+            "opening": "10164.3403011000345483391717928725186506402042734200809768181",
+            "contribution": "100",
+            "growth": "65.3976715455992045136724745362115478790413887606570668430",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10329.7379726456337528528442674087301985192456621807380436611",
+            "no_fee_balance": "10329.7379726456337528528442674087301985192456621807380436611"
+          },
+          {
+            "period": 3,
+            "time_years": "0.25",
+            "opening": "10329.7379726456337528528442674087301985192456621807380436611",
+            "contribution": "100",
+            "growth": "66.4618451444480514549909693596935796095573463165437819178",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10496.1998177900818043078352367684237781288030084972818255789",
+            "no_fee_balance": "10496.1998177900818043078352367684237781288030084972818255789"
+          },
+          {
+            "period": 4,
+            "time_years": "0.333333333333333333333333333333333333333333333333333333333333",
+            "opening": "10496.1998177900818043078352367684237781288030084972818255789",
+            "contribution": "100",
+            "growth": "67.5328656682741626154117318517111031210808589854000592599",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10663.7326834583559669232469686201348812498838674826818848388",
+            "no_fee_balance": "10663.7326834583559669232469686201348812498838674826818848388"
+          },
+          {
+            "period": 5,
+            "time_years": "0.416666666666666666666666666666666666666666666666666666666667",
+            "opening": "10663.7326834583559669232469686201348812498838674826818848388",
+            "contribution": "100",
+            "growth": "68.6107771703990026476408802794471996552681875637947835900",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "10832.3434606287549695708878488995820809051520550464766684288",
+            "no_fee_balance": "10832.3434606287549695708878488995820809051520550464766684288"
+          },
+          {
+            "period": 6,
+            "time_years": "0.5",
+            "opening": "10832.3434606287549695708878488995820809051520550464766684288",
+            "contribution": "100",
+            "growth": "69.6956239875844329536215416771577119080311341146381442548",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "11002.0390846163394025245093905767397928131831891611148126836",
+            "no_fee_balance": "11002.0390846163394025245093905767397928131831891611148126836"
+          },
+          {
+            "period": 7,
+            "time_years": "0.583333333333333333333333333333333333333333333333333333333333",
+            "opening": "11002.0390846163394025245093905767397928131831891611148126836",
+            "contribution": "100",
+            "growth": "70.7874507418563757316097681196011121711061303307815144508",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "11172.8265353581957782561191586963409049842893194918963271344",
+            "no_fee_balance": "11172.8265353581957782561191586963409049842893194918963271344"
+          },
+          {
+            "period": 8,
+            "time_years": "0.666666666666666666666666666666666666666666666666666666666667",
+            "opening": "11172.8265353581957782561191586963409049842893194918963271344",
+            "contribution": "100",
+            "growth": "71.8863023423402115326398701986838606165394417789101284699",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "11344.7128377005359897887590288950247656008287612708064556043",
+            "no_fee_balance": "11344.7128377005359897887590288950247656008287612708064556043"
+          },
+          {
+            "period": 9,
+            "time_years": "0.75",
+            "opening": "11344.7128377005359897887590288950247656008287612708064556043",
+            "contribution": "100",
+            "growth": "72.9922239871079858201318752218594203825866017018249511761",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "11517.7050616876439756088909041168841859834153629726314067804",
+            "no_fee_balance": "11517.7050616876439756088909041168841859834153629726314067804"
+          },
+          {
+            "period": 10,
+            "time_years": "0.833333333333333333333333333333333333333333333333333333333333",
+            "opening": "11517.7050616876439756088909041168841859834153629726314067804",
+            "contribution": "100",
+            "growth": "74.1052611650375005121228956881482124443782437020135514783",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "11691.8103228526814761210137998050323984277936066746449582587",
+            "no_fee_balance": "11691.8103228526814761210137998050323984277936066746449582587"
+          },
+          {
+            "period": 11,
+            "time_years": "0.916666666666666666666666666666666666666666666666666666666667",
+            "opening": "11691.8103228526814761210137998050323984277936066746449582587",
+            "contribution": "100",
+            "growth": "75.2254596576833669744584671483713029292657253990422127910",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "11867.0357825103648430954722669534037013570593320736871710497",
+            "no_fee_balance": "11867.0357825103648430954722669534037013570593320736871710497"
+          },
+          {
+            "period": 12,
+            "time_years": "1",
+            "opening": "11867.0357825103648430954722669534037013570593320736871710497",
+            "contribution": "100",
+            "growth": "76.3528655411600974252794912223453586652500702793422223813",
+            "fund_fee": "0E-55",
+            "advisor_fee": "0E-55",
+            "balance": "12043.3886480515249405207517581757490600223094023530293934310",
+            "no_fee_balance": "12043.3886480515249405207517581757490600223094023530293934310"
+          },
+          {
+            "period": 13,
+            "time_years": "1.08333333333333333333333333333333333333333333333333333333333",
+            "opening": "12043.3886480515249405207517581757490600223094023530293934310",
+            "contribution": "100",
+            "growth": "77.4875251880373122063055363023201426914206152936874549635",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "12220.8761732395622527270572944780692027137300176467168483945",
+            "no_fee_balance": "12220.8761732395622527270572944780692027137300176467168483945"
+          },
+          {
+            "period": 14,
+            "time_years": "1.16666666666666666666666666666666666666666666666666666666667",
+            "opening": "12220.8761732395622527270572944780692027137300176467168483945",
+            "contribution": "100",
+            "growth": "78.6294852692471408747662724991084717093646998615096321905",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "12399.5056585088093936018235669771776744230947175082264805850",
+            "no_fee_balance": "12399.5056585088093936018235669771776744230947175082264805850"
+          },
+          {
+            "period": 15,
+            "time_years": "1.25",
+            "opening": "12399.5056585088093936018235669771776744230947175082264805850",
+            "contribution": "100",
+            "growth": "79.7787927560038955713902469084690659783219340218672844712",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "12579.2844512648132891732138138856467404014166515300937650562",
+            "no_fee_balance": "12579.2844512648132891732138138856467404014166515300937650562"
+          },
+          {
+            "period": 16,
+            "time_years": "1.33333333333333333333333333333333333333333333333333333333333",
+            "opening": "12579.2844512648132891732138138856467404014166515300937650562",
+            "contribution": "100",
+            "growth": "80.9354949217360956246446703998479913707673277042320640007",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "12760.2199461865493847978584842854947317721839792343258290569",
+            "no_fee_balance": "12760.2199461865493847978584842854947317721839792343258290569"
+          },
+          {
+            "period": 17,
+            "time_years": "1.41666666666666666666666666666666666666666666666666666666667",
+            "opening": "12760.2199461865493847978584842854947317721839792343258290569",
+            "contribution": "100",
+            "growth": "82.0996393440309228594521507018029756276896425688983662772",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "12942.3195855305803076573106349872977073998736218032241953341",
+            "no_fee_balance": "12942.3195855305803076573106349872977073998736218032241953341"
+          },
+          {
+            "period": 18,
+            "time_years": "1.5",
+            "opening": "12942.3195855305803076573106349872977073998736218032241953341",
+            "contribution": "100",
+            "growth": "83.2712739065911875899112650113303288606736248438091957952",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "13125.5908594371714952472218999986280362605472466470333911293",
+            "no_fee_balance": "13125.5908594371714952472218999986280362605472466470333911293"
+          },
+          {
+            "period": 19,
+            "time_years": "1.58333333333333333333333333333333333333333333333333333333333",
+            "opening": "13125.5908594371714952472218999986280362605472466470333911293",
+            "contribution": "100",
+            "growth": "84.4504468012048857901385495691692011447946207572440356069",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "13310.0413062383763810373604495677972374053418674042774267362",
+            "no_fee_balance": "13310.0413062383763810373604495677972374053418674042774267362"
+          },
+          {
+            "period": 20,
+            "time_years": "1.66666666666666666666666666666666666666666666666666666666667",
+            "opening": "13310.0413062383763810373604495677972374053418674042774267362",
+            "contribution": "100",
+            "growth": "85.6372065297274284552510598145785694658625971212229387475",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "13495.6785127681038094926115093823758068712044645255003654837",
+            "no_fee_balance": "13495.6785127681038094926115093823758068712044645255003654837"
+          },
+          {
+            "period": 21,
+            "time_years": "1.75",
+            "opening": "13495.6785127681038094926115093823758068712044645255003654837",
+            "contribution": "100",
+            "growth": "86.8316019060766246857424252396081740131935298379709472701",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "13682.5101146741804341783539346219839808843979943634713127538",
+            "no_fee_balance": "13682.5101146741804341783539346219839808843979943634713127538"
+          },
+          {
+            "period": 22,
+            "time_years": "1.83333333333333333333333333333333333333333333333333333333333",
+            "opening": "13682.5101146741804341783539346219839808843979943634713127538",
+            "contribution": "100",
+            "growth": "88.0336820582405005530927273432000694399285031981746355966",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "13870.5437967324209347314466619651840503243264975616459483504",
+            "no_fee_balance": "13870.5437967324209347314466619651840503243264975616459483504"
+          },
+          {
+            "period": 23,
+            "time_years": "1.91666666666666666666666666666666666666666666666666666666667",
+            "opening": "13870.5437967324209347314466619651840503243264975616459483504",
+            "contribution": "100",
+            "growth": "89.2434964302980363324151445202410071636069834309655898143",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "14059.7872931627189710638618064854250574879334809926115381647",
+            "no_fee_balance": "14059.7872931627189710638618064854250574879334809926115381647"
+          },
+          {
+            "period": 24,
+            "time_years": "2",
+            "opening": "14059.7872931627189710638618064854250574879334809926115381647",
+            "contribution": "100",
+            "growth": "90.4610947844529052193018505201329873584700759016896001718",
+            "fund_fee": "0E-55",
+            "advisor_fee": "0E-55",
+            "balance": "14250.2483879471718762831636570055580448464035568943011383365",
+            "no_fee_balance": "14250.2483879471718762831636570055580448464035568943011383365"
+          },
+          {
+            "period": 25,
+            "time_years": "2.08333333333333333333333333333333333333333333333333333333333",
+            "opening": "14250.2483879471718762831636570055580448464035568943011383365",
+            "contribution": "100",
+            "growth": "91.6865272030802971828099792065057541067342645171824513606",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "14441.9349151502521734659736362120637989531378214114835896971",
+            "no_fee_balance": "14441.9349151502521734659736362120637989531378214114835896971"
+          },
+          {
+            "period": 26,
+            "time_years": "2.16666666666666666666666666666666666666666666666666666666667",
+            "opening": "14441.9349151502521734659736362120637989531378214114835896971",
+            "contribution": "100",
+            "growth": "92.9198440907869121447475742990371494461138758504304027657",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "14634.8547592410390856107212105111009483992516972619139924628",
+            "no_fee_balance": "14634.8547592410390856107212105111009483992516972619139924628"
+          },
+          {
+            "period": 27,
+            "time_years": "2.25",
+            "opening": "14634.8547592410390856107212105111009483992516972619139924628",
+            "contribution": "100",
+            "growth": "94.1610961764842072171014666611465912565876887436166672289",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "14829.0158554175232928278226771722475396558393860055306596917",
+            "no_fee_balance": "14829.0158554175232928278226771722475396558393860055306596917"
+          },
+          {
+            "period": 28,
+            "time_years": "2.33333333333333333333333333333333333333333333333333333333333",
+            "opening": "14829.0158554175232928278226771722475396558393860055306596917",
+            "contribution": "100",
+            "growth": "95.4103345154749832746162440318358306804287139205706291208",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "15024.4261899329982761024389212040833703362680999261012888125",
+            "no_fee_balance": "15024.4261899329982761024389212040833703362680999261012888125"
+          },
+          {
+            "period": 29,
+            "time_years": "2.41666666666666666666666666666666666666666666666666666666667",
+            "opening": "15024.4261899329982761024389212040833703362680999261012888125",
+            "contribution": "100",
+            "growth": "96.6676104915533966882083227579472136779048139744102355793",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "15221.0938004245516727906472439620305840141729139005115243918",
+            "no_fee_balance": "15221.0938004245516727906472439620305840141729139005115243918"
+          },
+          {
+            "period": 30,
+            "time_years": "2.5",
+            "opening": "15221.0938004245516727906472439620305840141729139005115243918",
+            "contribution": "100",
+            "growth": "97.9329758191184825971041662122367551695275148313139314588",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "15419.0267762436701553877514101742673391837004287318254558506",
+            "no_fee_balance": "15419.0267762436701553877514101742673391837004287318254558506"
+          },
+          {
+            "period": 31,
+            "time_years": "2.58333333333333333333333333333333333333333333333333333333333",
+            "opening": "15419.0267762436701553877514101742673391837004287318254558506",
+            "contribution": "100",
+            "growth": "99.2064825453012766533496335347027372363781904178235584554",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "15618.2332587889714320411010437089700764200786191496490143060",
+            "no_fee_balance": "15618.2332587889714320411010437089700764200786191496490143060"
+          },
+          {
+            "period": 32,
+            "time_years": "2.66666666666666666666666666666666666666666666666666666666667",
+            "opening": "15618.2332587889714320411010437089700764200786191496490143060",
+            "contribution": "100",
+            "growth": "100.4881830521056227316711445997448550231316048909207738473",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "15818.7214418410770547727721883087149314432102240405697881533",
+            "no_fee_balance": "15818.7214418410770547727721883087149314432102240405697881533"
+          },
+          {
+            "period": 33,
+            "time_years": "2.75",
+            "opening": "15818.7214418410770547727721883087149314432102240405697881533",
+            "contribution": "100",
+            "growth": "101.7781300585627546606018192587768279342490122250086230517",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "16020.4995718996398094333740075674917593774592362655784112050",
+            "no_fee_balance": "16020.4995718996398094333740075674917593774592362655784112050"
+          },
+          {
+            "period": 34,
+            "time_years": "2.83333333333333333333333333333333333333333333333333333333333",
+            "opening": "16020.4995718996398094333740075674917593774592362655784112050",
+            "contribution": "100",
+            "growth": "103.0763766228997405973401455306560749951227834540286064443",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "16223.5759485225395500307141530981478343725820197196070176493",
+            "no_fee_balance": "16223.5759485225395500307141530981478343725820197196070176493"
+          },
+          {
+            "period": 35,
+            "time_years": "2.91666666666666666666666666666666666666666666666666666666667",
+            "opening": "16223.5759485225395500307141530981478343725820197196070176493",
+            "contribution": "100",
+            "growth": "104.3829761447218792390083560818602877366955421054428369994",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "16427.9589246672614292697225091800081221092775618250498546487",
+            "no_fee_balance": "16427.9589246672614292697225091800081221092775618250498546487"
+          },
+          {
+            "period": 36,
+            "time_years": "3",
+            "opening": "16427.9589246672614292697225091800081221092775618250498546487",
+            "contribution": "100",
+            "growth": "105.6979823672091376368459985617436263471476819738247681855",
+            "fund_fee": "0E-55",
+            "advisor_fee": "0E-55",
+            "balance": "16633.6569070344705669065685077417517484564252437988746228342",
+            "no_fee_balance": "16633.6569070344705669065685077417517484564252437988746228342"
+          },
+          {
+            "period": 37,
+            "time_years": "3.08333333333333333333333333333333333333333333333333333333333",
+            "opening": "16633.6569070344705669065685077417517484564252437988746228342",
+            "contribution": "100",
+            "growth": "107.0214493793267209574347775430262144352730056785570474695",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "16840.6783564137972878640032852847779628916982494774316703037",
+            "no_fee_balance": "16840.6783564137972878640032852847779628916982494774316703037"
+          },
+          {
+            "period": 38,
+            "time_years": "3.16666666666666666666666666666666666666666666666666666666667",
+            "opening": "16840.6783564137972878640032852847779628916982494774316703037",
+            "contribution": "100",
+            "growth": "108.3534316180498651163273802429601214018029859184648349870",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "17049.0317880318471529803306655277380842935012353958965052907",
+            "no_fee_balance": "17049.0317880318471529803306655277380842935012353958965052907"
+          },
+          {
+            "period": 39,
+            "time_years": "3.25",
+            "opening": "17049.0317880318471529803306655277380842935012353958965052907",
+            "contribution": "100",
+            "growth": "109.6939838706029437944695839940383185571147038431060006072",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "17258.7257719024500967748002495217764028506159392390025058979",
+            "no_fee_balance": "17258.7257719024500967748002495217764028506159392390025058979"
+          },
+          {
+            "period": 40,
+            "time_years": "3.33333333333333333333333333333333333333333333333333333333333",
+            "opening": "17258.7257719024500967748002495217764028506159392390025058979",
+            "contribution": "100",
+            "growth": "111.0431612767129819365855435543826971348630110342162794504",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "17469.7689331791630787113857930761590999854789502732187853483",
+            "no_fee_balance": "17469.7689331791630787113857930761590999854789502732187853483"
+          },
+          {
+            "period": 41,
+            "time_years": "3.41666666666666666666666666666666666666666666666666666666667",
+            "opening": "17469.7689331791630787113857930761590999854789502732187853483",
+            "contribution": "100",
+            "growth": "112.4010193308776684232649885785829907721371990923630544257",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "17682.1699525100407471346507816547420907576161493655818397740",
+            "no_fee_balance": "17682.1699525100407471346507816547420907576161493655818397740"
+          },
+          {
+            "period": 42,
+            "time_years": "3.5",
+            "opening": "17682.1699525100407471346507816547420907576161493655818397740",
+            "contribution": "100",
+            "growth": "113.7676138846479612048724995092156955830897160178190459755",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "17895.9375663946887083395232811639577863407058653834008857495",
+            "no_fee_balance": "17895.9375663946887083395232811639577863407058653834008857495"
+          },
+          {
+            "period": 43,
+            "time_years": "3.58333333333333333333333333333333333333333333333333333333333",
+            "opening": "17895.9375663946887083395232811639577863407058653834008857495",
+            "contribution": "100",
+            "growth": "115.1430011489253787856176042174789562152884456512494431318",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "18111.0805675436140871251408853814367425559943110346503288813",
+            "no_fee_balance": "18111.0805675436140871251408853814367425559943110346503288813"
+          },
+          {
+            "period": 44,
+            "time_years": "3.66666666666666666666666666666666666666666666666666666666667",
+            "opening": "18111.0805675436140871251408853814367425559943110346503288813",
+            "contribution": "100",
+            "growth": "116.5272376962740725502048361677244434249821332821944357551",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "18327.6078052398881596753457215491611859809764443168447646364",
+            "no_fee_balance": "18327.6078052398881596753457215491611859809764443168447646364"
+          },
+          {
+            "period": 45,
+            "time_years": "3.75",
+            "opening": "18327.6078052398881596753457215491611859809764443168447646364",
+            "contribution": "100",
+            "growth": "117.9203804632477750334499647994789741689889332030093128959",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "18545.5281857031359347087956863486401601499653775198540775323",
+            "no_fee_balance": "18545.5281857031359347087956863486401601499653775198540775323"
+          },
+          {
+            "period": 46,
+            "time_years": "3.83333333333333333333333333333333333333333333333333333333333",
+            "opening": "18545.5281857031359347087956863486401601499653775198540775323",
+            "contribution": "100",
+            "growth": "119.3224867527317198451273571731085609947326061303508949599",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "18764.8506724558676545539230435217487211446979836502049724922",
+            "no_fee_balance": "18764.8506724558676545539230435217487211446979836502049724922"
+          },
+          {
+            "period": 47,
+            "time_years": "3.91666666666666666666666666666666666666666666666666666666667",
+            "opening": "18764.8506724558676545539230435217487211446979836502049724922",
+            "contribution": "100",
+            "growth": "120.7336142362996295781290245684091107556311854738782639594",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "18985.5842866921672841320520680901578319003291691240832364516",
+            "no_fee_balance": "18985.5842866921672841320520680901578319003291691240832364516"
+          },
+          {
+            "period": 48,
+            "time_years": "4",
+            "opening": "18985.5842866921672841320520680901578319003291691240832364516",
+            "contribution": "100",
+            "growth": "122.1538209565858686477936784466831164549194965317307496403",
+            "fund_fee": "0E-55",
+            "advisor_fee": "0E-55",
+            "balance": "19207.7381076487531527798457465368409483552486656558139860919",
+            "no_fee_balance": "19207.7381076487531527798457465368409483552486656558139860919"
+          },
+          {
+            "period": 49,
+            "time_years": "4.08333333333333333333333333333333333333333333333333333333333",
+            "opening": "19207.7381076487531527798457465368409483552486656558139860919",
+            "contribution": "100",
+            "growth": "123.5831653296728586340295597464683115900948461328416112670",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "19431.3212729784260114138753062833092599453435117886555973589",
+            "no_fee_balance": "19431.3212729784260114138753062833092599453435117886555973589"
+          },
+          {
+            "period": 50,
+            "time_years": "4.16666666666666666666666666666666666666666666666666666666667",
+            "opening": "19431.3212729784260114138753062833092599453435117886555973589",
+            "contribution": "100",
+            "growth": "125.0217061474938543256335706623969311139472247919420217859",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "19656.3429791259198657395088769457061910592907365805976191448",
+            "no_fee_balance": "19656.3429791259198657395088769457061910592907365805976191448"
+          },
+          {
+            "period": 51,
+            "time_years": "4.25",
+            "opening": "19656.3429791259198657395088769457061910592907365805976191448",
+            "contribution": "100",
+            "growth": "126.4695025802511792980271507135613840416838801505544806558",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "19882.8124817061710450375360276592675751009746167311520998006",
+            "no_fee_balance": "19882.8124817061710450375360276592675751009746167311520998006"
+          },
+          {
+            "period": 52,
+            "time_years": "4.33333333333333333333333333333333333333333333333333333333333",
+            "opening": "19882.8124817061710450375360276592675751009746167311520998006",
+            "contribution": "100",
+            "growth": "127.9266141788500204915123870387333129056520519169535818064",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "20110.7390958850210655290484146980008880066266686481056816070",
+            "no_fee_balance": "20110.7390958850210655290484146980008880066266686481056816070"
+          },
+          {
+            "period": 53,
+            "time_years": "4.41666666666666666666666666666666666666666666666666666666667",
+            "opening": "20110.7390958850210655290484146980008880066266686481056816070",
+            "contribution": "100",
+            "growth": "129.3931008773478818971261876648696300339081750197520987797",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "20340.1321967623689474261746023628705180405348436678577803867",
+            "no_fee_balance": "20340.1321967623689474261746023628705180405348436678577803867"
+          },
+          {
+            "period": 54,
+            "time_years": "4.5",
+            "opening": "20340.1321967623689474261746023628705180405348436678577803867",
+            "contribution": "100",
+            "growth": "130.8690229954197981012622994699529512297368932992445696536",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "20571.0012197577887455274369018328234692702717369671023500403",
+            "no_fee_balance": "20571.0012197577887455274369018328234692702717369671023500403"
+          },
+          {
+            "period": 55,
+            "time_years": "4.58333333333333333333333333333333333333333333333333333333333",
+            "opening": "20571.0012197577887455274369018328234692702717369671023500403",
+            "contribution": "100",
+            "growth": "132.3544412408394090884670125548772727125115213033493985824",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "20803.3556609986281546159039143877007419827832582704517486227",
+            "no_fee_balance": "20803.3556609986281546159039143877007419827832582704517486227"
+          },
+          {
+            "period": 56,
+            "time_years": "4.66666666666666666666666666666666666666666666666666666666667",
+            "opening": "20803.3556609986281546159039143877007419827832582704517486227",
+            "contribution": "100",
+            "growth": "133.8494167119759983542212230611423988989807039447699906155",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "21037.2050777106041529701251374488431408817639622152217392382",
+            "no_fee_balance": "21037.2050777106041529701251374488431408817639622152217392382"
+          },
+          {
+            "period": 57,
+            "time_years": "4.75",
+            "opening": "21037.2050777106041529701251374488431408817639622152217392382",
+            "contribution": "100",
+            "growth": "135.3540109003075970361259619834372921025080478592500579275",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "21272.5590886109117500062510994322804329842720100744717971657",
+            "no_fee_balance": "21272.5590886109117500062510994322804329842720100744717971657"
+          },
+          {
+            "period": 58,
+            "time_years": "4.83333333333333333333333333333333333333333333333333333333333",
+            "opening": "21272.5590886109117500062510994322804329842720100744717971657",
+            "contribution": "100",
+            "growth": "136.8682856929502574327375457469572458743112146207789665566",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "21509.4273743038620074389886451792376788585832246952507637223",
+            "no_fee_balance": "21509.4273743038620074389886451792376788585832246952507637223"
+          },
+          {
+            "period": 59,
+            "time_years": "4.91666666666666666666666666666666666666666666666666666666667",
+            "opening": "21509.4273743038620074389886451792376788585832246952507637223",
+            "contribution": "100",
+            "growth": "138.3923033752035999443793465338818396160816803117885250761",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "21747.8196776790656073833679917131195184746649050070392887984",
+            "no_fee_balance": "21747.8196776790656073833679917131195184746649050070392887984"
+          },
+          {
+            "period": 60,
+            "time_years": "5",
+            "opening": "21747.8196776790656073833679917131195184746649050070392887984",
+            "contribution": "100",
+            "growth": "139.9261266331127381396171727224177657713130562542692096115",
+            "fund_fee": "0E-55",
+            "advisor_fee": "0E-55",
+            "balance": "21987.7458043121783455229851644355372842459779612613084984099",
+            "no_fee_balance": "21987.7458043121783455229851644355372842459779612613084984099"
+          },
+          {
+            "period": 61,
+            "time_years": "5.08333333333333333333333333333333333333333333333333333333333",
+            "opening": "21987.7458043121783455229851644355372842459779612613084984099",
+            "contribution": "100",
+            "growth": "141.4698185560466873247519245261857765173024338234689401684",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "22229.2156228682250328477370889617230607632803950847774385783",
+            "no_fee_balance": "22229.2156228682250328477370889617230607632803950847774385783"
+          },
+          {
+            "period": 62,
+            "time_years": "5.16666666666666666666666666666666666666666666666666666666667",
+            "opening": "22229.2156228682250328477370889617230607632803950847774385783",
+            "contribution": "100",
+            "growth": "143.0234426392933626716842563153886856030630027752973835288",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "22472.2390655075183955194213452771117463663433978600748221071",
+            "no_fee_balance": "22472.2390655075183955194213452771117463663433978600748221071"
+          },
+          {
+            "period": 63,
+            "time_years": "5.25",
+            "opening": "22472.2390655075183955194213452771117463663433978600748221071",
+            "contribution": "100",
+            "growth": "144.5870627866712736418693227706462947650185905625988391082",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "22716.8261282941896691612906680477580411313619884226736612153",
+            "no_fee_balance": "22716.8261282941896691612906680477580411313619884226736612153"
+          },
+          {
+            "period": 64,
+            "time_years": "5.33333333333333333333333333333333333333333333333333333333333",
+            "opening": "22716.8261282941896691612906680477580411313619884226736612153",
+            "contribution": "100",
+            "growth": "146.1607433131580221308333780018319779381042160703098683509",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "22962.9868716073476912921240460495900190694662044929835295662",
+            "no_fee_balance": "22962.9868716073476912921240460495900190694662044929835295662"
+          },
+          {
+            "period": 65,
+            "time_years": "5.41666666666666666666666666666666666666666666666666666666667",
+            "opening": "22962.9868716073476912921240460495900190694662044929835295662",
+            "contribution": "100",
+            "growth": "147.7445489475357124488962826780592004366208290213322666821",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "23210.7314205548834037410203287276492195060870335143157962483",
+            "no_fee_balance": "23210.7314205548834037410203287276492195060870335143157962483"
+          },
+          {
+            "period": 66,
+            "time_years": "5.5",
+            "opening": "23210.7314205548834037410203287276492195060870335143157962483",
+            "contribution": "100",
+            "growth": "149.3385448350533819493632834275491873281158447631841352258",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "23460.0699653899367856903836121551984068342028782774999314741",
+            "no_fee_balance": "23460.0699653899367856903836121551984068342028782774999314741"
+          },
+          {
+            "period": 67,
+            "time_years": "5.58333333333333333333333333333333333333333333333333333333333",
+            "opening": "23460.0699653899367856903836121551984068342028782774999314741",
+            "contribution": "100",
+            "growth": "150.9427965401065618155443735592674545295124430076173504689",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "23711.0127619300433475059279857144658613637153212851172819430",
+            "no_fee_balance": "23711.0127619300433475059279857144658613637153212851172819430"
+          },
+          {
+            "period": 68,
+            "time_years": "5.66666666666666666666666666666666666666666666666666666666667",
+            "opening": "23711.0127619300433475059279857144658613637153212851172819430",
+            "contribution": "100",
+            "growth": "152.5573700489340782225589209060337908108991602603515898647",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "23963.5701319789774257284869066204996521746144815454688718077",
+            "no_fee_balance": "23963.5701319789774257284869066204996521746144815454688718077"
+          },
+          {
+            "period": 69,
+            "time_years": "5.75",
+            "opening": "23963.5701319789774257284869066204996521746144815454688718077",
+            "contribution": "100",
+            "growth": "154.1823317723322047990160389421122754707086916879900625617",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "24217.7524637513096305275029455626119276453231732334589343694",
+            "no_fee_balance": "24217.7524637513096305275029455626119276453231732334589343694"
+          },
+          {
+            "period": 70,
+            "time_years": "5.83333333333333333333333333333333333333333333333333333333333",
+            "opening": "24217.7524637513096305275029455626119276453231732334589343694",
+            "contribution": "100",
+            "growth": "155.8177485483862780273565494067138255442561117904412838812",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "24473.5702122996959085548594949693257531895792850239002182506",
+            "no_fee_balance": "24473.5702122996959085548594949693257531895792850239002182506"
+          },
+          {
+            "period": 71,
+            "time_years": "5.91666666666666666666666666666666666666666666666666666666667",
+            "opening": "24473.5702122996959085548594949693257531895792850239002182506",
+            "contribution": "100",
+            "growth": "157.4636876452198879399296942565923867853682147367316070822",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "24731.0338999449157964947891892259181399749474997606318253328",
+            "no_fee_balance": "24731.0338999449157964947891892259181399749474997606318253328"
+          },
+          {
+            "period": 72,
+            "time_years": "6",
+            "opening": "24731.0338999449157964947891892259181399749474997606318253328",
+            "contribution": "100",
+            "growth": "159.1202167637617571907865465402111870330181007546107463805",
+            "fund_fee": "0E-55",
+            "advisor_fee": "0E-55",
+            "balance": "24990.1541167086775536855757357661293270079656005152425717133",
+            "no_fee_balance": "24990.1541167086775536855757357661293270079656005152425717133"
+          },
+          {
+            "period": 73,
+            "time_years": "6.08333333333333333333333333333333333333333333333333333333333",
+            "opening": "24990.1541167086775536855757357661293270079656005152425717133",
+            "contribution": "100",
+            "growth": "160.7874040405304223107320784882806386386866285293464553818",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "25250.9415207492079759963078142544099656466522290445890270951",
+            "no_fee_balance": "25250.9415207492079759963078142544099656466522290445890270951"
+          },
+          {
+            "period": 74,
+            "time_years": "6.16666666666666666666666666666666666666666666666666666666667",
+            "opening": "25250.9415207492079759963078142544099656466522290445890270951",
+            "contribution": "100",
+            "growth": "162.4653180504368316854189968206197804513080429973211742111",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "25513.4068387996448076817268110750297460979602720419102013062",
+            "no_fee_balance": "25513.4068387996448076817268110750297460979602720419102013062"
+          },
+          {
+            "period": 75,
+            "time_years": "6.25",
+            "opening": "25513.4068387996448076817268110750297460979602720419102013062",
+            "contribution": "100",
+            "growth": "164.1540278096049755332188685922979983462200778076067462369",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "25777.5608666092497832149456796673277444441803498495169475431",
+            "no_fee_balance": "25777.5608666092497832149456796673277444441803498495169475431"
+          },
+          {
+            "period": 76,
+            "time_years": "6.33333333333333333333333333333333333333333333333333333333333",
+            "opening": "25777.5608666092497832149456796673277444441803498495169475431",
+            "contribution": "100",
+            "growth": "165.8536027782106639013000482419785361731525533559346578190",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "26043.4144693874604471162457279093062806173329032054516053621",
+            "no_fee_balance": "26043.4144693874604471162457279093062806173329032054516053621"
+          },
+          {
+            "period": 77,
+            "time_years": "6.41666666666666666666666666666666666666666666666666666666667",
+            "opening": "26043.4144693874604471162457279093062806173329032054516053621",
+            "contribution": "100",
+            "growth": "167.5641128633385694448079852923039364715504953430388480166",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "26310.9785822507990165610537132016102170888833985484904533787",
+            "no_fee_balance": "26310.9785822507990165610537132016102170888833985484904533787"
+          },
+          {
+            "period": 78,
+            "time_years": "6.5",
+            "opening": "26310.9785822507990165610537132016102170888833985484904533787",
+            "contribution": "100",
+            "growth": "169.2856284218576525053123461017531223143651123442388660439",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "26580.2642106726566690663660593033633394032485108927293194226",
+            "no_fee_balance": "26580.2642106726566690663660593033633394032485108927293194226"
+          },
+          {
+            "period": 79,
+            "time_years": "6.58333333333333333333333333333333333333333333333333333333333",
+            "opening": "26580.2642106726566690663660593033633394032485108927293194226",
+            "contribution": "100",
+            "growth": "171.0182202633150867607879234440088508918734384482267385064",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "26851.2824309359717558271539827473721902951219493409560579290",
+            "no_fee_balance": "26851.2824309359717558271539827473721902951219493409560579290"
+          },
+          {
+            "period": 80,
+            "time_years": "6.66666666666666666666666666666666666666666666666666666666667",
+            "opening": "26851.2824309359717558271539827473721902951219493409560579290",
+            "contribution": "100",
+            "growth": "172.7619596528488044803636345785164940757710930811797170538",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "27124.0443905888205603075176173258886843708930424221357749828",
+            "no_fee_balance": "27124.0443905888205603075176173258886843708930424221357749828"
+          },
+          {
+            "period": 81,
+            "time_years": "6.75",
+            "opening": "27124.0443905888205603075176173258886843708930424221357749828",
+            "contribution": "100",
+            "growth": "174.5169183141187811829373220574812575083653870230292675666",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "27398.5613089029393414904549393833699418792584294451650425494",
+            "no_fee_balance": "27398.5613089029393414904549393833699418792584294451650425494"
+          },
+          {
+            "period": 82,
+            "time_years": "6.83333333333333333333333333333333333333333333333333333333333",
+            "opening": "27398.5613089029393414904549393833699418792584294451650425494",
+            "contribution": "100",
+            "growth": "176.2831684322571802695450733592509315877966007336765865916",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "27674.8444773351965217600000127426208734670550301788416291410",
+            "no_fee_balance": "27674.8444773351965217600000127426208734670550301788416291410"
+          },
+          {
+            "period": 83,
+            "time_years": "6.91666666666666666666666666666666666666666666666666666666667",
+            "opening": "27674.8444773351965217600000127426208734670550301788416291410",
+            "contribution": "100",
+            "growth": "178.0607826568374789751240697971197777281976719156701356487",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "27952.9052599920340007351240825397406511952527020945117647897",
+            "no_fee_balance": "27952.9052599920340007351240825397406511952527020945117647897"
+          },
+          {
+            "period": 84,
+            "time_years": "7",
+            "opening": "27952.9052599920340007351240825397406511952527020945117647897",
+            "contribution": "100",
+            "growth": "179.8498341048626977660494702634280819956595488149796060909",
+            "fund_fee": "0E-55",
+            "advisor_fee": "0E-55",
+            "balance": "28232.7550940968966985011735528031687331909122509094913708806",
+            "no_fee_balance": "28232.7550940968966985011735528031687331909122509094913708806"
+          },
+          {
+            "period": 85,
+            "time_years": "7.08333333333333333333333333333333333333333333333333333333333",
+            "opening": "28232.7550940968966985011735528031687331909122509094913708806",
+            "contribution": "100",
+            "growth": "181.6503963637728560955906447673430897297815588116941718123",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "28514.4054904606695545967641975705118229206938097211855426929",
+            "no_fee_balance": "28514.4054904606695545967641975705118229206938097211855426929"
+          },
+          {
+            "period": 86,
+            "time_years": "7.16666666666666666666666666666666666666666666666666666666667",
+            "opening": "28514.4054904606695545967641975705118229206938097211855426929",
+            "contribution": "100",
+            "growth": "183.4625434944717782202525165662693628874126864371068681479",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "28797.8680339551413328170167141367811858081064961582924108408",
+            "no_fee_balance": "28797.8680339551413328170167141367811858081064961582924108408"
+          },
+          {
+            "period": 87,
+            "time_years": "7.25",
+            "opening": "28797.8680339551413328170167141367811858081064961582924108408",
+            "contribution": "100",
+            "growth": "185.2863500343733735758763780796818382139176840322152859358",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "29083.1543839895147063928930922164630240220241801905076967766",
+            "no_fee_balance": "29083.1543839895147063928930922164630240220241801905076967766"
+          },
+          {
+            "period": 88,
+            "time_years": "7.33333333333333333333333333333333333333333333333333333333333",
+            "opening": "29083.1543839895147063928930922164630240220241801905076967766",
+            "contribution": "100",
+            "growth": "187.1218910004675170134040521013368190670047576244094304445",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "29370.2762749899822234062971443177998430890289378149171272211",
+            "no_fee_balance": "29370.2762749899822234062971443177998430890289378149171272211"
+          },
+          {
+            "period": 89,
+            "time_years": "7.41666666666666666666666666666666666666666666666666666666667",
+            "opening": "29370.2762749899822234062971443177998430890289378149171272211",
+            "contribution": "100",
+            "growth": "188.9692418924056550003926241156882513892745349704819558580",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "29659.2455168823878784066897684334880944783034727853990830791",
+            "no_fee_balance": "29659.2455168823878784066897684334880944783034727853990830791"
+          },
+          {
+            "period": 90,
+            "time_years": "7.5",
+            "opening": "29659.2455168823878784066897684334880944783034727853990830791",
+            "contribution": "100",
+            "growth": "190.8284786956062647057373337898933720995143213317779753274",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "29950.0739955779941431124271022233814665778177941171770584065",
+            "no_fee_balance": "29950.0739955779941431124271022233814665778177941171770584065"
+          },
+          {
+            "period": 91,
+            "time_years": "7.58333333333333333333333333333333333333333333333333333333333",
+            "opening": "29950.0739955779941431124271022233814665778177941171770584065",
+            "contribution": "100",
+            "growth": "192.6996778843802937016509573195295589632233135240848775870",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "30242.7736734623744368140780595429110255410411076412619359935",
+            "no_fee_balance": "30242.7736734623744368140780595429110255410411076412619359935"
+          },
+          {
+            "period": 92,
+            "time_years": "7.66666666666666666666666666666666666666666666666666666666667",
+            "opening": "30242.7736734623744368140780595429110255410411076412619359935",
+            "contribution": "100",
+            "growth": "194.5829164250767088387927253447978136018327805276740944181",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "30537.3565898874511456528707848877088391428738881689360304116",
+            "no_fee_balance": "30537.3565898874511456528707848877088391428738881689360304116"
+          },
+          {
+            "period": 93,
+            "time_years": "7.75",
+            "opening": "30537.3565898874511456528707848877088391428738881689360304116",
+            "contribution": "100",
+            "growth": "196.4782717792482836775723078220797581090346179848716089720",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "30833.8348616666994293304430927097885972519085061538076393836",
+            "no_fee_balance": "30833.8348616666994293304430927097885972519085061538076393836"
+          },
+          {
+            "period": 94,
+            "time_years": "7.83333333333333333333333333333333333333333333333333333333333",
+            "opening": "30833.8348616666994293304430927097885972519085061538076393836",
+            "contribution": "100",
+            "growth": "198.3858219068377546911086792279910061148203287923707135190",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "31132.2206835735371840215517719377796033667288349461783529026",
+            "no_fee_balance": "31132.2206835735371840215517719377796033667288349461783529026"
+          },
+          {
+            "period": 95,
+            "time_years": "7.91666666666666666666666666666666666666666666666666666666667",
+            "opening": "31132.2206835735371840215517719377796033667288349461783529026",
+            "contribution": "100",
+            "growth": "200.3056452693844772931339953808893599464534856689237465006",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "31432.5263288429216613146857673186689633131823206151020994032",
+            "no_fee_balance": "31432.5263288429216613146857673186689633131823206151020994032"
+          },
+          {
+            "period": 96,
+            "time_years": "8",
+            "opening": "31432.5263288429216613146857673186689633131823206151020994032",
+            "contribution": "100",
+            "growth": "202.2378208332517135873334278845023285553123127201779745781",
+            "fund_fee": "0E-55",
+            "advisor_fee": "0E-55",
+            "balance": "31734.7641496761733749020191952031712918684946333352800739813",
+            "no_fee_balance": "31734.7641496761733749020191952031712918684946333352800739813"
+          },
+          {
+            "period": 97,
+            "time_years": "8.08333333333333333333333333333333333333333333333333333333333",
+            "opening": "31734.7641496761733749020191952031712918684946333352800739813",
+            "contribution": "100",
+            "growth": "204.1824280728746845832378963487305369081640835166297055573",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "32038.9465777490480594852570915519018287766587168519097795386",
+            "no_fee_balance": "32038.9465777490480594852570915519018287766587168519097795386"
+          },
+          {
+            "period": 98,
+            "time_years": "8.16666666666666666666666666666666666666666666666666666666667",
+            "opening": "32038.9465777490480594852570915519018287766587168519097795386",
+            "contribution": "100",
+            "growth": "206.1395469740295204778727178915709119184057013520754175998",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "32345.0861247230775799631298094434727406950644182039851971384",
+            "no_fee_balance": "32345.0861247230775799631298094434727406950644182039851971384"
+          },
+          {
+            "period": 99,
+            "time_years": "8.25",
+            "opening": "32345.0861247230775799631298094434727406950644182039851971384",
+            "contribution": "100",
+            "growth": "208.1092580371232434619464883260563852710310987547925088107",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "32653.1953827602008234250762977695291259660955169587777059491",
+            "no_fee_balance": "32653.1953827602008234250762977695291259660955169587777059491"
+          },
+          {
+            "period": 100,
+            "time_years": "8.33333333333333333333333333333333333333333333333333333333333",
+            "opening": "32653.1953827602008234250762977695291259660955169587777059491",
+            "contribution": "100",
+            "growth": "210.0916422805049183744763762694437645923651382343621848801",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "32963.2870250407057417995526740389728905584606551931398908292",
+            "no_fee_balance": "32963.2870250407057417995526740389728905584606551931398908292"
+          },
+          {
+            "period": 101,
+            "time_years": "8.41666666666666666666666666666666666666666666666666666666667",
+            "opening": "32963.2870250407057417995526740389728905584606551931398908292",
+            "contribution": "100",
+            "growth": "212.0867812437981074004240340449433115004164977681205123266",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "33275.3738062845038491999767080839162020588771529612604031558",
+            "no_fee_balance": "33275.3738062845038491999767080839162020588771529612604031558"
+          },
+          {
+            "period": 102,
+            "time_years": "8.5",
+            "opening": "33275.3738062845038491999767080839162020588771529612604031558",
+            "contribution": "100",
+            "growth": "214.0947569912547658821963204930848418674754670383202133536",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "33589.4685632757586150821730285770010439263526199995806165094",
+            "no_fee_balance": "33589.4685632757586150821730285770010439263526199995806165094"
+          },
+          {
+            "period": 103,
+            "time_years": "8.58333333333333333333333333333333333333333333333333333333333",
+            "opening": "33589.4685632757586150821730285770010439263526199995806165094",
+            "contribution": "100",
+            "growth": "216.1156521151307171977830339050919236802811786060116677939",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "33905.5842153908893322799560624820929676066337986055922843033",
+            "no_fee_balance": "33905.5842153908893322799560624820929676066337986055922843033"
+          },
+          {
+            "period": 104,
+            "time_years": "8.66666666666666666666666666666666666666666666666666666666667",
+            "opening": "33905.5842153908893322799560624820929676066337986055922843033",
+            "contribution": "100",
+            "growth": "218.1495497390828455458961433723816386899794029698880219716",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "34223.7337651299721778258522058544746062966132015754803062749",
+            "no_fee_balance": "34223.7337651299721778258522058544746062966132015754803062749"
+          },
+          {
+            "period": 105,
+            "time_years": "8.75",
+            "opening": "34223.7337651299721778258522058544746062966132015754803062749",
+            "contribution": "100",
+            "growth": "220.1965335215881463717780924478461387577573874236613376897",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "34543.9302986515603241976302983023207450543705889991416439646",
+            "no_fee_balance": "34543.9302986515603241976302983023207450543705889991416439646"
+          },
+          {
+            "period": 106,
+            "time_years": "8.83333333333333333333333333333333333333333333333333333333333",
+            "opening": "34543.9302986515603241976302983023207450543705889991416439646",
+            "contribution": "100",
+            "growth": "222.2566876593847750663973735662302866040059550957603706005",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "34866.1869863109450992640276718685510316583765440949020145651",
+            "no_fee_balance": "34866.1869863109450992640276718685510316583765440949020145651"
+          },
+          {
+            "period": 107,
+            "time_years": "8.91666666666666666666666666666666666666666666666666666666667",
+            "opening": "34866.1869863109450992640276718685510316583765440949020145651",
+            "contribution": "100",
+            "growth": "224.3300968909352354765847150113605087421697645224376462207",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "35190.5170832018803347406123868799115404005463086173396607858",
+            "no_fee_balance": "35190.5170832018803347406123868799115404005463086173396607858"
+          },
+          {
+            "period": 108,
+            "time_years": "9",
+            "opening": "35190.5170832018803347406123868799115404005463086173396607858",
+            "contribution": "100",
+            "growth": "226.4168464999118506743201021152625148397372977377922125444",
+            "fund_fee": "0E-55",
+            "advisor_fee": "0E-55",
+            "balance": "35516.9339297017921854149324889951740552402836063551318733302",
+            "no_fee_balance": "35516.9339297017921854149324889951740552402836063551318733302"
+          },
+          {
+            "period": 109,
+            "time_years": "9.08333333333333333333333333333333333333333333333333333333333",
+            "opening": "35516.9339297017921854149324889951740552402836063551318733302",
+            "contribution": "100",
+            "growth": "228.5170223187046593498969280566289798608172101979600820019",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "35845.4509520204968447648294170518030351011008165530919553321",
+            "no_fee_balance": "35845.4509520204968447648294170518030351011008165530919553321"
+          },
+          {
+            "period": 110,
+            "time_years": "9.16666666666666666666666666666666666666666666666666666666667",
+            "opening": "35845.4509520204968447648294170518030351011008165530919553321",
+            "contribution": "100",
+            "growth": "230.6307107319518821161025353228965848718781574602414510077",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "36176.0816627524487268809319523746996199729789740133334063398",
+            "no_fee_balance": "36176.0816627524487268809319523746996199729789740133334063398"
+          },
+          {
+            "period": 111,
+            "time_years": "9.25",
+            "opening": "36176.0816627524487268809319523746996199729789740133334063398",
+            "contribution": "100",
+            "growth": "232.7579986800931029389022073921408960927135866551759095155",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "36508.8396614325418298198341597668405160656925606685093158553",
+            "no_fee_balance": "36508.8396614325418298198341597668405160656925606685093158553"
+          },
+          {
+            "period": 112,
+            "time_years": "9.33333333333333333333333333333333333333333333333333333333333",
+            "opening": "36508.8396614325418298198341597668405160656925606685093158553",
+            "contribution": "100",
+            "growth": "234.8989736629453118444344863709992657597543492931111596705",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "36843.7386350954871416642686461378397818254469099616204755258",
+            "no_fee_balance": "36843.7386350954871416642686461378397818254469099616204755258"
+          },
+          {
+            "period": 113,
+            "time_years": "9.41666666666666666666666666666666666666666666666666666666667",
+            "opening": "36843.7386350954871416642686461378397818254469099616204755258",
+            "contribution": "100",
+            "growth": "237.0537237433019559924579567685387764204498175895701533127",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "37180.7923588387890976567266029063785582458967275511906288385",
+            "no_fee_balance": "37180.7923588387890976567266029063785582458967275511906288385"
+          },
+          {
+            "period": 114,
+            "time_years": "9.5",
+            "opening": "37180.7923588387890976567266029063785582458967275511906288385",
+            "contribution": "100",
+            "growth": "239.2223375505551471527720261325316292168735044013858304218",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "37520.0146963893442448094986290389101874627702319525764592603",
+            "no_fee_balance": "37520.0146963893442448094986290389101874627702319525764592603"
+          },
+          {
+            "period": 115,
+            "time_years": "9.58333333333333333333333333333333333333333333333333333333333",
+            "opening": "37520.0146963893442448094986290389101874627702319525764592603",
+            "contribution": "100",
+            "growth": "241.4049042843411745736056766174992775747036728944926012174",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "37861.4196006736854193831043056564094650374739048470690604777",
+            "no_fee_balance": "37861.4196006736854193831043056564094650374739048470690604777"
+          },
+          {
+            "period": 116,
+            "time_years": "9.66666666666666666666666666666666666666666666666666666666667",
+            "opening": "37861.4196006736854193831043056564094650374739048470690604777",
+            "contribution": "100",
+            "growth": "243.6015137182094731895678348421721697851777552074790637293",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "38205.0211143918948925726721404985816348226516600545481242070",
+            "no_fee_balance": "38205.0211143918948925726721404985816348226516600545481242070"
+          },
+          {
+            "period": 117,
+            "time_years": "9.75",
+            "opening": "38205.0211143918948925726721404985816348226516600545481242070",
+            "contribution": "100",
+            "growth": "245.8122562033151980815203398436738298583779784175542447049",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "38550.8333705952100906541924803422554646810296384721023689119",
+            "no_fee_balance": "38550.8333705952100906541924803422554646810296384721023689119"
+          },
+          {
+            "period": 118,
+            "time_years": "9.83333333333333333333333333333333333333333333333333333333333",
+            "opening": "38550.8333705952100906541924803422554646810296384721023689119",
+            "contribution": "100",
+            "growth": "248.0372226721355570717091634515287095323264315034212002485",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "38898.8705932673456477259016437937841742133560699755235691604",
+            "no_fee_balance": "38898.8705932673456477259016437937841742133560699755235691604"
+          },
+          {
+            "period": 119,
+            "time_years": "9.91666666666666666666666666666666666666666666666666666666667",
+            "opening": "38898.8705932673456477259016437937841742133560699755235691604",
+            "contribution": "100",
+            "growth": "250.2765046422100543147114922122693494415433456842326579183",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "39249.1470979095557020406131360060535236548994156597562270787",
+            "no_fee_balance": "39249.1470979095557020406131360060535236548994156597562270787"
+          },
+          {
+            "period": 120,
+            "time_years": "10",
+            "opening": "39249.1470979095557020406131360060535236548994156597562270787",
+            "contribution": "100",
+            "growth": "252.5301942199047987282657102844835160269162815568155895479",
+            "fund_fee": "0E-55",
+            "advisor_fee": "0E-55",
+            "balance": "39601.6772921294605007688788462905370396818156972165718166266",
+            "no_fee_balance": "39601.6772921294605007688788462905370396818156972165718166266"
+          },
+          {
+            "period": 121,
+            "time_years": "10.0833333333333333333333333333333333333333333333333333333333",
+            "opening": "39601.6772921294605007688788462905370396818156972165718166266",
+            "contribution": "100",
+            "growth": "254.7983841042010320978886823011592982496825870137968885620",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "39956.4756762336615328667675285916963379314982842303687051886",
+            "no_fee_balance": "39956.4756762336615328667675285916963379314982842303687051886"
+          },
+          {
+            "period": 122,
+            "time_years": "10.1666666666666666666666666666666666666666666666666666666667",
+            "opening": "39956.4756762336615328667675285916963379314982842303687051886",
+            "contribution": "100",
+            "growth": "257.0811675905080326853907381487283116616284100570607670883",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "40313.5568438241695655521582667404246495931266942874294722769",
+            "no_fee_balance": "40313.5568438241695655521582667404246495931266942874294722769"
+          },
+          {
+            "period": 123,
+            "time_years": "10.25",
+            "opening": "40313.5568438241695655521582667404246495931266942874294722769",
+            "contribution": "100",
+            "growth": "259.3786385745005511740143839835121677801306735875899822767",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "40672.9354823986701167261726507239368173732573678750194545536",
+            "no_fee_balance": "40672.9354823986701167261726507239368173732573678750194545536"
+          },
+          {
+            "period": 124,
+            "time_years": "10.3333333333333333333333333333333333333333333333333333333333",
+            "opening": "40672.9354823986701167261726507239368173732573678750194545536",
+            "contribution": "100",
+            "growth": "261.6908915559809367919892452806792070205346972365600524441",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "41034.6263739546510535181618960046160243937920651115795069977",
+            "no_fee_balance": "41034.6263739546510535181618960046160243937920651115795069977"
+          },
+          {
+            "period": 125,
+            "time_years": "10.4166666666666666666666666666666666666666666666666666666667",
+            "opening": "41034.6263739546510535181618960046160243937920651115795069977",
+            "contribution": "100",
+            "growth": "264.0180216427661124718545933100218785340858029967357655777",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "41398.6443955974171659900164893146379029278778681083152725754",
+            "no_fee_balance": "41398.6443955974171659900164893146379029278778681083152725754"
+          },
+          {
+            "period": 126,
+            "time_years": "10.5",
+            "opening": "41398.6443955974171659900164893146379029278778681083152725754",
+            "contribution": "100",
+            "growth": "266.3601245545995589249937882231341595542233847534966968556",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "41765.0045201520167249150102775377720624821012528618119694310",
+            "no_fee_balance": "41765.0045201520167249150102775377720624821012528618119694310"
+          },
+          {
+            "period": 127,
+            "time_years": "10.5833333333333333333333333333333333333333333333333333333333",
+            "opening": "41765.0045201520167249150102775377720624821012528618119694310",
+            "contribution": "100",
+            "growth": "268.7172966270884685394941307468992197806799667260520093148",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "42133.7218167791051934545044082846712822627812195878639787458",
+            "no_fee_balance": "42133.7218167791051934545044082846712822627812195878639787458"
+          },
+          {
+            "period": 128,
+            "time_years": "10.6666666666666666666666666666666666666666666666666666666667",
+            "opening": "42133.7218167791051934545044082846712822627812195878639787458",
+            "contribution": "100",
+            "growth": "271.0896348156662310447332616295459433679919756240773888276",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "42504.8114515947714244992376699142172256307731952119413675734",
+            "no_fee_balance": "42504.8114515947714244992376699142172256307731952119413675734"
+          },
+          {
+            "period": 129,
+            "time_years": "10.75",
+            "opening": "42504.8114515947714244992376699142172256307731952119413675734",
+            "contribution": "100",
+            "growth": "273.4772366995804139280419670311677362470482166909585842813",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "42878.2886882943518384272796369453849618778214119028999518547",
+            "no_fee_balance": "42878.2886882943518384272796369453849618778214119028999518547"
+          },
+          {
+            "period": 130,
+            "time_years": "10.8333333333333333333333333333333333333333333333333333333333",
+            "opening": "42878.2886882943518384272796369453849618778214119028999518547",
+            "contribution": "100",
+            "growth": "275.8802004859064016374458965276510062949125460236948962683",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "43254.1688887802582400647255334730359681727339579265948481230",
+            "no_fee_balance": "43254.1688887802582400647255334730359681727339579265948481230"
+          },
+          {
+            "period": 131,
+            "time_years": "10.9166666666666666666666666666666666666666666666666666666667",
+            "opening": "43254.1688887802582400647255334730359681727339579265948481230",
+            "contribution": "100",
+            "growth": "278.2986250135868586598884115892508973968668133389712705518",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "43632.4675137938450987246139450622868655696007712655661186748",
+            "no_fee_balance": "43632.4675137938450987246139450622868655696007712655661186748"
+          },
+          {
+            "period": 132,
+            "time_years": "11",
+            "opening": "43632.4675137938450987246139450622868655696007712655661186748",
+            "contribution": "100",
+            "growth": "280.7326097574971826265269671072421973090695840813608367117",
+            "fund_fee": "0E-55",
+            "advisor_fee": "0E-55",
+            "balance": "44013.2001235513422813511409121695290628786703553469269553865",
+            "no_fee_balance": "44013.2001235513422813511409121695290628786703553469269553865"
+          },
+          {
+            "period": 133,
+            "time_years": "11.0833333333333333333333333333333333333333333333333333333333",
+            "opening": "44013.2001235513422813511409121695290628786703553469269553865",
+            "contribution": "100",
+            "growth": "283.1822548325371146657197768852520421096571939749006396470",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "44396.3823783838793960168606890547811049883275493218275950335",
+            "no_fee_balance": "44396.3823783838793960168606890547811049883275493218275950335"
+          },
+          {
+            "period": 134,
+            "time_years": "11.1666666666666666666666666666666666666666666666666666666667",
+            "opening": "44396.3823783838793960168606890547811049883275493218275950335",
+            "contribution": "100",
+            "growth": "285.6476609977486753002219972006265765945586828616256284554",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "44782.0300393816280713170826862554076815828862321834532234889",
+            "no_fee_balance": "44782.0300393816280713170826862554076815828862321834532234889"
+          },
+          {
+            "period": 135,
+            "time_years": "11.25",
+            "opening": "44782.0300393816280713170826862554076815828862321834532234889",
+            "contribution": "100",
+            "growth": "288.1289296604605952679355347021931412025411274745971808588",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "45170.1589690420886665850182209576008227854273596580504043477",
+            "no_fee_balance": "45170.1589690420886665850182209576008227854273596580504043477"
+          },
+          {
+            "period": 136,
+            "time_years": "11.3333333333333333333333333333333333333333333333333333333333",
+            "opening": "45170.1589690420886665850182209576008227854273596580504043477",
+            "contribution": "100",
+            "growth": "290.6261628804594117353483849031335435821774730154848566396",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "45560.7851319225480783203666058607343663676048326735352609873",
+            "no_fee_balance": "45560.7851319225480783203666058607343663676048326735352609873"
+          },
+          {
+            "period": 137,
+            "time_years": "11.4166666666666666666666666666666666666666666666666666666667",
+            "opening": "45560.7851319225480783203666058607343663676048326735352609873",
+            "contribution": "100",
+            "growth": "293.1394633741874014696029607748236288168126672364746268239",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "45953.9245952967354797899695666355579951844174999100098878112",
+            "no_fee_balance": "45953.9245952967354797899695666355579951844174999100098878112"
+          },
+          {
+            "period": 138,
+            "time_years": "11.5",
+            "opening": "45953.9245952967354797899695666355579951844174999100098878112",
+            "contribution": "100",
+            "growth": "295.6689345189675236389932912809848923185612555337764326040",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "46349.5935298157030034289628579165428875029787554437863204152",
+            "no_fee_balance": "46349.5935298157030034289628579165428875029787554437863204152"
+          },
+          {
+            "period": 139,
+            "time_years": "11.5833333333333333333333333333333333333333333333333333333333",
+            "opening": "46349.5935298157030034289628579165428875029787554437863204152",
+            "contribution": "100",
+            "growth": "298.2146803572555460226536612066511573631343640641361700599",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "46747.8082101729585494516165191231940448661131195079224904751",
+            "no_fee_balance": "46747.8082101729585494516165191231940448661131195079224904751"
+          },
+          {
+            "period": 140,
+            "time_years": "11.6666666666666666666666666666666666666666666666666666666667",
+            "opening": "46747.8082101729585494516165191231940448661131195079224904751",
+            "contribution": "100",
+            "growth": "300.7768056009195295283119225599096188374313336740035799338",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "47148.5850157738780789799284416831036637035444531819260704089",
+            "no_fee_balance": "47148.5850157738780789799284416831036637035444531819260704089"
+          },
+          {
+            "period": 141,
+            "time_years": "11.75",
+            "opening": "47148.5850157738780789799284416831036637035444531819260704089",
+            "contribution": "100",
+            "growth": "303.3554156355468470422853243936611551468120740262352710237",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "47551.9404314094249260222137660767648188503565272081613414326",
+            "no_fee_balance": "47551.9404314094249260222137660767648188503565272081613414326"
+          },
+          {
+            "period": 142,
+            "time_years": "11.8333333333333333333333333333333333333333333333333333333333",
+            "opening": "47551.9404314094249260222137660767648188503565272081613414326",
+            "contribution": "100",
+            "growth": "305.9506165247789137684415682498630867985055497055904879698",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "47957.8910479342038397906553343266279056488620769137518294024",
+            "no_fee_balance": "47957.8910479342038397906553343266279056488620769137518294024"
+          },
+          {
+            "period": 143,
+            "time_years": "11.9166666666666666666666666666666666666666666666666666666667",
+            "opening": "47957.8910479342038397906553343266279056488620769137518294024",
+            "contribution": "100",
+            "growth": "308.5625150146738073526794845163909691886161584060889721959",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "48366.4535629488776471433348188430188748374782353198408015983",
+            "no_fee_balance": "48366.4535629488776471433348188430188748374782353198408015983"
+          },
+          {
+            "period": 144,
+            "time_years": "12",
+            "opening": "48366.4535629488776471433348188430188748374782353198408015983",
+            "contribution": "100",
+            "growth": "311.1912185380969572366491244758215730937951508078697036487",
+            "fund_fee": "0E-55",
+            "advisor_fee": "0E-55",
+            "balance": "48777.6447814869746043799839433188404479312733861277105052470",
+            "no_fee_balance": "48777.6447814869746043799839433188404479312733861277105052470"
+          },
+          {
+            "period": 145,
+            "time_years": "12.0833333333333333333333333333333333333333333333333333333333",
+            "opening": "48777.6447814869746043799839433188404479312733861277105052470",
+            "contribution": "100",
+            "growth": "313.8368352191400838389773590360722054784297694928926908187",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "49191.4816167061146882189613023549126534097031556206031960657",
+            "no_fee_balance": "49191.4816167061146882189613023549126534097031556206031960657"
+          },
+          {
+            "period": 146,
+            "time_years": "12.1666666666666666666666666666666666666666666666666666666667",
+            "opening": "49191.4816167061146882189613023549126534097031556206031960657",
+            "contribution": "100",
+            "growth": "316.4994738775685693242397569766767027221233774905556787318",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "49607.9810905836832575432010593315893561318265331111588747975",
+            "no_fee_balance": "49607.9810905836832575432010593315893561318265331111588747975"
+          },
+          {
+            "period": 147,
+            "time_years": "12.25",
+            "opening": "49607.9810905836832575432010593315893561318265331111588747975",
+            "contribution": "100",
+            "growth": "319.1792440332974428893703774783685924987444176725649553275",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "50027.1603346169807004325714368099579486305709507837238301250",
+            "no_fee_balance": "50027.1603346169807004325714368099579486305709507837238301250"
+          },
+          {
+            "period": 148,
+            "time_years": "12.3333333333333333333333333333333333333333333333333333333333",
+            "opening": "50027.1603346169807004325714368099579486305709507837238301250",
+            "contribution": "100",
+            "growth": "321.8762559108961646741762556953842270687516708567236451707",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "50449.0365905278768651067476925053421756993226216404474752957",
+            "no_fee_balance": "50449.0365905278768651067476925053421756993226216404474752957"
+          },
+          {
+            "period": 149,
+            "time_years": "12.4166666666666666666666666666666666666666666666666666666667",
+            "opening": "50449.0365905278768651067476925053421756993226216404474752957",
+            "contribution": "100",
+            "growth": "324.5906204441223935871711976368095191221576806153925969698",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "50873.6272109719992586939188901421516948214803022558400722655",
+            "no_fee_balance": "50873.6272109719992586939188901421516948214803022558400722655"
+          },
+          {
+            "period": 150,
+            "time_years": "12.5",
+            "opening": "50873.6272109719992586939188901421516948214803022558400722655",
+            "contribution": "100",
+            "growth": "327.3224492804849255301127545834636837040461559764785472123",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "51300.9496602524841842240316447256153785255264582323186194778",
+            "no_fee_balance": "51300.9496602524841842240316447256153785255264582323186194778"
+          },
+          {
+            "period": 151,
+            "time_years": "12.5833333333333333333333333333333333333333333333333333333333",
+            "opening": "51300.9496602524841842240316447256153785255264582323186194778",
+            "contribution": "100",
+            "growth": "330.0718547858359897044659541031832499521851131892670636647",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "51731.0215150383201739284975988287986284777115714215856831425",
+            "no_fee_balance": "51731.0215150383201739284975988287986284777115714215856831425"
+          },
+          {
+            "period": 152,
+            "time_years": "12.6666666666666666666666666666666666666666666666666666666667",
+            "opening": "51731.0215150383201739284975988287986284777115714215856831425",
+            "contribution": "100",
+            "growth": "332.8389500489930918905768763647023883444258403679238663285",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "52163.8604650873132658190744751935010168221374117895095494710",
+            "no_fee_balance": "52163.8604650873132658190744751935010168221374117895095494710"
+          },
+          {
+            "period": 153,
+            "time_years": "12.75",
+            "opening": "52163.8604650873132658190744751935010168221374117895095494710",
+            "contribution": "100",
+            "growth": "335.6238488863905948056681503451540475585570399483340927056",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "52599.4843139737038606247426255386550643806944517378436421766",
+            "no_fee_balance": "52599.4843139737038606247426255386550643806944517378436421766"
+          },
+          {
+            "period": 154,
+            "time_years": "12.8333333333333333333333333333333333333333333333333333333333",
+            "opening": "52599.4843139737038606247426255386550643806944517378436421766",
+            "contribution": "100",
+            "growth": "338.4266658467612268699168937098521337423859936820377270074",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "53037.9109798204650874946595192485071981230804454198813691840",
+            "no_fee_balance": "53037.9109798204650874946595192485071981230804454198813691840"
+          },
+          {
+            "period": 155,
+            "time_years": "12.9166666666666666666666666666666666666666666666666666666667",
+            "opening": "53037.9109798204650874946595192485071981230804454198813691840",
+            "contribution": "100",
+            "growth": "341.2475162158477119408938432777022467237054510785760899715",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "53479.1584960363127994355533625262094448467858964984574591555",
+            "no_fee_balance": "53479.1584960363127994355533625262094448467858964984574591555"
+          },
+          {
+            "period": 156,
+            "time_years": "13",
+            "opening": "53479.1584960363127994355533625262094448467858964984574591555",
+            "contribution": "100",
+            "growth": "344.0865160211447138155810544338872989412987628724992799405",
+            "fund_fee": "0E-55",
+            "advisor_fee": "0E-55",
+            "balance": "53923.2450120574575132511344169600967437880846593709567390960",
+            "no_fee_balance": "53923.2450120574575132511344169600967437880846593709567390960"
+          },
+          {
+            "period": 157,
+            "time_years": "13.0833333333333333333333333333333333333333333333333333333333",
+            "opening": "53923.2450120574575132511344169600967437880846593709567390960",
+            "contribution": "100",
+            "growth": "346.9437820366712905460955477589579819167041510523241060842",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "54370.1887940941288037972299647190547257047888104232808451802",
+            "no_fee_balance": "54370.1887940941288037972299647190547257047888104232808451802"
+          },
+          {
+            "period": 158,
+            "time_years": "13.1666666666666666666666666666666666666666666666666666666667",
+            "opening": "54370.1887940941288037972299647190547257047888104232808451802",
+            "contribution": "100",
+            "growth": "349.8194317877740548701789375348108389398932476898001330303",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "54820.0082258819028586674089022538655646446820581130809782105",
+            "no_fee_balance": "54820.0082258819028586674089022538655646446820581130809782105"
+          },
+          {
+            "period": 159,
+            "time_years": "13.25",
+            "opening": "54820.0082258819028586674089022538655646446820581130809782105",
+            "contribution": "100",
+            "growth": "352.7135835559612383205200076766380798986439710863701517537",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "55272.7218094378640969879289099305036445433260291994511299642",
+            "no_fee_balance": "55272.7218094378640969879289099305036445433260291994511299642"
+          },
+          {
+            "period": 160,
+            "time_years": "13.3333333333333333333333333333333333333333333333333333333333",
+            "opening": "55272.7218094378640969879289099305036445433260291994511299642",
+            "contribution": "100",
+            "growth": "355.6263563837678578481103561510149652342518045252615367844",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "55728.3481658216319548360392660815186097775778337247126667486",
+            "no_fee_balance": "55728.3481658216319548360392660815186097775778337247126667486"
+          },
+          {
+            "period": 161,
+            "time_years": "13.4166666666666666666666666666666666666666666666666666666667",
+            "opening": "55728.3481658216319548360392660815186097775778337247126667486",
+            "contribution": "100",
+            "growth": "358.5578700796521850741448934477542806519302950646240047274",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "56186.9060359012841399101841595292728904295081287893366714760",
+            "no_fee_balance": "56186.9060359012841399101841595292728904295081287893366714760"
+          },
+          {
+            "period": 162,
+            "time_years": "13.5",
+            "opening": "56186.9060359012841399101841595292728904295081287893366714760",
+            "contribution": "100",
+            "growth": "361.5082452229237195725217749501407784003698484545968309893",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "56648.4142811242078594827059344794136688298779772439335024653",
+            "no_fee_balance": "56648.4142811242078594827059344794136688298779772439335024653"
+          },
+          {
+            "period": 163,
+            "time_years": "13.5833333333333333333333333333333333333333333333333333333333",
+            "opening": "56648.4142811242078594827059344794136688298779772439335024653",
+            "contribution": "100",
+            "growth": "364.4776031687028688808232304314379099483599222444084287579",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "57112.8918842929107283635291649108515787782378994883419312232",
+            "no_fee_balance": "57112.8918842929107283635291649108515787782378994883419312232"
+          },
+          {
+            "period": 164,
+            "time_years": "13.6666666666666666666666666666666666666666666666666666666667",
+            "opening": "57112.8918842929107283635291649108515787782378994883419312232",
+            "contribution": "100",
+            "growth": "367.4660660529125392418230264738785794119799075973577756348",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "57580.3579503458232676053521913847301581902178070856997068580",
+            "no_fee_balance": "57580.3579503458232676053521913847301581902178070856997068580"
+          },
+          {
+            "period": 165,
+            "time_years": "13.75",
+            "opening": "57580.3579503458232676053521913847301581902178070856997068580",
+            "contribution": "100",
+            "growth": "370.4737567973018423901216023727663713632416031442008201220",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "58050.8317071431251099954737937574965295534594102299005269800",
+            "no_fee_balance": "58050.8317071431251099954737937574965295534594102299005269800"
+          },
+          {
+            "period": 166,
+            "time_years": "13.8333333333333333333333333333333333333333333333333333333333",
+            "opening": "58050.8317071431251099954737937574965295534594102299005269800",
+            "contribution": "100",
+            "growth": "373.5007991145021250195102452066403044417768731766007451679",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "58524.3325062576272350149840389641368339952362834065012721479",
+            "no_fee_balance": "58524.3325062576272350149840389641368339952362834065012721479"
+          },
+          {
+            "period": 167,
+            "time_years": "13.9166666666666666666666666666666666666666666666666666666667",
+            "opening": "58524.3325062576272350149840389641368339952362834065012721479",
+            "contribution": "100",
+            "growth": "376.5473175131155288961653507399184264616018871648621771692",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "59000.8798237707427639111493897040552604568381705713634493171",
+            "no_fee_balance": "59000.8798237707427639111493897040552604568381705713634493171"
+          },
+          {
+            "period": 168,
+            "time_years": "14",
+            "opening": "59000.8798237707427639111493897040552604568381705713634493171",
+            "contribution": "100",
+            "growth": "379.6134373028362909208275387885982828566026639022992223357",
+            "fund_fee": "0E-55",
+            "advisor_fee": "0E-55",
+            "balance": "59480.4932610735790548319769284926535433134408344736626716528",
+            "no_fee_balance": "59480.4932610735790548319769284926535433134408344736626716528"
+          },
+          {
+            "period": 169,
+            "time_years": "14.0833333333333333333333333333333333333333333333333333333333",
+            "opening": "59480.4932610735790548319769284926535433134408344736626716528",
+            "contribution": "100",
+            "growth": "382.6992845996049937897831915796746204700404831365100345709",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "59963.1925456731840486217601200723281637834813176101727062237",
+            "no_fee_balance": "59963.1925456731840486217601200723281637834813176101727062237"
+          },
+          {
+            "period": 170,
+            "time_years": "14.1666666666666666666666666666666666666666666666666666666667",
+            "opening": "59963.1925456731840486217601200723281637834813176101727062237",
+            "contribution": "100",
+            "growth": "385.8049863307959792597932525375957060550847075049841436727",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "60448.9975320039800278815533726099238698385660251151568498964",
+            "no_fee_balance": "60448.9975320039800278815533726099238698385660251151568498964"
+          },
+          {
+            "period": 171,
+            "time_years": "14.25",
+            "opening": "60448.9975320039800278815533726099238698385660251151568498964",
+            "contribution": "100",
+            "growth": "388.9306702404381373861616082907691262905354887732797638940",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "60937.9282022444181652677149809006929961291015138884366137904",
+            "no_fee_balance": "60937.9282022444181652677149809006929961291015138884366137904"
+          },
+          {
+            "period": 172,
+            "time_years": "14.3333333333333333333333333333333333333333333333333333333333",
+            "opening": "60937.9282022444181652677149809006929961291015138884366137904",
+            "contribution": "100",
+            "growth": "392.0764648944692864759591846430961624529919488872824597271",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "61430.0046671388874517436741655437891585820934627757190735175",
+            "no_fee_balance": "61430.0046671388874517436741655437891585820934627757190735175"
+          },
+          {
+            "period": 173,
+            "time_years": "14.4166666666666666666666666666666666666666666666666666666667",
+            "opening": "61430.0046671388874517436741655437891585820934627757190735175",
+            "contribution": "100",
+            "growth": "395.2424996860243598800764849235746231040847186697939251055",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "61925.2471668249118116237506504673637816861781814455129986230",
+            "no_fee_balance": "61925.2471668249118116237506504673637816861781814455129986230"
+          },
+          {
+            "period": 174,
+            "time_years": "14.5",
+            "opening": "61925.2471668249118116237506504673637816861781814455129986230",
+            "contribution": "100",
+            "growth": "398.4289048407576171383235169461520406723994363309645774684",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "62423.6760716656694287620741674135158223585776177764775760914",
+            "no_fee_balance": "62423.6760716656694287620741674135158223585776177764775760914"
+          },
+          {
+            "period": 175,
+            "time_years": "14.5833333333333333333333333333333333333333333333333333333333",
+            "opening": "62423.6760716656694287620741674135158223585776177764775760914",
+            "contribution": "100",
+            "growth": "401.6358114221990983912890888659529427442287160239611030585",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "62925.3118830878685271533632562794687651028063338004386791499",
+            "no_fee_balance": "62925.3118830878685271533632562794687651028063338004386791499"
+          },
+          {
+            "period": 176,
+            "time_years": "14.6666666666666666666666666666666666666666666666666666666667",
+            "opening": "62925.3118830878685271533632562794687651028063338004386791499",
+            "contribution": "100",
+            "growth": "404.8633513371455423811688685917888657649383002051463976855",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "63430.1752344250140695345321248712576308677446340055850768354",
+            "no_fee_balance": "63430.1752344250140695345321248712576308677446340055850768354"
+          },
+          {
+            "period": 177,
+            "time_years": "14.75",
+            "opening": "63430.1752344250140695345321248712576308677446340055850768354",
+            "contribution": "100",
+            "growth": "408.1116573410859897813313305625876810723009313957368857318",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "63938.2868917661000593158634554338453119400455654013219625672",
+            "no_fee_balance": "63938.2868917661000593158634554338453119400455654013219625672"
+          },
+          {
+            "period": 178,
+            "time_years": "14.8333333333333333333333333333333333333333333333333333333333",
+            "opening": "63938.2868917661000593158634554338453119400455654013219625672",
+            "contribution": "100",
+            "growth": "411.3808630436622950210710648231715287971190230307288047813",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "64449.6677548097623543369345202570168407371645884320507673485",
+            "no_fee_balance": "64449.6677548097623543369345202570168407371645884320507673485"
+          },
+          {
+            "period": 179,
+            "time_years": "14.9166666666666666666666666666666666666666666666666666666667",
+            "opening": "64449.6677548097623543369345202570168407371645884320507673485",
+            "contribution": "100",
+            "growth": "414.6711029141647712078585787991119005785300381380511513427",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "64964.3388577239271255447930990561287413156946265701019186912",
+            "no_fee_balance": "64964.3388577239271255447930990561287413156946265701019186912"
+          },
+          {
+            "period": 180,
+            "time_years": "15",
+            "opening": "64964.3388577239271255447930990561287413156946265701019186912",
+            "contribution": "100",
+            "growth": "417.9825122870631941944937418916861454851308770144831601226",
+            "fund_fee": "0E-55",
+            "advisor_fee": "0E-55",
+            "balance": "65482.3213700109903197392868409478148868008255035845850788138",
+            "no_fee_balance": "65482.3213700109903197392868409478148868008255035845850788138"
+          },
+          {
+            "period": 181,
+            "time_years": "15.0833333333333333333333333333333333333333333333333333333333",
+            "opening": "65482.3213700109903197392868409478148868008255035845850788138",
+            "contribution": "100",
+            "growth": "421.3152273675733932929658469060485901076437217874308373366",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "66003.6365973785637130322526878538634769084692253720159161504",
+            "no_fee_balance": "66003.6365973785637130322526878538634769084692253720159161504"
+          },
+          {
+            "period": 182,
+            "time_years": "15.1666666666666666666666666666666666666666666666666666666667",
+            "opening": "66003.6365973785637130322526878538634769084692253720159161504",
+            "contribution": "100",
+            "growth": "424.6693852372596576005767127406033625394914841053828751665",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "66528.3059826158233706328294005944668394479607094773987913169",
+            "no_fee_balance": "66528.3059826158233706328294005944668394479607094773987913169"
+          },
+          {
+            "period": 183,
+            "time_years": "15.25",
+            "opening": "66528.3059826158233706328294005944668394479607094773987913169",
+            "contribution": "100",
+            "growth": "428.0451238596731883770545369540306563937783278751421450055",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "67056.3511064754965590098839375484974958417390373525409363224",
+            "no_fee_balance": "67056.3511064754965590098839375484974958417390373525409363224"
+          },
+          {
+            "period": 184,
+            "time_years": "15.3333333333333333333333333333333333333333333333333333333333",
+            "opening": "67056.3511064754965590098839375484974958417390373525409363224",
+            "contribution": "100",
+            "growth": "431.4425820860268293940359194145438554492313047982650565053",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "67587.7936885615233884039198569630413512909703421508059928277",
+            "no_fee_balance": "67587.7936885615233884039198569630413512909703421508059928277"
+          },
+          {
+            "period": 185,
+            "time_years": "15.4166666666666666666666666666666666666666666666666666666667",
+            "opening": "67587.7936885615233884039198569630413512909703421508059928277",
+            "contribution": "100",
+            "growth": "434.8618996609063086704826037174605929524114961633774391139",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "68122.6555882224296970744024606805019442433818383141834319416",
+            "no_fee_balance": "68122.6555882224296970744024606805019442433818383141834319416"
+          },
+          {
+            "period": 186,
+            "time_years": "15.5",
+            "opening": "68122.6555882224296970744024606805019442433818383141834319416",
+            "contribution": "100",
+            "growth": "438.3032172280182265093893983018442039261913912374417436658",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "68660.9588054504479235837918589823461481695732295516251756074",
+            "no_fee_balance": "68660.9588054504479235837918589823461481695732295516251756074"
+          },
+          {
+            "period": 187,
+            "time_years": "15.5833333333333333333333333333333333333333333333333333333333",
+            "opening": "68660.9588054504479235837918589823461481695732295516251756074",
+            "contribution": "100",
+            "growth": "441.7666763359750262625922159752291781637670133058779913031",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "69202.7254817864229498463840749575753263333402428575031669105",
+            "no_fee_balance": "69202.7254817864229498463840749575753263333402428575031669105"
+          },
+          {
+            "period": 188,
+            "time_years": "15.6666666666666666666666666666666666666666666666666666666667",
+            "opening": "69202.7254817864229498463840749575753263333402428575031669105",
+            "contribution": "100",
+            "growth": "445.2524194441171857716623780791319750261333642215581095003",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "69747.9779012305401356180464530367073013594736070790612764108",
+            "no_fee_balance": "69747.9779012305401356180464530367073013594736070790612764108"
+          },
+          {
+            "period": 189,
+            "time_years": "15.75",
+            "opening": "69747.9779012305401356180464530367073013594736070790612764108",
+            "contribution": "100",
+            "growth": "448.7605899283728689638378370075946955580850059073958365903",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "70296.7384911589130045818842900443019969175586129864571130011",
+            "no_fee_balance": "70296.7384911589130045818842900443019969175586129864571130011"
+          },
+          {
+            "period": 190,
+            "time_years": "15.8333333333333333333333333333333333333333333333333333333333",
+            "opening": "70296.7384911589130045818842900443019969175586129864571130011",
+            "contribution": "100",
+            "growth": "452.2913320871552786227567500090252511008885448731871091638",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "70849.0298232460682832046410400533272480184471578596442221649",
+            "no_fee_balance": "70849.0298232460682832046410400533272480184471578596442221649"
+          },
+          {
+            "period": 191,
+            "time_years": "15.9166666666666666666666666666666666666666666666666666666667",
+            "opening": "70849.0298232460682832046410400533272480184471578596442221649",
+            "contribution": "100",
+            "growth": "455.8447911472979529044872651030408526248124411890952434501",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "71404.8746143933662361091283051563681006432595990487394656150",
+            "no_fee_balance": "71404.8746143933662361091283051563681006432595990487394656150"
+          },
+          {
+            "period": 192,
+            "time_years": "16",
+            "opening": "71404.8746143933662361091283051563681006432595990487394656150",
+            "contribution": "100",
+            "growth": "459.4211132700282497300532412430210371239413471756418129324",
+            "fund_fee": "0E-55",
+            "advisor_fee": "0E-55",
+            "balance": "71964.2957276633944858391815463993891377672009462243812785474",
+            "no_fee_balance": "71964.2957276633944858391815463993891377672009462243812785474"
+          },
+          {
+            "period": 193,
+            "time_years": "16.0833333333333333333333333333333333333333333333333333333333",
+            "opening": "71964.2957276633944858391815463993891377672009462243812785474",
+            "contribution": "100",
+            "growth": "463.0204455569792647564031146585324773162552195304253043235",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "72527.3161732203737505955846610579216150834561657548065828709",
+            "no_fee_balance": "72527.3161732203737505955846610579216150834561657548065828709"
+          },
+          {
+            "period": 194,
+            "time_years": "16.1666666666666666666666666666666666666666666666666666666667",
+            "opening": "72527.3161732203737505955846610579216150834561657548065828709",
+            "contribution": "100",
+            "growth": "466.6429360562404302086228497598516315426508028338135051798",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "73093.9591092766141808042075108177732466261069685886200880507",
+            "no_fee_balance": "73093.9591092766141808042075108177732466261069685886200880507"
+          },
+          {
+            "period": 195,
+            "time_years": "16.25",
+            "opening": "73093.9591092766141808042075108177732466261069685886200880507",
+            "contribution": "100",
+            "growth": "470.2887337684470434472188999103531089052805941051535166059",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "73664.2478430450612242514264107281263555313875626937736046566",
+            "no_fee_balance": "73664.2478430450612242514264107281263555313875626937736046566"
+          },
+          {
+            "period": 196,
+            "time_years": "16.3333333333333333333333333333333333333333333333333333333333",
+            "opening": "73664.2478430450612242514264107281263555313875626937736046566",
+            "contribution": "100",
+            "growth": "473.9579886529089757455587929677073638851698091821262610257",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "74238.2058316979701999969852036958337194165573718758998656823",
+            "no_fee_balance": "74238.2058316979701999969852036958337194165573718758998656823"
+          },
+          {
+            "period": 197,
+            "time_years": "16.4166666666666666666666666666666666666666666666666666666667",
+            "opening": "74238.2058316979701999969852036958337194165573718758998656823",
+            "contribution": "100",
+            "growth": "477.6508516337788133641212120148574403886044158564476342430",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "74815.8566833317490133611064157106911598051617877323474999253",
+            "no_fee_balance": "74815.8566833317490133611064157106911598051617877323474999253"
+          },
+          {
+            "period": 198,
+            "time_years": "16.5",
+            "opening": "74815.8566833317490133611064157106911598051617877323474999253",
+            "contribution": "100",
+            "growth": "481.3674746062596846301405501659917402402867025364370831591",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "75397.2241579380086979912469658766829000454484902687845830844",
+            "no_fee_balance": "75397.2241579380086979912469658766829000454484902687845830844"
+          },
+          {
+            "period": 199,
+            "time_years": "16.5833333333333333333333333333333333333333333333333333333333",
+            "opening": "75397.2241579380086979912469658766829000454484902687845830844",
+            "contribution": "100",
+            "growth": "485.1080104428530283635995932532475124168683743703482306074",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "75982.3321683808617263548465591299304124623168646391328136918",
+            "no_fee_balance": "75982.3321683808617263548465591299304124623168646391328136918"
+          },
+          {
+            "period": 200,
+            "time_years": "16.6666666666666666666666666666666666666666666666666666666667",
+            "opening": "75982.3321683808617263548465591299304124623168646391328136918",
+            "contribution": "100",
+            "growth": "488.8726129996465606333953683254625330282240333592827582603",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "76571.2047813805082869882419274553929454905408979984155719521",
+            "no_fee_balance": "76571.2047813805082869882419274553929454905408979984155719521"
+          },
+          {
+            "period": 201,
+            "time_years": "16.75",
+            "opening": "76571.2047813805082869882419274553929454905408979984155719521",
+            "contribution": "100",
+            "growth": "492.6614371226426984809448639682022712027318063799875035175",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "77163.8662185031509854691867914235952166932727043784030754696",
+            "no_fee_balance": "77163.8662185031509854691867914235952166932727043784030754696"
+          },
+          {
+            "period": 202,
+            "time_years": "16.8333333333333333333333333333333333333333333333333333333333",
+            "opening": "77163.8662185031509854691867914235952166932727043784030754696",
+            "contribution": "100",
+            "growth": "496.4746386541277009125772900097472711889596284630420778969",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "77760.3408571572786863817640814333424878822323328414451533665",
+            "no_fee_balance": "77760.3408571572786863817640814333424878822323328414451533665"
+          },
+          {
+            "period": 203,
+            "time_years": "16.9166666666666666666666666666666666666666666666666666666667",
+            "opening": "77760.3408571572786863817640814333424878822323328414451533665",
+            "contribution": "100",
+            "growth": "500.3123744390817891368462463112841208347974364842228629261",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "78360.6532315963604755186103277446266087170297693256680162926",
+            "no_fee_balance": "78360.6532315963604755186103277446266087170297693256680162926"
+          },
+          {
+            "period": 204,
+            "time_years": "17",
+            "opening": "78360.6532315963604755186103277446266087170297693256680162926",
+            "contribution": "100",
+            "growth": "504.1748023316305097084575005424627200938566549496931579669",
+            "fund_fee": "0E-55",
+            "advisor_fee": "0E-55",
+            "balance": "78964.8280339279909852270678282870893288108864242753611742595",
+            "no_fee_balance": "78964.8280339279909852270678282870893288108864242753611742595"
+          },
+          {
+            "period": 205,
+            "time_years": "17.0833333333333333333333333333333333333333333333333333333333",
+            "opening": "78964.8280339279909852270678282870893288108864242753611742595",
+            "contribution": "100",
+            "growth": "508.0620812015376059369153638312150755015556370928593286693",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "79572.8901151295285911639831921183044043124420613682205029288",
+            "no_fee_balance": "79572.8901151295285911639831921183044043124420613682205029288"
+          },
+          {
+            "period": 206,
+            "time_years": "17.1666666666666666666666666666666666666666666666666666666667",
+            "opening": "79572.8901151295285911639831921183044043124420613682205029288",
+            "contribution": "100",
+            "growth": "511.9743709407396646253126777406397620660628670605185855942",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "80184.8644860702682557892958698589441663785049284287390885230",
+            "no_fee_balance": "80184.8644860702682557892958698589441663785049284287390885230"
+          },
+          {
+            "period": 207,
+            "time_years": "17.25",
+            "opening": "80184.8644860702682557892958698589441663785049284287390885230",
+            "contribution": "100",
+            "growth": "515.9118324699228069229964119031813576177030416335657979344",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "80800.7763185401910627122922817621255239962079700623048864574",
+            "no_fee_balance": "80800.7763185401910627122922817621255239962079700623048864574"
+          },
+          {
+            "period": 208,
+            "time_years": "17.3333333333333333333333333333333333333333333333333333333333",
+            "opening": "80800.7763185401910627122922817621255239962079700623048864574",
+            "contribution": "100",
+            "growth": "519.8746277451416938052034964051239529959833939166963619077",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "81420.6509462853327565174957781672494769921913639790012483651",
+            "no_fee_balance": "81420.6509462853327565174957781672494769921913639790012483651"
+          },
+          {
+            "period": 209,
+            "time_years": "17.4166666666666666666666666666666666666666666666666666666667",
+            "opening": "81420.6509462853327565174957781672494769921913639790012483651",
+            "contribution": "100",
+            "growth": "523.8629197644811184332509089760460356196927691249634449824",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "82044.5138660498138749507466871432955126118841331039646933475",
+            "no_fee_balance": "82044.5138660498138749507466871432955126118841331039646933475"
+          },
+          {
+            "period": 210,
+            "time_years": "17.5",
+            "opening": "82044.5138660498138749507466871432955126118841331039646933475",
+            "contribution": "100",
+            "growth": "527.8768725747604594005517941792710794595096387393520498118",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "82672.3907386245743343512984813225665920713937718433167431593",
+            "no_fee_balance": "82672.3907386245743343512984813225665920713937718433167431593"
+          },
+          {
+            "period": 211,
+            "time_years": "17.5833333333333333333333333333333333333333333333333333333333",
+            "opening": "82672.3907386245743343512984813225665920713937718433167431593",
+            "contribution": "100",
+            "growth": "531.9166512782812706326875607135073134102178443199760890559",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "83304.3073899028556049839860420360739054816116161632928322152",
+            "no_fee_balance": "83304.3073899028556049839860420360739054816116161632928322152"
+          },
+          {
+            "period": 212,
+            "time_years": "17.6666666666666666666666666666666666666666666666666666666667",
+            "opening": "83304.3073899028556049839860420360739054816116161632928322152",
+            "contribution": "100",
+            "growth": "535.9824220396182854840669977914995356704819560280253789212",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "83940.2898119424738904680530398275734411520935721913182111364",
+            "no_fee_balance": "83940.2898119424738904680530398275734411520935721913182111364"
+          },
+          {
+            "period": 213,
+            "time_years": "17.75",
+            "opening": "83940.2898119424738904680530398275734411520935721913182111364",
+            "contribution": "100",
+            "growth": "540.0743520924541143594204530856584528989503508903865037989",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "84580.3641640349280048274734929132318940510439230817047149353",
+            "no_fee_balance": "84580.3641640349280048274734929132318940510439230817047149353"
+          },
+          {
+            "period": 214,
+            "time_years": "17.8333333333333333333333333333333333333333333333333333333333",
+            "opening": "84580.3641640349280048274734929132318940510439230817047149353",
+            "contribution": "100",
+            "growth": "544.1926097464579169855834732105270528840763987400854441286",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "85224.5567737813859218130569661237589469351203218217901590639",
+            "no_fee_balance": "85224.5567737813859218130569661237589469351203218217901590639"
+          },
+          {
+            "period": 215,
+            "time_years": "17.9166666666666666666666666666666666666666666666666666666667",
+            "opening": "85224.5567737813859218130569661237589469351203218217901590639",
+            "contribution": "100",
+            "growth": "548.3373643942083322677939460161868505015812314029606919602",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "85872.8941381755942540808509121399457974367015532247508510241",
+            "no_fee_balance": "85872.8941381755942540808509121399457974367015532247508510241"
+          },
+          {
+            "period": 216,
+            "time_years": "18",
+            "opening": "85872.8941381755942540808509121399457974367015532247508510241",
+            "contribution": "100",
+            "growth": "552.5087865181609504851341005858597377013651873456686106043",
+            "fund_fee": "0E-55",
+            "advisor_fee": "0E-55",
+            "balance": "86525.4029246937552045659850127258055351380667405704194616284",
+            "no_fee_balance": "86525.4029246937552045659850127258055351380667405704194616284"
+          },
+          {
+            "period": 217,
+            "time_years": "18.0833333333333333333333333333333333333333333333333333333333",
+            "opening": "86525.4029246937552045659850127258055351380667405704194616284",
+            "contribution": "100",
+            "growth": "556.7070476976606144118685929377122815416800880602880749628",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "87182.1099723914158189778536056635178166797468286307075365912",
+            "no_fee_balance": "87182.1099723914158189778536056635178166797468286307075365912"
+          },
+          {
+            "period": 218,
+            "time_years": "18.1666666666666666666666666666666666666666666666666666666667",
+            "opening": "87182.1099723914158189778536056635178166797468286307075365912",
+            "contribution": "100",
+            "growth": "560.9323206159988377953376919598909430313478964253600724417",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "87843.0422930074146567731912976234087597110947250560676090329",
+            "no_fee_balance": "87843.0422930074146567731912976234087597110947250560676090329"
+          },
+          {
+            "period": 219,
+            "time_years": "18.25",
+            "opening": "87843.0422930074146567731912976234087597110947250560676090329",
+            "contribution": "100",
+            "growth": "565.1847790675166314768361248554358662271192849642510617691",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "88508.2270720749312882500274224788446259382140100203186708020",
+            "no_fee_balance": "88508.2270720749312882500274224788446259382140100203186708020"
+          },
+          {
+            "period": 220,
+            "time_years": "18.3333333333333333333333333333333333333333333333333333333333",
+            "opening": "88508.2270720749312882500274224788446259382140100203186708020",
+            "contribution": "100",
+            "growth": "569.4645979647530293096197761175338692356620654300320708603",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "89177.6916700396843175596471985963784951738760754503507416623",
+            "no_fee_balance": "89177.6916700396843175596471985963784951738760754503507416623"
+          },
+          {
+            "period": 221,
+            "time_years": "18.4166666666666666666666666666666666666666666666666666666667",
+            "opening": "89177.6916700396843175596471985963784951738760754503507416623",
+            "contribution": "100",
+            "growth": "573.7719533456396079079109816941297184692681906549605205810",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "89851.4636233853239254675581802905082136431442661053112622433",
+            "no_fee_balance": "89851.4636233853239254675581802905082136431442661053112622433"
+          },
+          {
+            "period": 222,
+            "time_years": "18.5",
+            "opening": "89851.4636233853239254675581802905082136431442661053112622433",
+            "contribution": "100",
+            "growth": "578.1070223807412961525959377136127658162704098385002137967",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "90529.5706457660652216201541180041209794594146759438114760400",
+            "no_fee_balance": "90529.5706457660652216201541180041209794594146759438114760400"
+          },
+          {
+            "period": 223,
+            "time_years": "18.5833333333333333333333333333333333333333333333333333333333",
+            "opening": "90529.5706457660652216201541180041209794594146759438114760400",
+            "contribution": "100",
+            "growth": "582.4699833805437722833025655705878984830352718655741761804",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "91212.0406291466089939034566835747088779424499478093856522204",
+            "no_fee_balance": "91212.0406291466089939034566835747088779424499478093856522204"
+          },
+          {
+            "period": 224,
+            "time_years": "18.6666666666666666666666666666666666666666666666666666666667",
+            "opening": "91212.0406291466089939034566835747088779424499478093856522204",
+            "contribution": "100",
+            "growth": "586.8610158027877483227923576148194985241205125102674092348",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "91898.9016449493967422262490411895283764665704603196530614552",
+            "no_fee_balance": "91898.9016449493967422262490411895283764665704603196530614552"
+          },
+          {
+            "period": 225,
+            "time_years": "18.75",
+            "opening": "91898.9016449493967422262490411895283764665704603196530614552",
+            "contribution": "100",
+            "growth": "591.2803002598504435081740893325111291308663789616174241028",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "92590.1819452092471857344231305220395055974368392812704855580",
+            "no_fee_balance": "92590.1819452092471857344231305220395055974368392812704855580"
+          },
+          {
+            "period": 226,
+            "time_years": "18.8333333333333333333333333333333333333333333333333333333333",
+            "opening": "92590.1819452092471857344231305220395055974368392812704855580",
+            "contribution": "100",
+            "growth": "595.7280185261745503444301510673692171148025106392922796589",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "93285.9099637354217360788532815894087227122393499205627652169",
+            "no_fee_balance": "93285.9099637354217360788532815894087227122393499205627652169"
+          },
+          {
+            "period": 227,
+            "time_years": "18.9166666666666666666666666666666666666666666666666666666667",
+            "opening": "93285.9099637354217360788532815894087227122393499205627652169",
+            "contribution": "100",
+            "growth": "600.2043535457449988492174616974817985417077299151975473170",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "93986.1143172811667349280707432868905212539470798357603125339",
+            "no_fee_balance": "93986.1143172811667349280707432868905212539470798357603125339"
+          },
+          {
+            "period": 228,
+            "time_years": "19",
+            "opening": "93986.1143172811667349280707432868905212539470798357603125339",
+            "contribution": "100",
+            "growth": "604.7094894396138265239448286327285167174744023333220994526",
+            "fund_fee": "0E-55",
+            "advisor_fee": "0E-55",
+            "balance": "94690.8238067207805614520155719196190379714214821690824119865",
+            "no_fee_balance": "94690.8238067207805614520155719196190379714214821690824119865"
+          },
+          {
+            "period": 229,
+            "time_years": "19.0833333333333333333333333333333333333333333333333333333333",
+            "opening": "94690.8238067207805614520155719196190379714214821690824119865",
+            "contribution": "100",
+            "growth": "609.2436115134734635648180803727292640650144951051111209598",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "95400.0674182342540250168336522923483020364359772741935329463",
+            "no_fee_balance": "95400.0674182342540250168336522923483020364359772741935329463"
+          },
+          {
+            "period": 230,
+            "time_years": "19.1666666666666666666666666666666666666666666666666666666667",
+            "opening": "95400.0674182342540250168336522923483020364359772741935329463",
+            "contribution": "100",
+            "growth": "613.8069062652787448189647073166822184738557281393888782370",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "96113.8743244995327698357983596090305205102917054135824111833",
+            "no_fee_balance": "96113.8743244995327698357983596090305205102917054135824111833"
+          },
+          {
+            "period": 231,
+            "time_years": "19.25",
+            "opening": "96113.8743244995327698357983596090305205102917054135824111833",
+            "contribution": "100",
+            "growth": "618.3995613929179619949830148438707355252888277613911467106",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "96832.2738858924507318307813744529012560355805331749735578939",
+            "no_fee_balance": "96832.2738858924507318307813744529012560355805331749735578939"
+          },
+          {
+            "period": 232,
+            "time_years": "19.3333333333333333333333333333333333333333333333333333333333",
+            "opening": "96832.2738858924507318307813744529012560355805331749735578939",
+            "contribution": "100",
+            "growth": "623.0217658019332716543893582069365787745150306644346365291",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "97555.2956516943840034851707326598378348100955638394081944230",
+            "no_fee_balance": "97555.2956516943840034851707326598378348100955638394081944230"
+          },
+          {
+            "period": 233,
+            "time_years": "19.4166666666666666666666666666666666666666666666666666666667",
+            "opening": "97555.2956516943840034851707326598378348100955638394081944230",
+            "contribution": "100",
+            "growth": "627.6737096132907765405438602296600959468096459073573622275",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "98282.9693613076747800257145928894979307569052097467655566505",
+            "no_fee_balance": "98282.9693613076747800257145928894979307569052097467655566505"
+          },
+          {
+            "period": 234,
+            "time_years": "19.5",
+            "opening": "98282.9693613076747800257145928894979307569052097467655566505",
+            "contribution": "100",
+            "growth": "632.3555841712005998448036127307017870815720426255802309004",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "99015.3249454788753798705182056201997178384772523723457875509",
+            "no_fee_balance": "99015.3249454788753798705182056201997178384772523723457875509"
+          },
+          {
+            "period": 235,
+            "time_years": "19.5833333333333333333333333333333333333333333333333333333333",
+            "opening": "99015.3249454788753798705182056201997178384772523723457875509",
+            "contribution": "100",
+            "growth": "637.0675820509872740659667708162349303616780936148201102748",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "99752.3925275298626539364849764364346482001553459871658978257",
+            "no_fee_balance": "99752.3925275298626539364849764364346482001553459871658978257"
+          },
+          {
+            "period": 236,
+            "time_years": "19.6666666666666666666666666666666666666666666666666666666667",
+            "opening": "99752.3925275298626539364849764364346482001553459871658978257",
+            "contribution": "100",
+            "growth": "641.8098970670107681886157462240050584060501535110888019733",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "100494.202424596873422125100722660439706606205499498254699799",
+            "no_fee_balance": "100494.202424596873422125100722660439706606205499498254699799"
+          },
+          {
+            "period": 237,
+            "time_years": "19.75",
+            "opening": "100494.202424596873422125100722660439706606205499498254699799",
+            "contribution": "100",
+            "growth": "646.582724280638478988828016479112019461335689278546818031",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "101240.785148877511901113928739139551726067541188776801517830",
+            "no_fee_balance": "101240.785148877511901113928739139551726067541188776801517830"
+          },
+          {
+            "period": 238,
+            "time_years": "19.8333333333333333333333333333333333333333333333333333333333",
+            "opening": "101240.785148877511901113928739139551726067541188776801517830",
+            "contribution": "100",
+            "growth": "651.386260008268514371984563152758754483986711490435662032",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "101992.171408885780415485913302292310480551527900267237179862",
+            "no_fee_balance": "101992.171408885780415485913302292310480551527900267237179862"
+          },
+          {
+            "period": 239,
+            "time_years": "19.9166666666666666666666666666666666666666666666666666666667",
+            "opening": "101992.171408885780415485913302292310480551527900267237179862",
+            "contribution": "100",
+            "growth": "656.220701829404598757154858633280342425044348308413351102",
+            "fund_fee": "0",
+            "advisor_fee": "0",
+            "balance": "102748.392110715185014243068160925590822976572248575650530964",
+            "no_fee_balance": "102748.392110715185014243068160925590822976572248575650530964"
+          },
+          {
+            "period": 240,
+            "time_years": "20",
+            "opening": "102748.392110715185014243068160925590822976572248575650530964",
+            "contribution": "100",
+            "growth": "661.086248594782932645860414923346798054872354519987867409",
+            "fund_fee": "0E-54",
+            "advisor_fee": "0E-54",
+            "balance": "103509.478359309967946888928575848937621031444603095638398373",
+            "no_fee_balance": "103509.478359309967946888928575848937621031444603095638398373"
+          }
+        ]
+      },
+      "status": "Reference identity checked; production not implemented"
+    }
+  ]
+}

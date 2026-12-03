@@ -2,9 +2,9 @@
   "investment-fee": {
     "heading": "How to compare investment-fee calculators",
     "paragraphs": [
-      "Use this calculator to compare percentage-based fund and advisor fees under a stated return basis. Choose Before fund fees for a gross return, or After fund fees when the entered return already includes fund expenses. In the latter case, the model does not deduct the fund expense ratio again. Annual contributions arrive at year end.",
+      "Fee Impact and Compare Fees use annual, year-end contributions and percentage-based fund and advisor fees. Choose Before fund fees for a gross return, or After fund fees when the entered return already includes fund expenses; those fund expenses are then not deducted again. Flexible Fee Plan uses a before-fee return and the contribution frequency and timing you select.",
       "Fees paid and the ending-balance reduction are different measures: the reduction also includes the growth those deducted fees could have earned. Do not add the two amounts together.",
-      "NerdWallet’s advisor-fee calculator describes fixed-percentage AUM fees, tiered AUM fees and flat annual fees. Those options may suit a contract this tool does not model. Our model excludes flat or tiered advisor fees, taxes, sales loads and trading costs. Match return basis, contribution timing and fee treatment before comparing results."
+      "Flexible Fee Plan adds flat annual advisor fees and up to three marginal AUM tiers. NerdWallet also describes percentage, tiered and flat annual advisor fees. Match the fee base, contribution timing and payment order before comparing results. These models exclude taxes, sales loads and trading costs. A lower modeled cost alone does not establish which investment or advisory service is better."
     ],
     "sources": [
       {
