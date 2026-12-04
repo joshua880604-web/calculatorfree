@@ -1,15 +1,90 @@
 {
   "investment-fee": {
-    "heading": "How to compare investment-fee calculators",
+    "heading": "Compare investment-fee calculators by the costs you need to model",
     "paragraphs": [
-      "Fee Impact and Compare Fees use annual, year-end contributions and percentage-based fund and advisor fees. Choose Before fund fees for a gross return, or After fund fees when the entered return already includes fund expenses; those fund expenses are then not deducted again. Flexible Fee Plan uses a before-fee return and the contribution frequency and timing you select.",
-      "Fees paid and the ending-balance reduction are different measures: the reduction also includes the growth those deducted fees could have earned. Do not add the two amounts together.",
-      "Flexible Fee Plan adds flat annual advisor fees and up to three marginal AUM tiers. NerdWallet also describes percentage, tiered and flat annual advisor fees. Match the fee base, contribution timing and payment order before comparing results. These models exclude taxes, sales loads and trading costs. A lower modeled cost alone does not establish which investment or advisory service is better."
+      "Compare fund expenses and advisor fees together, see how fee quotes change your projected balance, and inspect the payment details. Flexible Fee Plan supports two options with percentage, flat annual or marginal tiered advisor fees."
     ],
+    "comparison": {
+      "introduction": "Choose a tool that matches your fee structure and contribution schedule. The comparison below distinguishes documented capabilities from features we could not verify.",
+      "caption": "Investment-fee calculator features and assumptions reviewed December 4, 2026",
+      "headers": [
+        "Question or feature",
+        "CalculatorFree",
+        "NerdWallet advisor-fee page",
+        "Dinkytown US fee-comparison page"
+      ],
+      "rows": [
+        [
+          "Fee types",
+          "Percentage, flat annual, or two/three marginal advisor tiers; a separate fund expense ratio",
+          "Docs: percentage, blended tiers, flat annual",
+          "Docs: annual percentage fees"
+        ],
+        [
+          "Options compared in one calculation",
+          "Up to two",
+          "Unverified",
+          "Docs: three"
+        ],
+        [
+          "Contribution choices",
+          "Flexible Fee Plan: monthly or annual; beginning or end",
+          "Docs: annual; timing unverified",
+          "Docs: weekly, biweekly, monthly, quarterly, annual; beginning or end"
+        ],
+        [
+          "Return already includes fund expenses",
+          "After fund fees in Fee Impact and Compare Fees; Flexible Fee Plan requires a before-fee return",
+          "Unverified",
+          "Docs: before-fee return"
+        ],
+        [
+          "Fee payment order",
+          "At year end: growth, fund fee, advisor fee, then any end-of-period deposit due then",
+          "Exact order unverified",
+          "Exact order unverified"
+        ],
+        [
+          "Cost explanation",
+          "Flexible Fee Plan separates fund/advisor charges, balance reduction and growth effects",
+          "Docs: gross/net balances, fees paid, total cost including lost growth",
+          "Detailed output not verified"
+        ]
+      ],
+      "evidenceNote": "Docs means the provider describes that capability. Unverified does not mean unavailable. Peer results were not benchmarked with matched inputs; this comparison does not rank numerical accuracy.",
+      "reference": {
+        "heading": "When you need information about an actual fund",
+        "href": "https://www.investor.gov/financial-tools-calculators/financial-tools/mutual-fund-analyzer",
+        "label": "Investor.gov’s Fund Analyzer reference",
+        "text": "points to FINRA’s tool for researching fund fees and discounts. CalculatorFree uses the amounts and rates you enter; it does not look up fund disclosures."
+      },
+      "sections": [
+        {
+          "heading": "Where CalculatorFree may fit your comparison",
+          "text": "Use Flexible Fee Plan to compare two fee quotes under the same effective annual return assumption. Enter fund expenses separately from advisor charges, choose monthly or annual deposits, and review the period schedule and annual advisor fee base. Two or three marginal tiers apply each rate only to its asset slice.",
+          "link": {
+            "href": "#worked-examples",
+            "label": "See flat-fee and marginal-tier worked examples"
+          }
+        },
+        {
+          "heading": "Match the return basis before comparing results",
+          "text": "Fee Impact and Compare Fees can accept a return already reduced by fund expenses: select After fund fees so the fund fee is not deducted again. Reported fees then exclude fund expenses already embedded in that return. Flexible Fee Plan instead requires a before-fee effective annual return and converts it to monthly growth as (1 + annual return)^(1/12), not annual return divided by twelve."
+        },
+        {
+          "heading": "Understand the cost and the limits",
+          "text": "Fees paid and ending-balance reduction are different measures; do not add them together. Flexible Fee Plan charges fund fees and then advisor fees once a year, before any year-end end-of-period deposit. It does not reproduce daily fund accrual, quarterly advisory bills, sales loads, taxes or inflation. A flat fee must be payable from the portfolio. A lower modeled cost does not establish better investment performance or advisory value."
+        }
+      ]
+    },
     "sources": [
       {
         "href": "https://www.nerdwallet.com/financial-advisors/calculators/financial-advisor-fee-calculator",
-        "label": "NerdWallet: advisor fee types and calculator"
+        "label": "NerdWallet: advisor-fee models and calculator"
+      },
+      {
+        "href": "https://www.dinkytown.net/java/compare-investment-fees.html",
+        "label": "Dinkytown: US investment-fee comparison definitions"
       }
     ]
   },
