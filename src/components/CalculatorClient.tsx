@@ -46,6 +46,8 @@ const ShareToolsDialog=dynamic(()=>import("./ShareToolsDialog"),{ssr:false});
 import RecastComparison from "./RecastComparison";
 import {inputHint,resultContext} from "@/lib/result-context";
 import { formatMetric, sharedInputs } from "@/lib/sharing";
+import CreditMinimumComparison from './CreditMinimumComparison';
+import {isCreditMinimumComparison} from '@/lib/credit-minimum-comparison-contract';
 import TaskModePicker from "./TaskModePicker";
 import { modeDraftScope, switchModeInputs, taskModeGroups } from "@/lib/mode-navigation";
 import { defaults } from "@/lib/types";
@@ -499,7 +501,7 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
               {note}
             </p>
           ))}
-          {result.rows && result.columns && (
+          {result.rows && result.columns && !isCreditMinimumComparison(result) && (
             <>
               <h3>Calculation details</h3>
               {id === "401k" && mode.id === "projection" && <p className="result-note">Each row represents one projection year. Age is your age at year end; salary and contributions apply to that year. Balance is the account total after annual growth and year-end contributions. Amounts are in USD.</p>}
@@ -570,7 +572,7 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
               )}
             </>
           )}
-          {!prominentTables && <ResultTables tables={result.additionalTables?.filter((_, index) => !['coast-fire','lean-fire','fat-fire','debt-snowball','debt-avalanche'].includes(id) && (id !== "mortgage-recast" || index !== 0))??[]} onDownload={download} label={id==='coast-fire'?'Download comparison CSV':id==='balance-transfer'?'Download repayment CSV':['inventory-turnover','sba-loan','cd-ladder','npv','lease-vs-buy-car','mortgage-comparison','1031-exchange','home-maintenance-cost','vacancy-rate','credit-utilization','dca','rule-of-72','capital-gains-tax'].includes(id)?'Download comparison CSV':'Download retirement CSV'}/>}
+          {!prominentTables && <ResultTables tables={result.additionalTables?.filter((_, index) => !['coast-fire','lean-fire','fat-fire','debt-snowball','debt-avalanche'].includes(id) && (id !== "mortgage-recast" || index !== 0))??[]} onDownload={download} label={id==='credit-card-minimum-payment'&&isCreditMinimumComparison(result)?'Download monthly schedule CSV':id==='coast-fire'?'Download comparison CSV':id==='balance-transfer'?'Download repayment CSV':['inventory-turnover','sba-loan','cd-ladder','npv','lease-vs-buy-car','mortgage-comparison','1031-exchange','home-maintenance-cost','vacancy-rate','credit-utilization','dca','rule-of-72','capital-gains-tax'].includes(id)?'Download comparison CSV':'Download retirement CSV'}/>}
 
           </CalculationDetails>
   );
@@ -799,6 +801,7 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
           {context && id !== "mortgage" && <p className="result-context">{context}</p>}
           {summary && summary.highlights.length > 0 && <dl className="workspace-key-figures" aria-label="Key calculated figures">{summary.highlights.map(m => <div className="metric" key={m.label}><dt><span>{m.label}</span></dt><dd><strong>{formatMetric(m)}</strong></dd></div>)}</dl>}
           {context && id === "mortgage" && <p className="result-context">{context}</p>}
+          {id === 'credit-card-minimum-payment' && <CreditMinimumComparison mode={mode.id} values={values} result={result}/>}
           <FirstPayment id={id} result={result}/>
           {summary && summary.details.length > 0 && <details className="workspace-breakdown" key={mode.id + "-breakdown"}>
             <summary>Result breakdown ({summary.details.length})</summary>
