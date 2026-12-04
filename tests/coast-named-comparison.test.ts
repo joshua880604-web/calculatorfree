@@ -37,14 +37,7 @@ test('Coast comparison is server-rendered with accessible table headings, source
   assert.ok(!html.includes('<script'));
 });
 
-test('Optional named table keeps investment-fee notes in their existing paragraph rendering', () => {
-  for (const id of ['investment-fee'] as const) {
-    const html = renderToStaticMarkup(createElement(CalculatorComparisonNotes, {id}));
-    const entry = notes[id];
-    const expected = '<section aria-labelledby="calculator-comparison-notes-heading" data-calculator-comparison-notes="' + id + '"><h2 id="calculator-comparison-notes-heading">' + entry.heading + '</h2>' +
-      entry.paragraphs.map(p => '<p>' + p + '</p>').join('') + entry.sources.map(s => '<p><a href="' + s.href + '">' + s.label + '</a></p>').join('') + '</section>';
-    assert.equal(html, expected);
-  }
+test('Comparison notes remain absent for tools without a reviewed entry', () => {
   assert.equal(renderToStaticMarkup(createElement(CalculatorComparisonNotes, {id: 'unlisted-tool'})), '');
 });
 

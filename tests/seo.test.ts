@@ -282,3 +282,6 @@ wordingReviewDates['/coast-fire-calculator.html']='2026-12-04';
 
 // Named credit-card comparison copy changed only this page.
 wordingReviewDates['/credit-card-minimum-payment-calculator.html']='2026-12-04';
+
+// Named investment-fee comparison copy changed only this page.
+wordingReviewDates['/investment-fee-calculator.html']='2026-12-04';
