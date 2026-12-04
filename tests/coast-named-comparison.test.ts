@@ -37,8 +37,8 @@ test('Coast comparison is server-rendered with accessible table headings, source
   assert.ok(!html.includes('<script'));
 });
 
-test('Optional named table keeps other comparison notes in their existing paragraph rendering', () => {
-  for (const id of ['investment-fee', 'credit-card-minimum-payment'] as const) {
+test('Optional named table keeps investment-fee notes in their existing paragraph rendering', () => {
+  for (const id of ['investment-fee'] as const) {
     const html = renderToStaticMarkup(createElement(CalculatorComparisonNotes, {id}));
     const entry = notes[id];
     const expected = '<section aria-labelledby="calculator-comparison-notes-heading" data-calculator-comparison-notes="' + id + '"><h2 id="calculator-comparison-notes-heading">' + entry.heading + '</h2>' +

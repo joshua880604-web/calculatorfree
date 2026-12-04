@@ -279,3 +279,6 @@ Object.assign(wordingReviewDates,Object.fromEntries(['/investment-fee-calculator
 
 // Only the Coast page received the retirement income timeline and new examples.
 wordingReviewDates['/coast-fire-calculator.html']='2026-12-04';
+
+// Named credit-card comparison copy changed only this page.
+wordingReviewDates['/credit-card-minimum-payment-calculator.html']='2026-12-04';

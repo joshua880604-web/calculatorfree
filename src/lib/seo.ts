@@ -482,3 +482,6 @@ for(const path of ['/investment-fee-calculator.html','/credit-card-minimum-payme
 
 // Retirement income timeline and worked examples were added on this date.
 recordWordingUpdate('/coast-fire-calculator.html','2026-12-04');
+
+// Named credit-card comparison and payment-strategy scope were reviewed today.
+recordWordingUpdate('/credit-card-minimum-payment-calculator.html','2026-12-04');
