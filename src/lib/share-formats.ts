@@ -24,6 +24,13 @@ export function resultTables(result:Result):ExportTable[]{
  result.additionalTables?.forEach((t,i)=>tables.push({...t,key:'extra-'+i}));
  // Only the new dated retirement model needs this basis/timing preamble.
  if(result.columns?.[3]==='Portfolio (plan-start USD)')for(const table of tables)table.context=[result.notes?.[0],result.notes?.[1],table.note].filter(Boolean).join(' ');
+ // Only the reviewed new Investment Fee schedules need this additional context.
+ const feeSchemas=[
+  'Period|Time (years)|Contribution|Investment growth|Fund fees|Advisor fees|Balance|No-fee balance',
+  'Period|Time (years)|Contribution|Option A growth|Option B growth|Option A fund fees|Option A advisor fees|Option B fund fees|Option B advisor fees|Option A balance|Option B balance|No-fee balance',
+ ];
+ if(['Weekly','Every other week','Quarterly'].includes(result.schedulePeriod??'')&&feeSchemas.includes(result.columns?.join('|')??''))
+  for(const table of tables)table.context=[...(result.notes?.slice(0,3)??[]),table.note].filter(Boolean).join(' ');
  return tables;
 }
 // Numeric negative results remain numbers; text that can be evaluated as a spreadsheet formula is escaped.

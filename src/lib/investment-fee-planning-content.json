@@ -130,5 +130,137 @@
       "value": 743125,
       "tolerance": 0.000001
     }
+  },
+  {
+    "title": "Weekly deposits at zero return",
+    "mode": "planning",
+    "values": {
+      "balance": "1000",
+      "years": "1",
+      "rate": "0",
+      "contribution": "100",
+      "frequency": "Weekly",
+      "timing": "End of period",
+      "compare_options": "No",
+      "plan_fund_a": "0",
+      "plan_advisor_type_a": "Percentage of assets",
+      "plan_advisor_rate_a": "0",
+      "plan_advisor_flat_a": "0",
+      "plan_tier_count_a": "2",
+      "plan_tier1_limit_a": "500000",
+      "plan_tier1_rate_a": "1",
+      "plan_tier2_limit_a": "1000000",
+      "plan_tier2_rate_a": "0.75",
+      "plan_tail_rate_a": "0.5",
+      "plan_fund_b": "0.05",
+      "plan_advisor_type_b": "Percentage of assets",
+      "plan_advisor_rate_b": "0",
+      "plan_advisor_flat_b": "0",
+      "plan_tier_count_b": "2",
+      "plan_tier1_limit_b": "500000",
+      "plan_tier1_rate_b": "1",
+      "plan_tier2_limit_b": "1000000",
+      "plan_tier2_rate_b": "0.75",
+      "plan_tail_rate_b": "0.5"
+    },
+    "inputs": "Start with $1,000 (USD) and add $100 at the end of each of 52 equal weekly periods for one year. Use a hypothetical 0% return and zero fund and advisor fees to isolate the deposits.",
+    "steps": [
+      "Annual contributions = 52 × $100 = $5,200.",
+      "Starting assets plus contributions = $1,000 + $5,200 = $6,200."
+    ],
+    "answer": "The modeled ending balance is $6,200 (USD). The $100 input is per week, not per month. This uses 52 equal periods per model year, not actual payroll dates or a year with 53 paydays.",
+    "expected": {
+      "label": "Ending balance after modeled fees",
+      "value": 6200,
+      "tolerance": 1e-06
+    }
+  },
+  {
+    "title": "Every-other-week deposits with annual fees",
+    "mode": "planning",
+    "values": {
+      "balance": "10000",
+      "years": "2",
+      "rate": "8",
+      "contribution": "100",
+      "frequency": "Every other week",
+      "timing": "End of period",
+      "compare_options": "No",
+      "plan_fund_a": "0.2",
+      "plan_advisor_type_a": "Flat annual amount",
+      "plan_advisor_rate_a": "0",
+      "plan_advisor_flat_a": "100",
+      "plan_tier_count_a": "2",
+      "plan_tier1_limit_a": "500000",
+      "plan_tier1_rate_a": "1",
+      "plan_tier2_limit_a": "1000000",
+      "plan_tier2_rate_a": "0.75",
+      "plan_tail_rate_a": "0.5",
+      "plan_fund_b": "0.05",
+      "plan_advisor_type_b": "Percentage of assets",
+      "plan_advisor_rate_b": "0",
+      "plan_advisor_flat_b": "0",
+      "plan_tier_count_b": "2",
+      "plan_tier1_limit_b": "500000",
+      "plan_tier1_rate_b": "1",
+      "plan_tier2_limit_b": "1000000",
+      "plan_tier2_rate_b": "0.75",
+      "plan_tail_rate_b": "0.5"
+    },
+    "inputs": "Start with $10,000 (USD), invest $100 at the end of each of 26 equal periods per year for two years, and assume an 8% effective annual return before fees. Enter a 0.2% annual fund fee and a $100 flat annual advisor fee.",
+    "steps": [
+      "Convert the hypothetical annual growth to each period using (1 + 0.08)^(1/26). Total contributions are 2 × 26 × $100 = $5,200.",
+      "At each year end, deduct the fund fee after growth, then the $100 advisor fee, before the final end-of-period deposit."
+    ],
+    "answer": "The modeled ending balance is approximately $17,006.21 (USD), with $260.88 in modeled fees paid over two years. The ending-balance reduction also includes growth effects and must not be added to fees paid. Every other week means 26 equal periods per model year, not twice per month; the assumed return is not guaranteed.",
+    "expected": {
+      "label": "Ending balance after modeled fees",
+      "value": 17006.207976157293,
+      "tolerance": 1e-06
+    }
+  },
+  {
+    "title": "Quarterly deposits before an annual fee",
+    "mode": "planning",
+    "values": {
+      "balance": "1000",
+      "years": "1",
+      "rate": "0",
+      "contribution": "100",
+      "frequency": "Quarterly",
+      "timing": "End of period",
+      "compare_options": "No",
+      "plan_fund_a": "0",
+      "plan_advisor_type_a": "Percentage of assets",
+      "plan_advisor_rate_a": "10",
+      "plan_advisor_flat_a": "0",
+      "plan_tier_count_a": "2",
+      "plan_tier1_limit_a": "500000",
+      "plan_tier1_rate_a": "1",
+      "plan_tier2_limit_a": "1000000",
+      "plan_tier2_rate_a": "0.75",
+      "plan_tail_rate_a": "0.5",
+      "plan_fund_b": "0.05",
+      "plan_advisor_type_b": "Percentage of assets",
+      "plan_advisor_rate_b": "0",
+      "plan_advisor_flat_b": "0",
+      "plan_tier_count_b": "2",
+      "plan_tier1_limit_b": "500000",
+      "plan_tier1_rate_b": "1",
+      "plan_tier2_limit_b": "1000000",
+      "plan_tier2_rate_b": "0.75",
+      "plan_tail_rate_b": "0.5"
+    },
+    "inputs": "Start with $1,000 (USD), contribute $100 at the end of each quarter for one year, and use a hypothetical 0% return with no fund fee. A 10% annual advisor rate is used only to make the fee timing visible; it is not a quoted market fee.",
+    "steps": [
+      "Before the final quarter-end deposit, the first three deposits bring assets to $1,000 + 3 × $100 = $1,300.",
+      "Deduct the annual advisor fee once: $1,300 × 10% = $130. Add the final $100 deposit: $1,300 − $130 + $100 = $1,270."
+    ],
+    "answer": "The modeled ending balance is $1,270 (USD), after $400 in contributions and one $130 advisor fee. Quarterly deposits do not mean quarterly advisor billing. The final end-of-period deposit is not part of that year’s fee base.",
+    "expected": {
+      "label": "Ending balance after modeled fees",
+      "value": 1270,
+      "tolerance": 1e-06
+    }
   }
 ]

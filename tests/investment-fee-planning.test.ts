@@ -68,7 +68,7 @@ test('Fee planning leaves every legacy scenario, result, input and URL exactly u
   }
   const examples=old.filter(r=>r.origin==='worked examples');
   assert.deepEqual(guides[calc.id].examples.slice(0,5),examples.map(r=>r.original));
-  assert.equal(guides[calc.id].examples.length,8);
+  assert.equal(guides[calc.id].examples.length,11);
 });
 
 test('Fee planning preserves inactive raw settings and shares all 27 fields with the production parser',()=>{

@@ -6,6 +6,7 @@ import FirstPayment from "./FirstPayment";
 import { visibleCalculatorModes, minimumPaymentHref, legacyMinimumPaymentHref } from "@/lib/mode-handoffs";
 import FavoriteButton from "./FavoriteButton";
 import { calculatorPresetHref } from "@/lib/preset-links";
+import {resultTables} from "@/lib/share-formats";
 
 import { Fragment, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import dynamic from "next/dynamic";
@@ -389,7 +390,9 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
         : String(x)
       ).replaceAll('"', '""') +
       '"';
-    const csv = [...(incomeTimeline?[["Basis","USD in "+values.plan_month+" purchasing power"],["Period",values.retire_month+" through before "+values.end_month],["Timing","Month-end deposits; month-start withdrawals. Income surplus is not invested."],...(result?.notes??[]).map(note=>["Note",note]),[]]:[]),columns, ...rows]
+    const feeContext=id==='investment-fee'&&mode.id==='planning'&&result
+      ?resultTables(result).find(table=>table.rows===rows&&table.columns===columns)?.context:undefined;
+    const csv = [...(feeContext?[["Calculation context",feeContext],[]]:incomeTimeline?[["Basis","USD in "+values.plan_month+" purchasing power"],["Period",values.retire_month+" through before "+values.end_month],["Timing","Month-end deposits; month-start withdrawals. Income surplus is not invested."],...(result?.notes??[]).map(note=>["Note",note]),[]]:[]),columns, ...rows]
       .map((row) => row.map(escape).join(","))
       .join("\r\n");
     const a = document.createElement("a"),

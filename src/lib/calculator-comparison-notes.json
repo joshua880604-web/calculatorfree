@@ -28,7 +28,7 @@
         ],
         [
           "Contribution choices",
-          "Flexible Fee Plan: monthly or annual; beginning or end",
+          "Flexible Fee Plan: monthly, annual, weekly, every-other-week or quarterly; beginning or end",
           "Docs: annual; timing unverified",
           "Docs: weekly, biweekly, monthly, quarterly, annual; beginning or end"
         ],
@@ -61,7 +61,7 @@
       "sections": [
         {
           "heading": "Where CalculatorFree may fit your comparison",
-          "text": "Use Flexible Fee Plan to compare two fee quotes under the same effective annual return assumption. Enter fund expenses separately from advisor charges, choose monthly or annual deposits, and review the period schedule and annual advisor fee base. Two or three marginal tiers apply each rate only to its asset slice.",
+          "text": "Use Flexible Fee Plan to compare two fee quotes under the same effective annual return assumption. Enter fund expenses separately from advisor charges, choose monthly, annual, weekly, every-other-week or quarterly deposits, and review the period schedule and annual advisor fee base. Two or three marginal tiers apply each rate only to its asset slice.",
           "link": {
             "href": "#worked-examples",
             "label": "See flat-fee and marginal-tier worked examples"
@@ -73,7 +73,7 @@
         },
         {
           "heading": "Understand the cost and the limits",
-          "text": "Fees paid and ending-balance reduction are different measures; do not add them together. Flexible Fee Plan charges fund fees and then advisor fees once a year, before any year-end end-of-period deposit. It does not reproduce daily fund accrual, quarterly advisory bills, sales loads, taxes or inflation. A flat fee must be payable from the portfolio. A lower modeled cost does not establish better investment performance or advisory value."
+          "text": "Fees paid and ending-balance reduction are different measures; do not add them together. Flexible Fee Plan charges fund fees and then advisor fees once a year, before any year-end end-of-period deposit. It does not reproduce daily fund accrual, quarterly advisory bills, sales loads, taxes or inflation. A flat fee must be payable from the portfolio. Compare equal annual contribution budgets before attributing a balance difference to deposit frequency. A lower modeled cost does not establish better investment performance or advisory value."
         }
       ]
     },
