@@ -4,6 +4,7 @@ import {embedReport} from '../lib/embed-reports';
 import { guardAttribution } from './attribution';
 import {stockLotDrafts,type StockLotDraft} from '../lib/stock-lots';
 import {coastFieldVisible} from '../lib/coast-household';
+import {COAST_INCOME_MODE,coastIncomeFieldVisible} from '../lib/coast-income-inputs';
 import {investmentFeePlanningFieldVisible} from '../lib/investment-fee-planning-inputs';
 import {creditMinimumComparisonFieldVisible} from '../lib/credit-minimum-comparison-inputs';
 import {isCreditMinimumComparison} from '../lib/credit-minimum-comparison-contract';
@@ -16,6 +17,8 @@ const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
 const modePicker = document.querySelector<HTMLSelectElement>('#embed-mode');
 let active = config.modes[0], token = 0;
 let creditMinimumDraft: Values = {};
+let coastDrafts:Record<string,Values>={};
+function coastIncomeValues():Values{return {...coastDrafts[active.id],...Object.fromEntries(Array.from(fieldset.querySelectorAll<HTMLInputElement|HTMLSelectElement>('input[name],select[name]'),i=>[i.name,i.value]))};}
 function creditMinimumValues(): Values {
   return {...creditMinimumDraft, ...Object.fromEntries(Array.from(fieldset.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input[name],select[name]'), input => [input.name, input.value]))};
 }
@@ -112,13 +115,27 @@ function renderFields(){
     const input=field.type==='select'?document.createElement('select'):field.type==='textarea'?document.createElement('textarea'):document.createElement('input');input.id=label.htmlFor;input.name=field.key;
     if(input instanceof HTMLSelectElement){for(const value of field.options??[]){const option=document.createElement('option');option.value=value;option.textContent=value;input.append(option);}}
     else if(input instanceof HTMLTextAreaElement){input.rows=5;input.required=!field.optional;wrap.classList.add('field-wide');}
-    else {input.type=field.type==='date'?'date':'number';if(input.type==='number'){input.step=String(field.step??'any');if(field.min!==undefined)input.min=String(field.min);if(field.max!==undefined)input.max=String(field.max);}input.required=!field.optional;}
-    input.value=config.id==='credit-card-minimum-payment'?(creditMinimumDraft[field.key]??String(field.value)):String(field.value);wrap.append(label,input);
+    else {input.type=field.type==='date'?'date':field.type==='month'?'month':'number';if(input.type==='number'){input.step=String(field.step??'any');if(field.min!==undefined)input.min=String(field.min);if(field.max!==undefined)input.max=String(field.max);}input.required=!field.optional;}
+    input.value=config.id==='coast-fire'?(coastDrafts[active.id]?.[field.key]??String(field.value)):config.id==='credit-card-minimum-payment'?(creditMinimumDraft[field.key]??String(field.value)):String(field.value);wrap.append(label,input);
     if(field.hint){const hint=document.createElement('small');hint.id=input.id+'-hint';hint.textContent=field.hint;input.setAttribute('aria-describedby',hint.id);wrap.append(hint);}fieldset.append(wrap);
   }
   syncHousehold();syncStockFees();
 }
 function syncHousehold(){
+  if(config.id==='coast-fire'){
+    const context=embedContext(config.id,coastIncomeValues(),active.id);
+    let aside=document.getElementById('embed-context');
+    if(context&&!aside){aside=document.createElement('aside');aside.id='embed-context';aside.className='embed-context';aside.setAttribute('aria-label','Calculation scope');aside.append(document.createElement('strong'),document.createElement('p'),document.createElement('p'));form.before(aside);}
+    if(aside){aside.hidden=!context;if(context){aside.querySelector('strong')!.textContent=context.label;const paragraphs=aside.querySelectorAll('p');paragraphs[0].textContent=context.scope;paragraphs[1].textContent=context.disclaimer;}}
+    if(active.id===COAST_INCOME_MODE){
+      const values=coastIncomeValues();
+      for(const wrap of fieldset.querySelectorAll<HTMLElement>('[data-field]')){
+        const visible=coastIncomeFieldVisible(values,wrap.dataset.field!);wrap.hidden=!visible;
+        const input=wrap.querySelector<HTMLInputElement|HTMLSelectElement>('input,select');if(input)input.disabled=!visible;
+      }
+      return;
+    }
+  }
   if(config.id==='credit-card-minimum-payment'&&active.id==='compare-strategies'){
     const values=creditMinimumValues();
     for(const wrap of fieldset.querySelectorAll<HTMLElement>('[data-field]')){
@@ -159,15 +176,15 @@ function syncHousehold(){
 }
 function changed(){syncHousehold();syncStockFees();token++;submit.disabled=false;form.setAttribute('aria-busy','false');output.hidden=true;status.textContent='Inputs changed. Select Calculate to update the result.';}
 form.addEventListener('input',changed);form.addEventListener('change',changed);
-modePicker?.addEventListener('change',()=>{if(config.id==='credit-card-minimum-payment')creditMinimumDraft=creditMinimumValues();active=config.modes.find(mode=>mode.id===modePicker.value)!;renderFields();changed();});
+modePicker?.addEventListener('change',()=>{if(config.id==='credit-card-minimum-payment')creditMinimumDraft=creditMinimumValues();if(config.id==='coast-fire')coastDrafts[active.id]=coastIncomeValues();active=config.modes.find(mode=>mode.id===modePicker.value)!;renderFields();changed();});
 form.addEventListener('submit',async event=>{
-  event.preventDefault();const request=++token,modeId=active.id,values=config.id==='credit-card-minimum-payment'?creditMinimumValues():Object.fromEntries(new FormData(form)) as Values;
+  event.preventDefault();const request=++token,modeId=active.id,values=config.id==='coast-fire'&&active.id===COAST_INCOME_MODE?coastIncomeValues():config.id==='credit-card-minimum-payment'?creditMinimumValues():Object.fromEntries(new FormData(form)) as Values;
   submit.disabled=true;form.setAttribute('aria-busy','true');status.textContent='Calculating…';
   try{const client=await loadModel();if(request!==token)return;const result=await client.runClientCalculation(config.id,config.category,modeId,values);if(request!==token)return;renderResult(result);status.textContent='Calculation updated.';}
   catch(error){if(request!==token)return;output.hidden=true;status.textContent=error instanceof Error?error.message:'The calculator could not load. Check your connection and try again.';}
   finally{if(request===token){submit.disabled=false;form.setAttribute('aria-busy','false');}}
 });
-form.addEventListener('reset',event=>{event.preventDefault();token++;if(config.id==='credit-card-minimum-payment')creditMinimumDraft={};active=config.modes[0];if(modePicker)modePicker.value=active.id;renderFields();renderResult(config.initial);status.textContent='Inputs reset to example values.';submit.disabled=false;form.setAttribute('aria-busy','false');});
+form.addEventListener('reset',event=>{event.preventDefault();token++;if(config.id==='credit-card-minimum-payment')creditMinimumDraft={};if(config.id==='coast-fire')coastDrafts={};active=config.modes[0];if(modePicker)modePicker.value=active.id;renderFields();renderResult(config.initial);status.textContent='Inputs reset to example values.';submit.disabled=false;form.setAttribute('aria-busy','false');});
 // Browser-native validation and the same shared model validation both remain active.
 renderFields();renderResult(config.initial);submit.disabled=false;
 guardAttribution(document.querySelector<HTMLElement>('footer#embed-credit')!,config.mainURL);

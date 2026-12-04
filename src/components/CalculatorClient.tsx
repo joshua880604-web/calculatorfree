@@ -15,6 +15,9 @@ import InputReviewSummary from './InputReviewSummary';
 import {inputReviewGroups,inputReviewLabel,inputReviewPreview,inputReviewValue} from '@/lib/input-review';
 import {coastAssumptionLabel} from '@/lib/coast-assumption-ui';
 import {coastFieldVisible} from '@/lib/coast-household';
+import {COAST_INCOME_MODE,coastIncomeFieldVisible} from '@/lib/coast-income-inputs';
+const CoastIncomeFields=dynamic(()=>import('./CoastIncomePlan'));
+const CoastIncomeResults=dynamic(()=>import('./CoastIncomePlan').then(m=>m.CoastIncomeResults));
 import {expansionFieldVisible} from '@/lib/expansion-field-visibility';
 const FhaLoanFields=dynamic(()=>import('./FhaLoanFields'));
 const FhaMonthlyBreakdown=dynamic(()=>import('./FhaLoanFields').then(m=>m.FhaMonthlyBreakdown));
@@ -117,6 +120,7 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
   const [coastSharedRates,setCoastSharedRates]=useState<Values|null>(null);
   const [modeId, setModeId] = useState(modes[0].id);
   const mode = calc.modes.find((m) => m.id === modeId)!;
+  const incomeTimeline=id==='coast-fire'&&mode.id===COAST_INCOME_MODE;
   const legacyMinimum = id === 'credit-card' && modeId === 'minimum';
   const [values, setValues] = useState<Values>(() => defaults(mode)),
     [result, setResult] = useState<Result | null>(initialResult),
@@ -143,6 +147,7 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
   const resultRef = useRef<HTMLDivElement>(null),
     request = useRef(0);
   const modeDrafts = useRef<Record<string, Values>>({});
+  useEffect(()=>{if(incomeTimeline&&error)workspaceRef.current?.querySelector<HTMLElement>('.error[role="alert"]')?.focus();},[incomeTimeline,error]);
   const mortgageBasisDrafts = useRef<Record<string, Values>>({});
   const compactModes = modes.length >= 4 || id === "savings";
   const payoff = id === "mortgage-payoff";
@@ -257,7 +262,7 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
     clearScenarios();
     setCalculating(false);
     const m = modes.find((x) => x.id === next)!;
-    const nextInputs = switchModeInputs(id, mode, m, values, modeDrafts.current);
+    const nextInputs = id==='coast-fire'?{values:{...(modeDrafts.current[next]??defaults(m))},drafts:{...modeDrafts.current,[modeId]:{...values}}}:switchModeInputs(id, mode, m, values, modeDrafts.current);
     modeDrafts.current = nextInputs.drafts;
     setModeId(next);
     setValues(nextInputs.values);
@@ -347,6 +352,7 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
     setCalculating(false);
     const scope = modeDraftScope(id, modeId);
     if (scope) delete modeDrafts.current[scope];
+    if(id==='coast-fire')delete modeDrafts.current[modeId];
     setValues(
       (id === "vat" || (id === "commission" && mode.id === "any-two"))
         ? Object.fromEntries(mode.fields.map((f) => [f.key, ""]))
@@ -383,7 +389,7 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
         : String(x)
       ).replaceAll('"', '""') +
       '"';
-    const csv = [columns, ...rows]
+    const csv = [...(incomeTimeline?[["Basis","USD in "+values.plan_month+" purchasing power"],["Period",values.retire_month+" through before "+values.end_month],["Timing","Month-end deposits; month-start withdrawals. Income surplus is not invested."],...(result?.notes??[]).map(note=>["Note",note]),[]]:[]),columns, ...rows]
       .map((row) => row.map(escape).join(","))
       .join("\r\n");
     const a = document.createElement("a"),
@@ -475,9 +481,9 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
               id={inputId}
               aria-label={person ? field.label : undefined}
               aria-describedby={describedBy}
-              type={field.type === "date" ? "date" : "number"}
-              inputMode={field.type === "date" ? undefined : "decimal"}
-              step={field.step ?? "any"}
+              type={field.type === "date" ? "date" : field.type === "month" ? "month" : "number"}
+              inputMode={field.type === "date" || field.type === "month" ? undefined : "decimal"}
+              step={field.type === "month" ? 1 : field.step ?? "any"}
               min={field.min}
               max={field.max}
               required={!field.optional}
@@ -580,7 +586,7 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
   const simple = ['lease-vs-buy-car','mortgage-comparison','retirement-withdrawal','balance-transfer','dscr','fsa','closing-cost'].includes(id) || mode.fields.length <= 14,
     visible = mode.fields.filter((f) => f.key !== "verified_rate" && expansionFieldVisible(id,values,f.key) &&
       !(id==='fix-and-flip' && values.financing==='Cash' && ['loan','rate','points'].includes(f.key)) &&
-      !(id === 'coast-fire' && !coastFieldVisible(values,f.key)) &&
+      !(id === 'coast-fire' && !(incomeTimeline?coastIncomeFieldVisible(values,f.key):coastFieldVisible(values,f.key))) &&
       !(["mfs_lived_apart", "mfs_spouse_itemizes"].includes(f.key) && (values.filing ?? values.file_status) !== "Married filing separately") &&
       !(["qbi_active", "p2_qbi_active"].includes(f.key) && ((id === "marriage-tax" ? values.qbi !== "Yes" && values.p2_qbi !== "Yes" : values.qbi !== "Yes") || values.year === "2025")) &&
       !(f.key === "spouse_qbi_active" && (values.qbi !== "Yes" || values.year === "2025" || values.filing !== "Married filing jointly")) &&
@@ -589,7 +595,7 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
       !(id === "fha-loan" && (["pmi", "pmi_unit", "pmi_years", "pmi_policy"].includes(f.key) || (values.mip_method !== "Manual" && ["upfront", "annual_mip", "mip_years"].includes(f.key))))),
     optionalPlanning = ["interest", "savings", "investment", "compound-interest"].includes(id) && mode.id !== "conversion" ? new Set(["annual", "timing", "tax", "inflation", "annual_increase", "monthly_increase"]) : null,
     main = optionalPlanning ? visible.filter(f => !optionalPlanning.has(f.key)) : simple ? visible : visible.slice(0, 8),
-    advanced = progressive ? [] : ['stock-profit','stock-average','seller-financing','fix-and-flip','roth-conversion-ladder','drip','covered-call','house-hacking','brrrr','barista-fire','lean-fire','fat-fire'].includes(id) ? [] : optionalPlanning ? visible.filter(f => optionalPlanning.has(f.key)) : simple ? [] : visible.slice(8);
+    advanced = progressive || incomeTimeline ? [] : ['stock-profit','stock-average','seller-financing','fix-and-flip','roth-conversion-ladder','drip','covered-call','house-hacking','brrrr','barista-fire','lean-fire','fat-fire'].includes(id) ? [] : optionalPlanning ? visible.filter(f => optionalPlanning.has(f.key)) : simple ? [] : visible.slice(8);
   const reviewGroups=inputReviewGroups(id,mode.id,visible,advanced);
   return (
     <>
@@ -679,7 +685,7 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
           setShowResultShare(false);
     setResult(null);
         }}>
-          {id==='fha-loan'?<FhaLoanFields fields={visible} values={values} renderField={input} sharedValues={sharedReviewValues}/> : progressive ? <ProgressiveFields id={id} mode={mode.id} fields={visible} values={values} renderField={input} sharedValues={sharedReviewValues}/> : ['stock-profit','stock-average'].includes(id) ? <StockFields id={id} fields={visible} renderField={input}/> : ['seller-financing','fix-and-flip'].includes(id) ? <PropertyDealFields id={id} fields={visible} renderField={input}/> : ['debt-snowball','debt-avalanche'].includes(id) ? <>{visible.filter(f=>f.key==='debts').map(f=>input(f))}<fieldset className="planning-fields"><legend>Monthly budget and rollover</legend>{visible.filter(f=>['budget','rollover'].includes(f.key)).map(f=>input(f))}</fieldset><fieldset className="planning-fields"><legend>Optional one-time extra</legend>{visible.filter(f=>['once','once_month'].includes(f.key)).map(f=>input(f))}</fieldset></> : id==='cap-rate' && mode.id==='rental' ? <CapRateFields fields={visible} renderField={input}/> : id==='roth-conversion-ladder' ? <RothLadderFields fields={visible} renderField={input}/> : id==='drip' ? <DripFields fields={visible} renderField={input}/> : id==='covered-call' ? <CoveredCallFields fields={visible} renderField={input}/> : id==='house-hacking' ? <HouseHackFields fields={visible} renderField={input}/> : id==='mortgage-vs-invest' ? <MortgageInvestFields fields={visible} renderField={input}/> : id==='cash-on-cash-return' && mode.id==='property' ? <CashReturnFields fields={visible} renderField={input}/> : id==='brrrr' ? <BrrrrFields fields={visible} renderField={input}/> : id==='barista-fire' ? <BaristaFields fields={visible} renderField={input}/> : ['lean-fire','fat-fire'].includes(id) ? <FireBudgetFields id={id} fields={visible} renderField={input}/> : id === 'coast-fire' ? <CoastFields fields={visible} values={values} renderField={input} sharedAssumptions={coastSharedRates}/> : id === "mortgage" ? <MortgageFields fields={visible} values={values} mode={mode.id} update={update} renderField={input} sharedValues={sharedReviewValues} /> : id === "marriage-tax" ? <MarriageFields fields={visible} values={values} renderField={input} sharedValues={sharedReviewValues} /> : ["cap-rate","credit-card-minimum-payment"].includes(id) ? <div className="focused-tool-fields">{main.map(f => input(f))}</div> : main.map(f => input(f))}
+          {id==='fha-loan'?<FhaLoanFields fields={visible} values={values} renderField={input} sharedValues={sharedReviewValues}/> : progressive ? <ProgressiveFields id={id} mode={mode.id} fields={visible} values={values} renderField={input} sharedValues={sharedReviewValues}/> : ['stock-profit','stock-average'].includes(id) ? <StockFields id={id} fields={visible} renderField={input}/> : ['seller-financing','fix-and-flip'].includes(id) ? <PropertyDealFields id={id} fields={visible} renderField={input}/> : ['debt-snowball','debt-avalanche'].includes(id) ? <>{visible.filter(f=>f.key==='debts').map(f=>input(f))}<fieldset className="planning-fields"><legend>Monthly budget and rollover</legend>{visible.filter(f=>['budget','rollover'].includes(f.key)).map(f=>input(f))}</fieldset><fieldset className="planning-fields"><legend>Optional one-time extra</legend>{visible.filter(f=>['once','once_month'].includes(f.key)).map(f=>input(f))}</fieldset></> : id==='cap-rate' && mode.id==='rental' ? <CapRateFields fields={visible} renderField={input}/> : id==='roth-conversion-ladder' ? <RothLadderFields fields={visible} renderField={input}/> : id==='drip' ? <DripFields fields={visible} renderField={input}/> : id==='covered-call' ? <CoveredCallFields fields={visible} renderField={input}/> : id==='house-hacking' ? <HouseHackFields fields={visible} renderField={input}/> : id==='mortgage-vs-invest' ? <MortgageInvestFields fields={visible} renderField={input}/> : id==='cash-on-cash-return' && mode.id==='property' ? <CashReturnFields fields={visible} renderField={input}/> : id==='brrrr' ? <BrrrrFields fields={visible} renderField={input}/> : id==='barista-fire' ? <BaristaFields fields={visible} renderField={input}/> : ['lean-fire','fat-fire'].includes(id) ? <FireBudgetFields id={id} fields={visible} renderField={input}/> : incomeTimeline ? <CoastIncomeFields fields={visible} values={values} renderField={input}/> : id === 'coast-fire' ? <CoastFields fields={visible} values={values} renderField={input} sharedAssumptions={coastSharedRates}/> : id === "mortgage" ? <MortgageFields fields={visible} values={values} mode={mode.id} update={update} renderField={input} sharedValues={sharedReviewValues} /> : id === "marriage-tax" ? <MarriageFields fields={visible} values={values} renderField={input} sharedValues={sharedReviewValues} /> : ["cap-rate","credit-card-minimum-payment"].includes(id) ? <div className="focused-tool-fields">{main.map(f => input(f))}</div> : main.map(f => input(f))}
           {id !== "mortgage" && id !== "marriage-tax" && advanced.length > 0 && (
             <details className="advanced input-review" data-input-review="advanced" key={mode.id}>
               <summary><InputReviewSummary title={reviewGroups[0]?.title??'Additional calculation settings'} fields={advanced} values={values} shared={sharedReviewValues}/></summary>
@@ -700,7 +706,7 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
       </div>
       <div className={hasWorkspace ? "workspace-output" : undefined}>
       {error && (
-        <div className="error" role="alert">
+        <div className="error" role="alert" tabIndex={incomeTimeline?-1:undefined}>
           {error}
         </div>
       )}
@@ -751,7 +757,7 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
             </div>
             {id==='fha-loan'&&mode.id==='monthly'&&<FhaMonthlyBreakdown values={values} result={result}/>}
             {id==='fha-loan'&&mode.id==='biweekly'&&<p className="result-note fha-biweekly-scope">Biweekly repayment compares principal and interest only. Financed upfront MIP is included in the loan balance; recurring MIP, property tax, home insurance and other ownership costs are excluded from this payment.</p>}
-            {id==='coast-fire'&&<div className="coast-result-assumptions"><div className="coast-result-assumptions-heading"><p>Assumptions used for this result</p><button type="button" onClick={editCoastAssumptions}>Edit assumptions</button></div><p className="coast-assumption-source">{coastAssumptionLabel(mode.fields,values,coastSharedRates)}</p><CoastAssumptionBadges values={values}/></div>}
+            {id==='coast-fire'&&!incomeTimeline&&<div className="coast-result-assumptions"><div className="coast-result-assumptions-heading"><p>Assumptions used for this result</p><button type="button" onClick={editCoastAssumptions}>Edit assumptions</button></div><p className="coast-assumption-source">{coastAssumptionLabel(mode.fields,values,coastSharedRates)}</p><CoastAssumptionBadges values={values}/></div>}
             {reviewGroups.length>0&&<details className="input-review-result"><summary>Settings used for this result ({reviewGroups.length} {reviewGroups.length===1?'section':'sections'})</summary>{reviewGroups.map(group=><section key={group.key}><div className="input-review-result-heading"><strong>{group.title}</strong><button type="button" aria-label={'Edit '+group.title} onClick={()=>editInputReview(group.key)}>Edit settings</button></div><p className="input-review-source">{inputReviewLabel(group.fields,values,sharedReviewValues)}</p><p className="input-review-result-values">{inputReviewPreview(group.fields,values).map(f=>f.label+': '+inputReviewValue(f,values)).join(' · ')}{group.fields.length>3?' · Additional settings available in the input section.':''}</p></section>)}</details>}
 
             {(!hasWorkspace || id === "mutual-fund") && result.chart && result.chart.some((x) => x.value > 0) && (
@@ -816,14 +822,14 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
         </div>
       )}
       </div>
-      {id==='coast-fire'&&<CoastScenarioLibrary onLoad={loadCoastExample}/>}
-      {id==='coast-fire'&&<CoastComparisonTools values={values} mode={mode} sharedAssumptions={coastSharedRates}/>}
+      {id==='coast-fire'&&!incomeTimeline&&<CoastScenarioLibrary onLoad={loadCoastExample}/>}
+      {id==='coast-fire'&&!incomeTimeline&&<CoastComparisonTools values={values} mode={mode} sharedAssumptions={coastSharedRates}/>}
       {wideReports && result && <>
-        {id === 'coast-fire' && <CoastResults values={values} result={result} onDownload={download}/>}
+        {id === 'coast-fire' && !incomeTimeline && <CoastResults values={values} result={result} onDownload={download}/>}
         {['lean-fire','fat-fire'].includes(id) && <FireBudgetReport result={result} onDownload={download}/>}
         {['debt-snowball','debt-avalanche'].includes(id) && <DebtStrategyReport id={id} values={values} result={result} onDownload={download}/>}
         {id === "mortgage-recast" && result.additionalTables?.[0] && <RecastComparison table={result.additionalTables[0]} onDownload={() => download(result.additionalTables![0])}/>}
-        <ResultTrend key={mode.id + "-chart"} id={id} mode={mode.id} values={values} result={result} wide report/>
+        {incomeTimeline?<CoastIncomeResults values={values} result={result} onDownload={download}/>:<ResultTrend key={mode.id + "-chart"} id={id} mode={mode.id} values={values} result={result} wide report/>}
         {prominentTables&&Boolean(result.additionalTables?.length)&&<section className="workspace-report" aria-label="Comparison and reconciliation tables"><ResultTables tables={result.additionalTables!} onDownload={download}/></section>}
         <section className="workspace-report workspace-report-details" aria-label="Calculation details">
           {calculationDetails}

@@ -1,6 +1,7 @@
 import { tool } from './helpers';
 import {num, select, money, metric, number as read, type Result, type Values} from '../types';
 import {coastHousehold} from '../coast-household';
+import {coastIncomeMode} from './coast-income';
 
 const finite=(value:number)=>{
  if(!Number.isFinite(value))throw new Error('These assumptions exceed the supported projection range. Check the return, inflation, budget and horizon.');
@@ -78,4 +79,4 @@ export const coastFire=tool('coast-fire',[{id:'coast',title:'Coast FIRE Projecti
  {...num('withdrawal','Assumed annual withdrawal rate',4,'%'),max:100,hint:'Sizes the portfolio target; this is not a guaranteed safe withdrawal rate.'},
  {...num('monthly','Monthly investment before coasting',1000,'$'),hint:'Today’s USD, at month end. Stops on the modeled path once the threshold is reached; use zero for no new deposits.'},
  {...num('partner_monthly','Partner’s monthly investment',0,'$'),optional:true,hint:'Additional monthly investment not already included above. Both contributions stop at the same modeled Coast milestone.'},
-],description:'Find today’s Coast FIRE threshold and the first modeled month you could stop adding to this retirement portfolio.',formula:'FIRE target = annual portfolio-funded budget / withdrawal rate; Coast threshold = target / real growth^years. Monthly contributions continue only until the first threshold crossing.',calculate:coastFireProjection}], 'Estimate your Coast FIRE number, when continued investing reaches it, and a contribution-free path to your target retirement age.');
+],description:'Find today’s Coast FIRE threshold and the first modeled month you could stop adding to this retirement portfolio.',formula:'FIRE target = annual portfolio-funded budget / withdrawal rate; Coast threshold = target / real growth^years. Monthly contributions continue only until the first threshold crossing.',calculate:coastFireProjection},coastIncomeMode], 'Estimate your Coast FIRE number, when continued investing reaches it, and a contribution-free path to your target retirement age.');

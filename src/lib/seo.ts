@@ -479,3 +479,6 @@ recordWordingUpdate('/auto-loan-calculator.html', '2026-12-01');
 
 // Reviewed comparison-scope copy changed only these three calculator pages.
 for(const path of ['/investment-fee-calculator.html','/credit-card-minimum-payment-calculator.html','/coast-fire-calculator.html'])recordWordingUpdate(path,'2026-12-03');
+
+// Retirement income timeline and worked examples were added on this date.
+recordWordingUpdate('/coast-fire-calculator.html','2026-12-04');

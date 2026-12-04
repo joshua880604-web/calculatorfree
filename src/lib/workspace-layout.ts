@@ -40,6 +40,7 @@ export function workspaceLayout(id: string, mode: string): "split" | "stacked" |
 }
 
 const priorities: Record<string, string[]> = {
+ 'coast-fire:coast-income':['Required portfolio today under this model','Retirement funding needed at the start','Modeled contribution-stop month','First unfunded spending month'],
  'cash-advance-fee':['Total modeled cost','Estimated interest','Total fees'],
  'cobra-cost':['Estimated monthly amount you pay','Estimated cost for selected months','Monthly change from previous employee payment'],
 'sustainable-growth-rate':['Annual SGR under entered assumptions','Earnings retention ratio','Annual ROE used'],

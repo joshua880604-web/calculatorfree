@@ -4,7 +4,7 @@ export type Field = {
   label: string;
   value: string | number;
   unit?: string;
-  type?: "number" | "select" | "textarea" | "date";
+  type?: "number" | "select" | "textarea" | "date" | "month";
   options?: string[];
   min?: number;
   max?: number;

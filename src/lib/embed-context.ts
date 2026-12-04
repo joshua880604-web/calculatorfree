@@ -1,7 +1,9 @@
 import type {Values} from './types';
 import {roth401kComparisonScope} from './roth-401k-scope';
+import {coastIncomeScope,COAST_INCOME_MODE} from './coast-income-inputs';
 // Visible context belongs with the inputs and results, outside optional model notes.
 export function embedContext(id:string,values:Values,mode?:string){
+ if(id==='coast-fire'&&mode===COAST_INCOME_MODE)return {label:'Retirement income timeline · Finite planning period',scope:coastIncomeScope,disclaimer:`Plan-start USD (${values.plan_month}). Income is counted only when active. Tax, benefit eligibility and market risk are not calculated.`};
  if(id==='401k'&&mode==='roth-vs-traditional')return {label:'Roth vs traditional 401(k) · Qualified-withdrawal illustration',scope:roth401kComparisonScope,disclaimer:'Equal-contribution mode uses different take-home budgets. This is not a tax return or eligibility determination.'};
  if(id==='self-employment-tax'){
   const year=values.year==='2025'?'2025':'2026';

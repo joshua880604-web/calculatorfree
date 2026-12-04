@@ -118,10 +118,10 @@ test("every enabled curve matches the full computed schedule's exact terminal va
   let count = 0;
   for (const c of calculators.filter(c => hasCalculatorWorkspace(c.id))) for (const m of c.modes) {
     const x = run(c.id, m.id); if (!x.trend) continue; count++;
-    const balanceColumn = x.result.columns!.findIndex(label => ["Traditional IRA year-end value (USD)", "DRIP value (USD)", "Covered call P/L (USD)", "Paydown-path position", "Closing portfolio (today’s USD)", "Closing balance (USD)", "Total balance", "Recast balance", "Balance", "Balance before tax", "Ending balance", "IRA balance", "Option A balance", "Book value", "Net borrowing-cost savings"].includes(label));
+    const balanceColumn = x.result.columns!.findIndex(label => ["Portfolio (plan-start USD)", "Traditional IRA year-end value (USD)", "DRIP value (USD)", "Covered call P/L (USD)", "Paydown-path position", "Closing portfolio (today’s USD)", "Closing balance (USD)", "Total balance", "Recast balance", "Balance", "Balance before tax", "Ending balance", "IRA balance", "Option A balance", "Book value", "Net borrowing-cost savings"].includes(label));
     assert.equal(x.trend.points.at(-1)!.balance, x.result.rows!.at(-1)![balanceColumn], c.id + ":" + m.id);
     assert.ok(x.trend.points.every(p => Number.isFinite(p.x) && Number.isFinite(p.balance)));
     assert.ok(x.trend.points.length <= 241);
   }
-  assert.equal(count, 80);
+  assert.equal(count, 81);
 });
