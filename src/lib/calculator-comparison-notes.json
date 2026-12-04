@@ -23,12 +23,110 @@
     "sources": []
   },
   "coast-fire": {
-    "heading": "Compare Coast FIRE assumptions before comparing numbers",
+    "heading": "Compare Coast FIRE calculators by the question you need to answer",
     "paragraphs": [
-      "This calculator expresses money in today’s USD and adjusts the assumed nominal return using (1 + return) / (1 + inflation) − 1. With a 7% nominal return and 2.5% inflation assumption, the real annual rate is about 4.39024%. Simple subtraction would give 4.5%, so the two methods need not produce the same target.",
+      "Classic Coast FIRE Projection expresses money in today’s USD and adjusts the assumed nominal return using (1 + return) / (1 + inflation) − 1. With a 7% nominal return and 2.5% inflation assumption, the real annual rate is about 4.39024%. Simple subtraction would give 4.5%, so the two methods need not produce the same target.",
       "Monthly investments arrive at month end and maintain their purchasing power. On the modeled path, they stop after the first whole month that reaches the Coast threshold. If you meet the threshold today, no future contributions are used; if you do not reach it by your target age, the result says so.",
-      "Reaching Coast FIRE does not fund living costs before retirement or establish that withdrawals are sustainable. This is a constant-return model; taxes, market volatility, account-access rules and benefits are not simulated."
+      "Reaching the classic Coast threshold does not fund living costs before retirement. Classic Coast FIRE Projection does not include benefit cash flows. Retirement Income Timeline separately models two manually entered income streams and monthly withdrawals through your chosen end month. Neither mode estimates benefit eligibility or amounts, calculates taxes or account-access rules, simulates market volatility, or guarantees sustainable retirement income."
     ],
-    "sources": []
+    "sources": [
+      {
+        "href": "https://walletburst.com/tools/coast-fire-calc/",
+        "label": "WalletBurst: Coast FIRE guide"
+      },
+      {
+        "href": "https://tools.walletburst.com/tools/coast-fire-calc/",
+        "label": "WalletBurst: free web calculator"
+      },
+      {
+        "href": "https://coastyear.com/methodology",
+        "label": "Coastyear: methodology"
+      }
+    ],
+    "comparison": {
+      "introduction": "Different calculators can use different retirement targets, return assumptions, and cash-flow timing. Match those choices before comparing a number. A lower target does not show that a plan is safer.",
+      "caption": "Coast FIRE calculator features and documented assumptions reviewed December 4, 2026",
+      "headers": [
+        "Question or feature",
+        "CalculatorFree",
+        "WalletBurst free web calculator",
+        "Coastyear"
+      ],
+      "rows": [
+        [
+          "What does the target represent?",
+          "Classic withdrawal-rate target, or a separate finite-horizon income model",
+          "Guide describes a spending/withdrawal-rate target",
+          "Docs: a different withdrawal-rate-calibrated target"
+        ],
+        [
+          "When are contributions modeled?",
+          "Month end; stop after the first modeled monthly crossing",
+          "Monthly input; stopping behavior unverified",
+          "Docs: year end"
+        ],
+        [
+          "How is inflation handled?",
+          "Exact nominal-to-real ratio",
+          "Guide describes subtracting inflation from return",
+          "Docs: exact conversion and real/nominal input switch"
+        ],
+        [
+          "Can income start later?",
+          "Income Timeline: two manually entered streams, with start/stop months",
+          "Unverified",
+          "Docs: income start/stop ages"
+        ],
+        [
+          "How are couples handled?",
+          "Separate assets and deposits; one shared retirement date",
+          "Unverified",
+          "Docs: separate partner ages"
+        ],
+        [
+          "Are taxes and fees calculated?",
+          "Enter after-fee returns; no automatic withdrawal-tax calculation",
+          "Unverified",
+          "Docs: fee and flat withdrawal-tax inputs"
+        ],
+        [
+          "Are historical or Monte Carlo checks included?",
+          "Not in this Coast FIRE tool",
+          "Unverified",
+          "Documented; results not reproduced in this review"
+        ],
+        [
+          "Can I keep or share the result?",
+          "Parameter links, CSV and PNG; classic-mode A/B comparison",
+          "Unverified",
+          "Share/Save controls visible; restore behavior unverified"
+        ]
+      ],
+      "evidenceNote": "Feature review: December 4, 2026. “Docs” identifies a published method; “Unverified” means we could not confirm that capability, not that it is unavailable. This review does not rank numerical accuracy.",
+      "reference": {
+        "heading": "NerdWallet reference",
+        "href": "https://www.nerdwallet.com/investing/calculators/coast-fire-calculator",
+        "label": "NerdWallet’s Coast FIRE page",
+        "text": "provides editorial guidance on spending and expected-return inputs. Its complete interactive field set was not verified here, so we have not assigned unsupported-feature labels to it."
+      },
+      "sections": [
+        {
+          "heading": "Where CalculatorFree may fit your plan",
+          "text": "Use Coast FIRE Projection for a classic withdrawal-rate target. Use Retirement Income Timeline when you want to enter when pension or Social Security cash becomes available, distinguish plan-start dollars from future nominal amounts, and inspect monthly funding gaps through a chosen end month. Income is entered by you; eligibility, benefit amounts and taxes are not estimated.",
+          "link": {
+            "href": "#worked-examples",
+            "label": "See the delayed-income worked example"
+          }
+        },
+        {
+          "heading": "Where this tool is limited",
+          "text": "Both modes use a shared household retirement timeline. The income mode accepts two streams and does not model different retirement dates, survivor benefits or market-risk probabilities. Its finite-period funding target differs from a classic withdrawal-rate target. For plans needing additional phases or risk checks, review other tools’ documented scope and assumptions before using their results."
+        },
+        {
+          "heading": "What to match before comparing results",
+          "text": "Match the currency and purchasing-power date, contribution amount and timing, inflation, return before/after fees, retirement horizon, income dates, and ending reserve. Check whether the target uses a withdrawal rate or discounted spending gaps. Do not compare our finite-horizon target directly with a differently defined target and call the smaller figure “better.”"
+        }
+      ]
+    }
   }
 }

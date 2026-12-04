@@ -42,7 +42,7 @@
     "questions": [
       {
         "question": "How should I handle a pension that starts after my Coast FIRE retirement date?",
-        "answer": "The calculator has no benefit-start-date or pension engine. Subtracting delayed income from every retirement year would understate the earlier portfolio-funded gap. Review the years before and after benefits begin separately, including taxes and inflation. The linked planning guide provides a limited same-start-date budget worksheet, not a benefit estimate."
+        "answer": "Classic Coast FIRE Projection does not model pension or Social Security cash flows. In Retirement Income Timeline, enter the annual amount available for spending, its dollar basis, and the first month it becomes available. The model counts it only while active, preserving any gap before payments begin. A stop month is excluded; a blank stop month continues through the plan. Benefit eligibility, benefit amounts and taxes are not estimated. Match your income and spending treatment so the same deduction is not counted twice."
       },
       {
         "question": "Does a Coast FIRE plan for couples model two retirement ages?",
