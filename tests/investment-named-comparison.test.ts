@@ -38,7 +38,7 @@ test('Investment comparison limits the return-basis switch and explains the rele
     assert.deepEqual(tool.modes.find(m => m.id === id)!.fields.find(f => f.key === 'basis')!.options, ['Before fund fees', 'After fund fees']);
   }
   assert.ok(!planning.fields.some(f => f.key === 'basis'));
-  assert.deepEqual(planning.fields.find(f => f.key === 'frequency')!.options, ['Monthly', 'Annually']);
+  assert.deepEqual(planning.fields.find(f => f.key === 'frequency')!.options, ['Monthly', 'Annually', 'Weekly', 'Every other week', 'Quarterly']);
   assert.deepEqual(planning.fields.find(f => f.key === 'plan_tier_count_a')!.options, ['2', '3']);
   const sections = notes['investment-fee'].comparison.sections;
   assert.match(sections[1].text, /Reported fees then exclude fund expenses already embedded in that return/);

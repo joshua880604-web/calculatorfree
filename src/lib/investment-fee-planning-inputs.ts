@@ -5,8 +5,8 @@ export function investmentFeePlanningFields(): Field[] {
     {...num('balance','Starting investment',10000,'$'),max:1e12},
     {...num('years','Investment years',20,'years',1),max:100,step:1},
     {...num('rate','Assumed annual return before fees',8,'%',-99.99),max:1000,hint:'An effective annual assumption before fund and advisor fees, not a guaranteed return. Do not enter a return already reduced by those fees.'},
-    {...num('contribution','Contribution each selected period',100,'$'),max:1e9,hint:'USD each month or year, according to the frequency below. Changing frequency does not rescale this amount.'},
-    select('frequency','Contribution frequency',['Monthly','Annually']),
+    {...num('contribution','Contribution each selected period',100,'$'),max:1e9,hint:'USD per selected period. Weekly uses 52 equal periods per year; every other week uses 26; quarterly uses 4. Changing frequency does not rescale the amount.'},
+    select('frequency','Contribution frequency',['Monthly','Annually','Weekly','Every other week','Quarterly']),
     {...select('timing','Contribution timing',['End of period','Beginning of period']),hint:'At year end, annual fees are deducted after growth and before an end-of-period deposit due then.'},
     select('compare_options','Compare a second option?',['No','Yes']),
   ];

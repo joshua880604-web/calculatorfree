@@ -150,13 +150,13 @@ try{
  await page.getByRole('button',{name:'Close share dialog'}).click();
  const nojs=await context({javaScriptEnabled:false});const staticPage=await nojs.newPage();await staticPage.goto(base+'/investment-fee-calculator',{waitUntil:'networkidle'});
  const text=await staticPage.locator('main').textContent();for(const e of data.examples){assert.ok(text.includes(e.name));assert.ok(text.includes(e.inputs));assert.ok(text.includes(e.answer));}
- assert.equal(await staticPage.locator('.worked-example').count(),8);
- assert.equal(await staticPage.locator('.worked-example a').count(),8,'All worked-example links must exist in static HTML, including closed disclosures');
- const more=staticPage.locator('summary').filter({hasText:'More worked examples (7)'});await more.click();
+ assert.equal(await staticPage.locator('.worked-example').count(),data.examples.length);
+ assert.equal(await staticPage.locator('.worked-example a').count(),data.examples.length,'All worked-example links must exist in static HTML, including closed disclosures');
+ const more=staticPage.locator('summary').filter({hasText:'More worked examples ('+(data.examples.length-1)+')'});await more.click();
  for(const anchor of await staticPage.locator('.worked-example a').all())assert.equal(await anchor.isVisible(),true);
  await more.focus();await staticPage.keyboard.press('Space');assert.equal(await staticPage.locator('.worked-example a:visible').count(),1);
- await staticPage.keyboard.press('Enter');assert.equal(await staticPage.locator('.worked-example a:visible').count(),8);
- await nojs.close();checks.push({kind:'no-javascript-eight-static-examples',passed:true});
+ await staticPage.keyboard.press('Enter');assert.equal(await staticPage.locator('.worked-example a:visible').count(),data.examples.length);
+ await nojs.close();checks.push({kind:'no-javascript-all-static-examples',passed:true});
  // The new mode is automatically included in the existing embed catalog.
  // Verify the specifically authorized embed visibility adapter as well.
  async function embedMetrics(c){

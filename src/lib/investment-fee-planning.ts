@@ -78,10 +78,13 @@ function project(v:Values,side:string,periods:number,years:number,growth:number,
 export function investmentFeePlanningResult(v:Values):Result {
   const years=input(v,'years','investment years',1,100),r=input(v,'rate','annual return before fees',-99.99,1000)/100;
   if (!Number.isInteger(years)) throw new Error('Investment years must be a whole number.');
-  if (!['Monthly','Annually'].includes(v.frequency)) throw new Error('Choose a contribution frequency.');
+  const frequencies:Record<string,number>={Monthly:12,Annually:1,Weekly:52,'Every other week':26,Quarterly:4};
+  if (!Object.hasOwn(frequencies,v.frequency)) throw new Error('Choose a contribution frequency.');
   if (!['Beginning of period','End of period'].includes(v.timing)) throw new Error('Choose a contribution timing.');
   if (!['No','Yes'].includes(v.compare_options)) throw new Error('Choose whether to compare a second option.');
-  const periods=v.frequency==='Monthly'?12:1,growth=periods===1?1+r:Math.exp(Math.log1p(r)/12);
+  const periods=frequencies[v.frequency],legacyFrequency=v.frequency==='Monthly'||v.frequency==='Annually';
+  // Preserve the exact floating-point path of both released frequencies.
+  const growth=periods===1?1+r:periods===12?Math.exp(Math.log1p(r)/12):Math.exp(Math.log1p(r)/periods);
   const deposit=input(v,'contribution','contribution each selected period',0,1e9);
   const a=project(v,'a',periods,years,growth,deposit),b=v.compare_options==='Yes'?project(v,'b',periods,years,growth,deposit):null;
   const paid=(p:Projection)=>p.fund+p.advisor;
@@ -103,21 +106,23 @@ export function investmentFeePlanningResult(v:Values):Result {
   const rows=a.rows.map((x,i)=>b?[x.period,x.time,x.contribution,x.growth,b.rows[i].growth,x.fund,x.advisor,b.rows[i].fund,b.rows[i].advisor,x.balance,b.rows[i].balance,x.gross]:
     [x.period,x.time,x.contribution,x.growth,x.fund,x.advisor,x.balance,x.gross]);
   const annualRows:(number|string)[][]=[];
-  if (periods===12) for(let start=0;start<rows.length;start+=12) {
-    const group=rows.slice(start,start+12),last=group.at(-1)!;
-    annualRows.push(last.map((x,i)=>i===0?start/12+1:i===1?last[1]:i>=2&&i<columns.indexOf(b?'Option A balance':'Balance')?group.reduce((s,row)=>s+Number(row[i]),0):x));
+  if (periods>1) for(let start=0;start<rows.length;start+=periods) {
+    const group=rows.slice(start,start+periods),last=group.at(-1)!;
+    annualRows.push(last.map((x,i)=>i===0?start/periods+1:i===1?last[1]:i>=2&&i<columns.indexOf(b?'Option A balance':'Balance')?group.reduce((s,row)=>s+Number(row[i]),0):x));
   }
-  return {metrics:[...metrics,metric('Investment years',years)],columns,rows,schedulePeriod:periods===12?'Monthly':'Annual',
-    ...(periods===12?{annualColumns:columns.map((x,i)=>i===0?'Year':x),annualRows}:{}),
+  return {metrics:[...metrics,metric('Investment years',years)],columns,rows,schedulePeriod:legacyFrequency?(periods===12?'Monthly':'Annual'):v.frequency,
+    ...(periods>1?{annualColumns:columns.map((x,i)=>i===0?'Year':x),annualRows}:{}),
     additionalTables:[{title:'Annual advisor fee detail',columns:['Year','Option','Advisor fee base (USD)','Advisor fee (USD)','Advisor fee / base (%)'],rows:a.fees.flatMap((row,i)=>b?[row,b.fees[i]]:[row]),note:'Fees use year-end assets after the modeled fund fee, before an end-of-period deposit due then. A zero fee base has no meaningful percentage.'}],
     notes:[
       'All amounts are USD. The entered return is a constant effective annual assumption BEFORE fund and advisor fees, not an APY quote or a guarantee. Do not enter a published net return here; the original Fee Impact and Compare Fees modes retain their After fund fees option.',
-      'Contributions are '+(periods===12?'monthly':'annual')+' and occur at the '+(v.timing==='Beginning of period'?'beginning':'end')+' of each period. Changing frequency does not rescale the contribution. Monthly growth = (1 + annual return)^(1/12); it is not annual return divided by twelve.',
-      'Once each year, growth is applied first, then the fund fee, then the advisor fee, BEFORE an end-of-period deposit due that day. Earlier monthly deposits are part of the fee base. This is a simplified annual deduction, not daily fund accrual or a quarterly/average-assets advisory bill.',
+      legacyFrequency?'Contributions are '+(periods===12?'monthly':'annual')+' and occur at the '+(v.timing==='Beginning of period'?'beginning':'end')+' of each period. Changing frequency does not rescale the contribution. Monthly growth = (1 + annual return)^(1/12); it is not annual return divided by twelve.':
+        'Contribution frequency: '+v.frequency+'. Contributions occur in '+periods+' equal periods per model year at the '+(v.timing==='Beginning of period'?'beginning':'end')+' of each period. Changing frequency does not rescale the USD amount. Periodic growth = (1 + annual return)^(1/'+periods+'), not annual return divided by '+periods+'. This is an equal-period projection, not a schedule of calendar payroll dates.',
+      legacyFrequency?'Once each year, growth is applied first, then the fund fee, then the advisor fee, BEFORE an end-of-period deposit due that day. Earlier monthly deposits are part of the fee base. This is a simplified annual deduction, not daily fund accrual or a quarterly/average-assets advisory bill.':
+        'Once each year, growth is applied first, then the fund fee, then the advisor fee, BEFORE an end-of-period deposit due that day. Earlier deposits are part of the fee base. This is a simplified annual deduction, not daily fund accrual or a quarterly/average-assets advisory bill.',
       'Advisor fees use assets remaining after the fund fee. A flat annual amount is paid from the portfolio; insufficient assets stop the projection, without waiving the fee, borrowing or using a future deposit. Tiered rates apply separately to each marginal asset slice, with two or three tiers.',
       'The no-modeled-fee comparison keeps the same starting investment, contributions, timing and gross return. The balance reduction includes growth effects; do not add it to fees paid. Growth effect beyond fees can be negative under negative returns; it is not a refund.',
       ...(b?['Option B balance advantage is B minus A and may be negative. Both options use the same assumed gross return; lower modeled cost does not establish better investment performance or advisory value.']:[]),
       'No taxes, inflation, sales loads, trading costs, changing fees, minimum/capped advisory fees, outside fee payments or real investment quotes are modeled. Review the actual contract and fund disclosures separately.',
     ]};
 }
-export const investmentFeePlanningMode:Mode={id:'planning',title:'Flexible Fee Plan',fields:investmentFeePlanningFields(),description:'Plan monthly or annual contributions and compare percentage, flat annual or marginal tiered advisor fees.',formula:'Apply the effective periodic return; at year end deduct fund fees, then advisor fees on remaining assets, before any end-of-period contribution.',calculate:investmentFeePlanningResult};
+export const investmentFeePlanningMode:Mode={id:'planning',title:'Flexible Fee Plan',fields:investmentFeePlanningFields(),description:'Plan monthly, annual, weekly, every-other-week or quarterly contributions and compare percentage, flat annual or marginal tiered advisor fees.',formula:'Apply the effective periodic return; at year end deduct fund fees, then advisor fees on remaining assets, before any end-of-period contribution.',calculate:investmentFeePlanningResult};
