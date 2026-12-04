@@ -10,7 +10,9 @@ import './back-to-top.css';
 import {themeScript} from "@/lib/theme";
 import { siteConfig,siteName } from "@/lib/site";
 import { browserSupportScript } from "@/lib/browser-support";
+import { ga4Bootstrap } from "@/lib/analytics";
 const config = siteConfig();
+const analyticsScript = ga4Bootstrap(config);
 export const metadata: Metadata = {
   ...(config.origin ? { metadataBase: new URL(config.origin) } : {}),
   robots: { index: config.indexable, follow: true },
@@ -37,6 +39,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link rel="preload" href="/fonts/inter-latin-variable-3100e775.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script dangerouslySetInnerHTML={{ __html: browserSupportScript }} />
+        {analyticsScript && <script id="calculatorfree-ga4" dangerouslySetInnerHTML={{ __html: analyticsScript }} />}
         <link rel="describedby" href="/llms.txt" />
         <script
           async

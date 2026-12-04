@@ -168,6 +168,9 @@ export default async function Page({
               <SiteLink href="https://myadcenter.google.com/">Google My Ad Center</SiteLink>{" "}
               and manage cookies through your browser settings.
             </p>
+            <h2>Website analytics</h2>
+            <p>We use Google Analytics 4 on the main website to understand page visits and general browser and device information. Google Analytics may use cookies to measure visits. Our page-view code uses the page’s canonical address and removes query parameters and address fragments, including shared calculator inputs. Referrers are reduced to their website origin. We do not add calculation inputs, results, names or email addresses to our analytics events.</p>
+            <p>Our analytics code does not run on standalone embeds, preview hostnames or pages marked noindex. It also respects the browser’s Do Not Track or Global Privacy Control signal when enabled. Read <SiteLink href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</SiteLink> and <SiteLink href="https://tools.google.com/dlpage/gaoptout">Google’s Analytics opt-out information</SiteLink>.</p>
             <h2>Favorite calculators</h2>
             <p>Choosing the star on a calculator saves its identifier in this browser. This feature does not store your calculation inputs or results and does not upload your favorites to an account or server. Open Favorites to return to a calculator or remove it from your list. Favorites are not synchronized between devices, and clearing site data or using a different browser profile can remove or hide the list.</p>
             <h2>Calculations and sharing</h2>
