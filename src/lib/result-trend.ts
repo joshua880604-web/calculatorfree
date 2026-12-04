@@ -36,7 +36,13 @@ export function resultTrend(id: string, mode: string, values: Values, result: Re
   let xIndex = 0, balanceIndex = -1, scale = 1, secondaryIndex = -1;
   let secondaryKey: ResultTrend["secondaryKey"], secondaryLabel: string | undefined;
   let start: TrendPoint | null = null;
-  if(id==='roth-conversion-ladder' && columns[12]==='Traditional IRA year-end value (USD)' && columns[13]==='Roth IRA year-end market value (USD)'){
+  let sourceRows=rows;
+  if(id==='coast-fire'&&mode==='coast-income'&&matches(['Month index','Month','Phase','Portfolio (plan-start USD)','Required portfolio (plan-start USD)'])){
+    start={x:Number(rows[0][0]),balance:Number(rows[0][3]),comparison:Number(rows[0][4])};sourceRows=rows.slice(1);
+    balanceIndex=3;secondaryIndex=4;secondaryKey='comparison';secondaryLabel='Required portfolio (plan-start USD)';
+    title='Retirement funding timeline';xLabel='Months from '+values.plan_month;balanceLabel='Portfolio (plan-start USD)';
+    help=`Retirement begins ${values.retire_month}; spending ends before ${values.end_month}. Month-boundary balances; dated income events and full cash flows are in the tables. Constant assumptions, not a lifetime guarantee.`;
+  } else if(id==='roth-conversion-ladder' && columns[12]==='Traditional IRA year-end value (USD)' && columns[13]==='Roth IRA year-end market value (USD)'){
     start={x:input('start_year')-1,balance:input('pretax'),comparison:input('roth_basis')};balanceIndex=12;secondaryIndex=13;secondaryKey='comparison';secondaryLabel='Roth market value';xLabel='Tax year (year-end values)';title='Account values are not immediately accessible cash';balanceLabel='Traditional IRA value';help='First point is the opening balance before the first modeled January 1. Later points are year ends after conversions, withdrawals and growth. Roth value includes unseasoned principal and earnings; traditional value is before withdrawal tax. Cash gaps and dates are in the schedules; no retirement-safety inference.';
   } else if (id==='drip' && columns[7]==='DRIP value (USD)' && columns[12]==='No-DRIP total wealth (USD)') {
     start={x:0,balance:input('initial'),comparison:input('initial')};balanceIndex=7;secondaryIndex=12;scale=1/12;secondaryKey='comparison';secondaryLabel='Shares + cash (no DRIP)';xLabel='Years';title='Dividend reinvestment versus retained cash';balanceLabel='DRIP portfolio';help='Same external contributions in both paths. No-DRIP wealth includes cash dividends earning zero interest. Flat dividend taxes are deducted at payout; no sale tax, fees or inflation. Constant hypothetical paths, not forecasts.';
@@ -146,7 +152,7 @@ export function resultTrend(id: string, mode: string, values: Values, result: Re
   }
   if (!start || !finite(start.x) || !finite(start.balance) || (secondaryKey && !finite(start[secondaryKey]))) return null;
   const points: TrendPoint[] = [start];
-  for (const row of rows) {
+  for (const row of sourceRows) {
     const time = row[xIndex], balance = row[balanceIndex], secondary = secondaryIndex < 0 ? undefined : row[secondaryIndex];
     if (!finite(time) || !finite(balance) || time * scale <= points.at(-1)!.x || (secondaryKey && !finite(secondary))) return null;
     points.push({ x: time * scale, balance, ...(secondaryKey ? { [secondaryKey]: secondary } : {}) });

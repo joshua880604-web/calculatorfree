@@ -1,8 +1,8 @@
 {
   "coast-fire": {
-    "updatedOn": "2026-10-29",
+    "updatedOn": "2026-12-04",
     "summary": "Coast FIRE is a modeled savings milestone: the invested retirement portfolio can grow toward a future retirement target without more deposits. This calculator first sizes that target from your budget and chosen withdrawal rate, then discounts it to today using an exact inflation-adjusted return. If you are below the threshold, monthly investments continue until the first whole-month crossing or your target retirement age.",
-    "scope": "All monetary inputs, outputs and timeline amounts are in today’s USD. Annual return is an assumed effective nominal rate after the fees and tax drag you choose to allow for; inflation is removed using (1 + return) / (1 + inflation), not simple subtraction. Monthly investments are constant in purchasing power, implying nominal increases with inflation, and stop at the first modeled Coast crossing. Individual and couple plans use one shared horizon. Couple plans combine each partner’s assets and monthly investments once, using one annual household budget; different ages and retirement dates are not separately modeled. Ages are whole years, current age must precede target age and no projection extends past age 120. Annual budget and withdrawal rate must be positive. Market paths, sequence risk, pre-retirement living costs, account eligibility or access, tax brackets, pensions and Social Security benefits are outside the model. An entered withdrawal rate is a target-sizing assumption, not a demonstrated safe withdrawal policy.",
+    "scope": "All monetary inputs, outputs and timeline amounts are in today’s USD. Annual return is an assumed effective nominal rate after the fees and tax drag you choose to allow for; inflation is removed using (1 + return) / (1 + inflation), not simple subtraction. Monthly investments are constant in purchasing power, implying nominal increases with inflation, and stop at the first modeled Coast crossing. Individual and couple plans use one shared horizon. Couple plans combine each partner’s assets and monthly investments once, using one annual household budget; different ages and retirement dates are not separately modeled. Ages are whole years, current age must precede target age and no projection extends past age 120. Annual budget and withdrawal rate must be positive. Market paths, sequence risk, pre-retirement living costs, account eligibility or access, tax brackets, pensions and Social Security benefits are outside the model. An entered withdrawal rate is a target-sizing assumption, not a demonstrated safe withdrawal policy. These limits and the four classic examples describe Coast FIRE Projection. The separate Retirement Income Timeline mode models monthly income and withdrawals through a chosen end month, using its own return assumptions rather than a withdrawal-rate target. Its two examples below use hypothetical manually entered income, not benefit or eligibility estimates.",
     "examples": [
       {
         "title": "Invest until age 49, then model a contribution-free path to 65",
@@ -107,6 +107,80 @@
           "label": "Current gap to Coast threshold",
           "value": 290000.0,
           "tolerance": 0.01
+        }
+      },
+      {
+        "title": "Retirement income timeline: fund seven years before other income starts",
+        "mode": "coast-income",
+        "values": {
+          "household": "Individual",
+          "plan_month": "2026-12",
+          "retire_month": "2051-12",
+          "end_month": "2086-12",
+          "balance": "0",
+          "monthly": "0",
+          "spending": "50000",
+          "pre_return": "0",
+          "post_return": "0",
+          "inflation": "0",
+          "terminal_reserve": "0",
+          "income_a_enabled": "Yes",
+          "income_a_kind": "Social Security",
+          "income_a_amount": "24000",
+          "income_a_basis": "Plan-start dollars",
+          "income_a_start_month": "2058-12",
+          "income_a_stop_month": "",
+          "income_a_adjustment": "Keep pace with assumed inflation",
+          "income_b_enabled": "No"
+        },
+        "inputs": "Retirement begins in December 2051 and spending ends before December 2086: 35 years. Budget $50,000 per year in December 2026 purchasing power. A hypothetical $24,000 annual income becomes available in December 2058. Assume zero investment return and zero inflation, no invested assets, no new deposits and no ending reserve. The income is a user-entered illustration, not an SSA eligibility or benefit estimate.",
+        "steps": [
+          "The first 84 months require $50,000 per year from the portfolio: $350,000.",
+          "Only the following 336 months receive the entered income. Their portfolio-funded budget is $26,000 per year, totaling $728,000.",
+          "Required retirement-start assets are $350,000 + $728,000 = $1,078,000. With zero real growth, the modeled requirement today is also $1,078,000."
+        ],
+        "answer": "The finite-period funding requirement is $1,078,000. The entered zero assets and deposits do not reach it. Counting the income seven years too early would omit $168,000 of bridge funding. This cash-flow target is different from the classic withdrawal-rate target and does not establish lifetime retirement safety.",
+        "expected": {
+          "label": "Retirement funding needed at the start",
+          "value": 1078000,
+          "tolerance": 1e-06
+        }
+      },
+      {
+        "title": "Retirement income timeline: count the first uncovered month",
+        "mode": "coast-income",
+        "values": {
+          "household": "Individual",
+          "plan_month": "2026-12",
+          "retire_month": "2027-12",
+          "end_month": "2028-12",
+          "balance": "0",
+          "monthly": "0",
+          "spending": "12000",
+          "pre_return": "0",
+          "post_return": "0",
+          "inflation": "0",
+          "terminal_reserve": "0",
+          "income_a_enabled": "Yes",
+          "income_a_kind": "Pension",
+          "income_a_amount": "12000",
+          "income_a_basis": "Plan-start dollars",
+          "income_a_start_month": "2028-01",
+          "income_a_stop_month": "",
+          "income_a_adjustment": "Fixed nominal payments",
+          "income_b_enabled": "No"
+        },
+        "inputs": "Plan for retirement in December 2027 and budget through November 2028, before the December 2028 end month. Annual spending is $12,000 and a hypothetical pension of $12,000 a year first becomes available in January 2028. Use zero return, zero inflation, no initial assets or deposits and no ending reserve. Amounts use December 2026 purchasing power.",
+        "steps": [
+          "December 2027 is the first retirement month, with a $1,000 spending budget and no pension yet.",
+          "January through November 2028 each have $1,000 of pension income covering the $1,000 monthly budget.",
+          "The required portfolio is $1,000 for the first uncovered month. No spending in December 2028 is included."
+        ],
+        "answer": "The model requires $1,000 at retirement and today under these zero-return assumptions. It does not treat the January income as available in December or count an extra month beyond the chosen period. Pension income is manually entered; actual payment dates, eligibility and tax deductions require separate confirmation.",
+        "expected": {
+          "label": "Retirement funding needed at the start",
+          "value": 1000,
+          "tolerance": 1e-06
         }
       }
     ],

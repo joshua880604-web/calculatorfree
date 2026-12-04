@@ -276,3 +276,6 @@ Object.assign(wordingReviewDates,Object.fromEntries(['/glossary/','/glossary/dow
 
 // Match the three reviewed calculator comparison-note updates.
 Object.assign(wordingReviewDates,Object.fromEntries(['/investment-fee-calculator.html','/credit-card-minimum-payment-calculator.html','/coast-fire-calculator.html'].map(path=>[path,'2026-12-03'])));
+
+// Only the Coast page received the retirement income timeline and new examples.
+wordingReviewDates['/coast-fire-calculator.html']='2026-12-04';

@@ -2,6 +2,15 @@ import type {Field,Metric,Values} from './types';
 import {imageInputs,type ImageDetails} from './result-image-data';
 import {isEverydayShareTool} from './share-tools';
 export function summaryPNGData(id:string,values:Values,fields:Field[],data:{metrics:Metric[];notes:string[];scope?:string;copy:{interpretation:string|null;tagline:string}},includeAllInputs:boolean){
+ if(id==='coast-fire'&&data.metrics.some(m=>m.label==='Retirement funding needed at the start')){
+  const labels=['Required portfolio today under this model','Retirement funding needed at the start','Modeled contribution-stop month','First unfunded spending month','Total modeled unfunded spending','Shortfall against your ending reserve'];
+  const keys=new Set(['plan_month','retire_month','end_month','pre_return','post_return','inflation','terminal_reserve']);
+  const inputs=imageInputs(fields.filter(f=>includeAllInputs||keys.has(f.key)||f.key.startsWith('income_')),values);
+  const details:ImageDetails={inputs,includeInputs:true,formula:'',trend:null,layout:'summary',inputHeading:includeAllInputs?'Entered inputs':'Selected assumptions',disclosure:includeAllInputs?'all':'key'};
+  return {metrics:labels.map(label=>data.metrics.find(m=>m.label===label)!).filter(Boolean),
+   notes:[data.scope??'',data.notes[1]??'','Selected highlights only. Income amounts and dates are entered assumptions; benefits and taxes are not estimated. A zero ending reserve allows spend-down within this period, not lifetime safety. Review the full tables and limitations.'],
+   details,copy:{interpretation:data.copy.interpretation,tagline:'Calculation snapshot · Plan-start USD'}};
+ }
  const adapted:Record<string,string[]>={
   'stock-average':['Average cost per share including buy fees','Total shares held','Total purchase cost including fees','Unrealized gain / loss before sale fees and tax'],
   'roth-conversion-ladder':['Bridge cash required for this modeled path','Additional bridge cash needed','Estimated conversion tax','Ending bridge cash','Modeled funding status','First conversion five-tax-year date'],

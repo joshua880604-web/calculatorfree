@@ -4,12 +4,14 @@ import type { Calculator, Values, Result } from "./types";
 import { mortgagePmiFieldVisible } from "./mortgage-pmi";
 import { mortgageInputVisible } from "./mortgage-inputs";
 import { coastFieldVisible } from './coast-household';
+import { COAST_INCOME_MODE,coastIncomeFieldVisible,coastMonth } from './coast-income-inputs';
 import { expansionFieldVisible } from './expansion-field-visibility';
 export function calculateMode(calc: Calculator, modeId: string, v: Values): Result {
   const id = calc.id;
   const mode = calc.modes.find((m) => m.id === modeId);
   if (!mode) throw new Error("Unknown calculator mode.");
   for (const f of mode.fields) {
+    if(id==='coast-fire'&&modeId===COAST_INCOME_MODE&&!coastIncomeFieldVisible(v,f.key))continue;
     if (!expansionFieldVisible(id,v,f.key)) continue;
     if(id==='fix-and-flip' && v.financing==='Cash' && ['loan','rate','points'].includes(f.key))continue;
     if (id === 'coast-fire' && !coastFieldVisible(v, f.key)) continue;
@@ -19,6 +21,10 @@ export function calculateMode(calc: Calculator, modeId: string, v: Values): Resu
         (v.mip_method !== "Manual" && ["upfront", "annual_mip", "mip_years"].includes(f.key)))) continue;
     const raw = v[f.key];
     if (f.optional && (raw === undefined || raw === "")) continue;
+    if(f.type==='month'){
+      try{coastMonth(raw);}catch{throw new Error(`Enter a valid ${f.label} in YYYY-MM format (1900–2300).`);}
+      continue;
+    }
     if (f.type === "textarea") {
       if (!raw && f.value !== "") throw new Error(`Enter ${f.label}.`);
       continue;

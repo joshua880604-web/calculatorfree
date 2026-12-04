@@ -1,8 +1,10 @@
 import type { Values } from "./types";
+import {coastIncomeScope,COAST_INCOME_MODE} from './coast-income-inputs';
 import {roth401kComparisonScope} from './roth-401k-scope';
 
 // Scope labels describe implemented rules, not a promise of worldwide tax support.
 export function calculatorScope(id: string, mode: string, values: Values): string | undefined {
+  if(id==='coast-fire'&&mode===COAST_INCOME_MODE)return coastIncomeScope;
   switch (id) {
  case "investment-fee": return mode==='planning'?'USD projection with a before-fee effective annual return, monthly or annual contributions, and annual fund/advisor deductions before the year-end end-of-period deposit. Flat fees are paid from assets; two or three marginal AUM tiers are supported. No taxes, inflation, daily fee accrual or outside fee payments.':undefined;
  case "merchant-cash-advance": return "One USD factor-based advance; one fee withheld at funding; all remittances later than funding. Fixed count or constant eligible-sales/holdback scenario, actual calendar dates and Actual/365 effective annual IRR. At most 1,000 remittances /3,650 days; IRR above 1,000,000% flagged. No legal APR, state disclosures, variable-sales forecast, extra fees, refinancing or actual contract reconciliation.";

@@ -16,18 +16,20 @@ export function socialShareURL(site:'facebook'|'x'|'linkedin',url:string,title:s
  if(site==='x')return 'https://twitter.com/intent/tweet?'+new URLSearchParams({text:title,url});
  return 'https://www.linkedin.com/sharing/share-offsite/?'+new URLSearchParams({url});
 }
-export type ExportTable={key:string;title:string;columns:string[];rows:(string|number)[][];note?:string};
+export type ExportTable={key:string;title:string;columns:string[];rows:(string|number)[][];note?:string;context?:string};
 export function resultTables(result:Result):ExportTable[]{
  const tables:ExportTable[]=[];
  if(result.columns&&result.rows)tables.push({key:'main',title:'Calculation details',columns:result.columns,rows:result.rows});
  if(result.annualColumns&&result.annualRows)tables.push({key:'annual',title:'Annual calculation details',columns:result.annualColumns,rows:result.annualRows});
  result.additionalTables?.forEach((t,i)=>tables.push({...t,key:'extra-'+i}));
+ // Only the new dated retirement model needs this basis/timing preamble.
+ if(result.columns?.[3]==='Portfolio (plan-start USD)')for(const table of tables)table.context=[result.notes?.[0],result.notes?.[1],table.note].filter(Boolean).join(' ');
  return tables;
 }
 // Numeric negative results remain numbers; text that can be evaluated as a spreadsheet formula is escaped.
 export function spreadsheetCell(value:string|number){return typeof value==='number'?String(value):(/^[\s\u0000-\u001f]*[=+@-]/.test(value)?"'"+value:value);}
 export function tableText(table:ExportTable,kind:'csv'|'tsv'){
- return [table.columns,...table.rows].map(row=>row.map(value=>{const s=spreadsheetCell(value);return kind==='csv'||/[\t\r\n"]/.test(s)?'"'+s.replaceAll('"','""')+'"':s;}).join(kind==='csv'?',':'\t')).join('\r\n');
+ return [...(table.context?[["Calculation context",table.context],[]]:[]),table.columns,...table.rows].map(row=>row.map(value=>{const s=spreadsheetCell(value);return kind==='csv'||/[\t\r\n"]/.test(s)?'"'+s.replaceAll('"','""')+'"':s;}).join(kind==='csv'?',':'\t')).join('\r\n');
 }
 
 // A GFM table is text for publishing, not spreadsheet formulas. Escape raw HTML,
@@ -35,5 +37,5 @@ export function tableText(table:ExportTable,kind:'csv'|'tsv'){
 export function markdownTable(table:ExportTable){
  const cell=(value:string|number)=>String(value).replaceAll('\\','\\\\').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replace(/([`*_\[\]])/g,'\\$1').replaceAll('|','\\|').replace(/\r\n|\r|\n/g,'<br>');
  const row=(values:(string|number)[])=>'| '+values.map(cell).join(' | ')+' |';
- return [row(table.columns),row(table.columns.map(()=>'---')),...table.rows.map(row)].join('\n');
+ return (table.context?cell(table.context)+'\n\n':'')+[row(table.columns),row(table.columns.map(()=>'---')),...table.rows.map(row)].join('\n');
 }
