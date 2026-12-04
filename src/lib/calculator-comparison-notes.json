@@ -14,13 +14,83 @@
     ]
   },
   "credit-card-minimum-payment": {
-    "heading": "Compare the payment rule, not just the payoff date",
+    "heading": "Compare credit card calculators by the payment question",
     "paragraphs": [
       "Choose the minimum-payment percentage, dollar floor and whether monthly interest is added to the percentage amount. The calculator recalculates the minimum as the balance falls, then adds your selected fixed extra amount. This is different from keeping the total monthly payment fixed.",
       "For a hypothetical $5,000 balance at 24% APR, a 2% minimum plus interest and a $25 floor, minimum-only payments take 138 months and produce $4,625.07 in modeled interest. Adding $50 above each recalculated minimum reduces that to 53 months and $2,273.94 in interest.",
       "These examples use APR divided by twelve for monthly interest, with no new purchases, fees or rate changes. Your issuer may use daily accrual, different minimum rules and statement rounding. Match those assumptions before comparing calculators, and use your statement for the actual minimum due."
     ],
-    "sources": []
+    "sources": [
+      {
+        "href": "https://www.dinkytown.net/java/credit-card-minimum-payment-calculator.html",
+        "label": "Dinkytown: minimum-payment definitions"
+      },
+      {
+        "href": "https://www.calculator.net/credit-card-calculator.html",
+        "label": "Calculator.net: credit-card calculator"
+      }
+    ],
+    "comparison": {
+      "introduction": "See how three payment strategies change your payoff time and interest—with adjustable minimum-payment rules and monthly schedules. A declining minimum plus a fixed extra amount is different from a fixed total monthly payment.",
+      "caption": "Credit card calculator tasks and documented assumptions reviewed December 4, 2026",
+      "headers": [
+        "Question or feature",
+        "CalculatorFree",
+        "Dinkytown minimum-payment page",
+        "Calculator.net credit-card page"
+      ],
+      "rows": [
+        [
+          "Main question",
+          "Compare three payment strategies for one balance",
+          "Docs: payoff using declining minimum payments",
+          "Form: fixed-payment payoff or payment for a chosen deadline"
+        ],
+        [
+          "Minimum-payment controls",
+          "Percentage, dollar floor and optional monthly interest",
+          "Docs: percentage with a stated $15 floor; floor editability unverified",
+          "Percentage shortcuts visible; changing-minimum behavior and floor unverified"
+        ],
+        [
+          "Extra versus fixed total",
+          "Separate minimum-plus-extra and fixed-total paths",
+          "Other payment paths unverified",
+          "Fixed-total input visible; fixed-extra path unverified"
+        ],
+        [
+          "Comparison detail",
+          "Full monthly schedules for supported paths",
+          "Docs describe payoff details and totals; interactive report unverified",
+          "Schedule and export behavior unverified in this review"
+        ],
+        [
+          "Deadline calculation",
+          "Available in our separate Single Credit Card Payoff tool",
+          "Unverified",
+          "Deadline inputs visible on this page"
+        ]
+      ],
+      "evidenceNote": "Feature review: December 4, 2026. Docs identifies published documentation; Form identifies visible controls. Unverified does not mean unavailable. This review does not rank numerical accuracy.",
+      "sections": [
+        {
+          "heading": "Where CalculatorFree may help",
+          "text": "Use Compare Payment Strategies to view minimum-only, minimum-plus-extra and fixed-total payments with the same starting balance and APR. Match the first payment, or enter a fixed total amount. Matching the first payment does not make later payments or lifetime budgets equal."
+        },
+        {
+          "heading": "Scope to match before using a result",
+          "text": "This is a monthly, single-balance estimate with no new purchases, fees, promotional rate changes or multiple APR balances. Interest uses the opening balance and APR divided by 12. Fractional cents are retained internally. Use your statement for the actual amount due."
+        },
+        {
+          "heading": "Need a payment for a deadline?",
+          "text": "This is a separate tool; a percentage shortcut does not by itself establish a changing-minimum schedule.",
+          "link": {
+            "href": "/single-credit-card-payoff-calculator",
+            "label": "Single Credit Card Payoff Calculator"
+          }
+        }
+      ]
+    }
   },
   "coast-fire": {
     "heading": "Compare Coast FIRE calculators by the question you need to answer",

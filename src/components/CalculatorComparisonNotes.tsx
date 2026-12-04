@@ -1,9 +1,19 @@
 import notesByCalculator from '@/lib/calculator-comparison-notes.json';
 
+type Comparison = {
+  introduction: string;
+  caption: string;
+  headers: string[];
+  rows: string[][];
+  evidenceNote: string;
+  reference?: {heading: string; href: string; label: string; text: string};
+  sections: {heading: string; text: string; link?: {href: string; label: string}}[];
+};
+
 export default function CalculatorComparisonNotes({ id }: { id: string }) {
   const notes = notesByCalculator[id as keyof typeof notesByCalculator];
   if (!notes) return null;
-  const comparison = 'comparison' in notes ? notes.comparison : undefined;
+  const comparison: Comparison | undefined = 'comparison' in notes ? notes.comparison : undefined;
 
   return (
     <section
@@ -31,8 +41,10 @@ export default function CalculatorComparisonNotes({ id }: { id: string }) {
         <p key={source.href}><a href={source.href}>{source.label}</a></p>
       ))}
       {comparison && <>
-        <h3>{comparison.reference.heading}</h3>
-        <p><a href={comparison.reference.href}>{comparison.reference.label}</a> {comparison.reference.text}</p>
+        {comparison.reference && <>
+          <h3>{comparison.reference.heading}</h3>
+          <p><a href={comparison.reference.href}>{comparison.reference.label}</a> {comparison.reference.text}</p>
+        </>}
         {comparison.sections.map(section => <section key={section.heading}>
           <h3>{section.heading}</h3><p>{section.text}</p>
           {'link' in section && section.link && <p><a href={section.link.href}>{section.link.label}</a></p>}
