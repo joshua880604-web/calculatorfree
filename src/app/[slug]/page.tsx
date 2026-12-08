@@ -36,7 +36,6 @@ export function generateStaticParams() {
   return [
     ...calculators.map((c) => ({ slug: routeFor(c.id).slice(1) })),
     ...categoryPages.filter(page=>!calculators.some(c=>routeFor(c.id)===page.path)).map(page=>({slug:page.path.slice(1)})),
-    { slug: "financial-calculator.html" },
     { slug: "about.html" },
     { slug: "privacy.html" },
     { slug: "disclaimer.html" },
