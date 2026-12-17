@@ -14,7 +14,8 @@ export default function InterestExamples({ id }: { id: string }) {
     return (
       <section className="search-tasks" aria-labelledby="interest-apy-example">
         <h2 id="interest-apy-example">How to enter a bank’s APY</h2>
-        <p>APY is the effective annual yield and already includes compounding. To model a stated <strong>5% APY</strong>, enter 5% and select <strong>Annually</strong>. A $10,000 starting balance grows to <strong>$10,500.00</strong> after one year with no deposits, withdrawals, fees or taxes.</p>
+        <p>A $10,000 deposit at <strong>5% APY</strong> earns <strong>$500.00</strong> in one year and ends at <strong>$10,500.00</strong>, assuming a constant rate and no withdrawals, additional deposits, fees or taxes. Enter 10,000 as the starting amount, 5% as the rate and select <strong>Annually</strong>. APY already includes compounding.</p>
+        <p>Read <strong>Net investment earnings</strong> in the result for the interest earned. Ending balance includes the money you put in as well as the earnings.</p>
         <p>Entering 5% and selecting Monthly treats 5% as a nominal annual rate compounded monthly. That gives <strong>$10,511.62</strong> in the same example. Check whether the bank quotes an APY or a nominal rate before choosing a frequency.</p>
         <p><SiteLink href={apyExample}>Try the 5% APY example</SiteLink></p>
         <p><SiteLink href={convertApy}>Convert 5% APY to an equivalent nominal rate for monthly compounding</SiteLink></p>
