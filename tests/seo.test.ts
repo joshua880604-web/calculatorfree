@@ -287,3 +287,4 @@ wordingReviewDates['/credit-card-minimum-payment-calculator.html']='2026-12-04';
 wordingReviewDates['/investment-fee-calculator.html']='2026-12-04';
 
 for(const path of ['/credit-card-minimum-payment-calculator.html','/amortization-calculator.html','/boat-loan-calculator.html'])wordingReviewDates[path]='2026-12-17';
+for(const path of ['/interest-calculator.html','/compound-interest-calculator.html','/simple-interest-calculator.html'])wordingReviewDates[path]='2026-12-17';

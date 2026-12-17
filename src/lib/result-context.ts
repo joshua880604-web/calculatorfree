@@ -113,11 +113,16 @@ export function resultContext(id:string,mode:string,values:Values,result:Result)
 
 export function inputHint(id:string,mode:string,key:string):string|undefined {
  const hints:Record<string,Record<string,string>>={
+  'interest:accumulation':{rate:'For a quoted APY, enter the APY and set Compounding to Annually. For a nominal rate, select its stated frequency.'},
+  'compound-interest:conversion':{from:'If you start from an APY, choose Annually to treat it as the effective annual yield.'},
   'loan:amortized':{rate:'Enter the annual nominal interest rate, not a lender APR that includes fees.',compound:'How often interest compounds. This can differ from how often you make payments.',pay:'How often you pay. The result is a payment for this frequency.'},
   'compound-interest:growth':{rate:'Annual nominal rate; the compounding selection determines the effective yield.',annual:'An additional yearly deposit, separate from the monthly contribution.',timing:'Beginning deposits earn interest during the deposit period; end deposits start earning afterward.',tax:'Modeled tax on positive interest, charged at each year end. This is not a full investment tax model.'},
   'retirement:required':{other:'Monthly income at retirement, not annual income. This model assumes it rises with inflation afterward.',replacement:'Use the unit selected below: a percentage of projected final income or dollars per year at retirement.',saving:'Use the savings unit selected below. This contributes to the projected balance, not the target balance.'},
   'retirement:saving':{target:'Desired account balance at retirement, in future dollars.',return:'Effective annual return. Monthly growth is converted from this annual rate.'},
   'income-tax:federal':{year:'Use the year the income was earned; deduction and tax rules vary by tax year.',withheld:'Tax already paid through federal withholding. It reduces the amount owed or increases a refund; it does not reduce the tax liability itself.'},
  };
+ if(id==='simple-interest'&&key==='rate_unit')return mode==='rate'
+  ? 'Select the period for the rate you want to find. For an annual rate on an 18-month term, choose Annual here and Months for Time unit.'
+  : 'Match the period of the quoted rate. An annual rate can still be used with a term measured in months or days.';
  return hints[id+':'+mode]?.[key];
 }

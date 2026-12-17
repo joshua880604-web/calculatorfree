@@ -7,6 +7,7 @@ import BlogSnippetKit from '@/components/BlogSnippetKit';
 import About from '@/components/About';
 import FinancialDisclaimer from '@/components/FinancialDisclaimer';
 import FinancingExamples from "@/components/FinancingExamples";
+import InterestExamples from "@/components/InterestExamples";
 
 import SiteLink from "@/components/SiteLink";
 import Breadcrumb from '@/components/Breadcrumb';
@@ -212,6 +213,7 @@ export default async function Page({
             <span className="calculator-end-marker" data-calculator-end aria-hidden="true" />
             <CalculatorDisclaimer id={c.id}/>
             <FinancingExamples id={c.id}/>
+            <InterestExamples id={c.id}/>
             <BlogSnippetKit id={c.id} title={c.title} path={routeFor(c.id)}/>
             <SearchTasks id={c.id} />
             <CalculatorGuide calculator={c} />
