@@ -486,5 +486,8 @@ recordWordingUpdate('/coast-fire-calculator.html','2026-12-04');
 // Named credit-card comparison and payment-strategy scope were reviewed today.
 recordWordingUpdate('/credit-card-minimum-payment-calculator.html','2026-12-04');
 
+// Worked examples and statement-reading guidance for the three financing tools.
+for(const path of ['/credit-card-minimum-payment-calculator.html','/amortization-calculator.html','/boat-loan-calculator.html'])recordWordingUpdate(path,'2026-12-17');
+
 // Sourced investment-fee comparisons and model-scope guidance were reviewed today.
 recordWordingUpdate('/investment-fee-calculator.html','2026-12-04');

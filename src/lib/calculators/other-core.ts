@@ -1020,7 +1020,7 @@ const boat = tool(
       return result;
     },
   })),
-  "Calculate boat loan payments or a boat price from a monthly financing budget.",
+  "Estimate your monthly boat loan payment and total interest, or work backward from a loan payment budget to a boat price.",
 );
 const lease = tool(
   "lease",

@@ -28,5 +28,5 @@ export const cardMinimumCalculator=tool('credit-card-minimum-payment',[{id:'mini
  {...num('floor','Minimum dollar payment floor',25,'$'),max:1e9,hint:'The minimum is at least this amount, unless the total owed is smaller.'},
  {...select('interest_extra','Add monthly interest to the percentage amount?',['Yes','No'],'Yes'),hint:'Yes: percent of opening balance plus interest. No: percent of opening balance alone. The dollar floor applies to the combined minimum.'},
  {...num('extra','Extra above each monthly minimum',0,'$'),max:1e9,hint:'A fixed extra amount on top of the changing minimum, not a fixed total payment.'}
- ],calculate:cardMinimumResult}], 'Use this free credit card minimum payment calculator to estimate the first payment, payoff time and interest. Compare minimum-only payments with paying a little extra each month.');
+ ],calculate:cardMinimumResult}], 'Estimate your credit card minimum from your balance, APR and card agreement. See how the payment changes over time and what extra payments do to the payoff date.');
 cardMinimumCalculator.modes.push(creditMinimumComparisonModeDefinition(cardMinimumCalculator.modes[0].fields));

@@ -418,7 +418,7 @@ const amortization = tool(
       },
     },
   ],
-  "View the principal and interest breakdown for every loan payment.",
+  "Build a monthly loan or mortgage amortization schedule. See principal, interest and remaining balance, and compare payoff dates with extra payments.",
 );
 const payoffModes = ["remaining", "known"].flatMap((info) =>
   ["extra", "normal", "biweekly", "all"].map((method): Mode => ({

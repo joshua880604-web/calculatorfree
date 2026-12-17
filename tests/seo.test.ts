@@ -285,3 +285,5 @@ wordingReviewDates['/credit-card-minimum-payment-calculator.html']='2026-12-04';
 
 // Named investment-fee comparison copy changed only this page.
 wordingReviewDates['/investment-fee-calculator.html']='2026-12-04';
+
+for(const path of ['/credit-card-minimum-payment-calculator.html','/amortization-calculator.html','/boat-loan-calculator.html'])wordingReviewDates[path]='2026-12-17';
