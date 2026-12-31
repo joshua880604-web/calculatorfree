@@ -34,6 +34,7 @@ const titles: Record<string, string> = {
 };
 // Page summaries describe the supported task without changing search-mode labels.
 const descriptions: Record<string,string> = {
+ amortization:'Build a monthly loan or mortgage amortization schedule. See principal, interest and balance, compare extra payments and download your schedule as a CSV.',
  'credit-card-minimum-payment':'Calculate your credit card minimum payment from your balance, APR and card terms. See 0% APR examples and compare minimum, extra and fixed payments.',
  'boat-loan':'Estimate boat loan payments, total interest and an amortization schedule. Include down payment, trade-in and entered taxes or fees; rates are assumed.',
  'down-payment':'Calculate a home down payment plus entered closing costs. Or use available cash to solve for a home price or down-payment percentage.',
@@ -209,6 +210,10 @@ export function calculatorSchema(calc: Calculator, config = siteConfig()) {
       mainEntity: { "@id": url + "#calculator" },
       isPartOf: { "@type": "WebPage", url: absoluteURL(directoryPath, config) },
       hasPart: calc.directory ? undefined : [
+        ...(calc.id === "amortization" ? [
+          { "@type": "WebPageElement", "@id": url + "#schedule-example-heading", name: "How to calculate mortgage amortization month by month" },
+          { "@type": "WebPageElement", "@id": url + "#first-year-extra-payments", name: "What if I pay $100 extra each month instead of $1,200 at year-end?" },
+        ] : []),
         ...(calc.id === "credit-card-minimum-payment" ? [
           { "@type": "WebPageElement", "@id": url + "#minimum-payment-example-heading", name: "How do I work out the minimum payment on my credit card?" },
           { "@type": "WebPageElement", "@id": url + "#zero-apr-minimum", name: "What is the minimum payment on a 0% credit card?" },
@@ -498,3 +503,4 @@ for(const path of ['/interest-calculator.html','/compound-interest-calculator.ht
 recordWordingUpdate('/investment-fee-calculator.html','2026-12-04');
 
 recordWordingUpdate('/credit-card-minimum-payment-calculator.html','2026-12-31');
+recordWordingUpdate('/amortization-calculator.html','2026-12-31');

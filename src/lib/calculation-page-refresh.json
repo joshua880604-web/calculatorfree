@@ -543,15 +543,15 @@
   "amortization": {
     "questions": [
       {
-        "question": "Is the installment all principal?",
-        "answer": "No. Interest is charged on the opening balance; the remainder of the payment reduces principal."
+        "question": "How do I download my full amortization schedule?",
+        "answer": "After calculating, select View monthly schedule and then Download CSV. The file includes all payments, even if the screen shows only the first 36. Select Yearly before downloading for annual totals."
       },
       {
-        "question": "Does an implied loan rate include fees?",
-        "answer": "Only cash flows entered in the model affect the result. It is not a regulatory APR disclosure."
+        "question": "Why might my payment differ from my mortgage statement?",
+        "answer": "Compare the principal and interest on your statement with the scheduled amount before adding any extra payments. If you have prepaid principal, your lender may have kept the original payment. This calculator estimates a new payment from the balance and term you enter. Escrow, daily interest and rounding can also change the amount due."
       }
     ],
-    "checkedOn": "2026-11-01"
+    "checkedOn": "2026-12-31"
   },
   "payment": {
     "questions": [

@@ -1,3 +1,4 @@
+import { FirstYearComparison } from "./AmortizationExamples";
 import content from '@/lib/repayment-comparison-content.json';
 import {calculatorPresetHref} from '@/lib/preset-links';
 import SiteLink from './SiteLink';
@@ -17,6 +18,7 @@ export default function RepaymentComparison({id,inGuide=false}:{id:string;inGuid
     <tbody>{data.rows.map(row=><tr key={row.key}><th scope="row">{row.label}</th>{row.display.map((value,i)=><td key={i}>{value}</td>)}<td><SiteLink href={calculatorPresetHref(row.path,row.mode,row.values)}>Try these inputs</SiteLink></td></tr>)}</tbody>
    </table>
   </div>
+  {id === "amortization" && !inGuide && <FirstYearComparison />}
   <h3>What stays the same, and what changes?</h3>
   <ul>{data.notes.map(note=><li key={note}>{note}</li>)}</ul>
   <p><a href={data.csvPath} download>Download the comparison and complete inputs (CSV)</a>{!inGuide&&<> · <SiteLink href={data.guidePath}>Read the repayment method and examples</SiteLink></>}</p>

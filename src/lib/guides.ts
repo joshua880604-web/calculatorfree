@@ -1091,10 +1091,9 @@ for(const id of relatedCalculatorIds["cobra-cost"])relatedCalculatorIds[id]=[...
 for(const id of ['amortization','credit-card-minimum-payment'] as const){
  guides[id].summary=repaymentComparisons[id].summary;
  guides[id].examples.push(...repaymentExamples[id]);
- guides[id].checkedOn = id === 'credit-card-minimum-payment' ? priorityContent[id].updatedOn : '2026-11-19';
+ guides[id].checkedOn = id === 'credit-card-minimum-payment' ? priorityContent[id].updatedOn : calculationPageRefresh.amortization.checkedOn;
 }
 guides.amortization.questions.push(
- {question:'Is $100 extra monthly the same as $1,200 extra at year-end?',answer:'They use the same annual extra budget for a complete year, but the timing differs. Earlier principal reduction changes interest. In the stated $100,000, 6%, ten-year example, the monthly-extra plan ends in 107 payments and the yearly-extra plan in 108. Their final-year extra amounts can differ because the final payment is capped.'},
  {question:'Does Payment per period include my first extra payment?',answer:'In this calculator that figure is the first actual modeled payment, including extra principal due that month. It is not always the scheduled principal-and-interest amount. Read the period-by-period table to distinguish the scheduled installment, your entered extras and the capped final payment.'}
 );
 guides['credit-card-minimum-payment'].questions.push({question:'Is adding $50 above the minimum the same as paying a fixed $250?',answer:'Only their first payments match in the stated example. The changing minimum plus $50 generally falls as the balance declines, while a fixed $250 payment stays level until the final capped payment. Use the separate fixed-payment calculator to inspect that strategy; do not call it an equal-lifetime-budget comparison.'});

@@ -380,6 +380,15 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
     if(!details)return;details.open=true;
     requestAnimationFrame(()=>{details.querySelector<HTMLElement>('summary')?.focus({preventScroll:true});details.scrollIntoView({block:'center',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
   }
+  function viewMonthlySchedule() {
+    const details = workspaceRef.current?.querySelector<HTMLDetailsElement>("#amortization-schedule details");
+    if (!details) return;
+    setYearly(false);
+    details.open = true;
+    details.querySelector("summary")?.focus({ preventScroll: true });
+    details.querySelector(".table-scroll")?.scrollTo(0, 0);
+    details.parentElement?.scrollIntoView({ block: "start" });
+  }
   function download(extra?: { rows: (number | string)[][]; columns: string[] }) {
     const rows = extra?.rows ?? tableRows, columns = extra?.columns ?? tableColumns;
     if (!rows || !columns) return;
@@ -512,7 +521,7 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
           ))}
           {result.rows && result.columns && !isCreditMinimumComparison(result) && (
             <>
-              <h3>Calculation details</h3>
+              <h3>{id === "amortization" ? "Amortization schedule" : "Calculation details"}</h3>
               {id === "401k" && mode.id === "projection" && <p className="result-note">Each row represents one projection year. Age is your age at year end; salary and contributions apply to that year. Balance is the account total after annual growth and year-end contributions. Amounts are in USD.</p>}
               <p className="table-help">Scroll horizontally or vertically to see more. Download CSV for the complete schedule.</p>
               {result.annualRows && (
@@ -603,6 +612,7 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
   return (
     <>
       <div className={"calculator-intro-row"+(motherCopy?" mother-page-intro":"")}><p className="intro">{motherCopy?.intro??calc.intro}
+        {id === "amortization" && <> <SiteLink href="#schedule-example-heading">See the first two payments on a $100,000 loan</SiteLink></>}
         {id === "credit-card-minimum-payment" && <> <SiteLink href="#minimum-payment-example-heading">How to work it out</SiteLink> · <SiteLink href="#zero-apr-minimum">0% APR example</SiteLink></>}
       </p>{enhancedSharing?<div className="calculator-utility-actions enhanced-sharing-actions"><FavoriteButton id={id}/><button type="button" className="calculator-share-launch" aria-haspopup="dialog" onClick={()=>setShareTab('Share')}>Share / Export</button></div>:<FavoriteButton id={id}/>}</div>
       {shareTab&&enhancedSharing&&<ShareToolsDialog key={shareTab} initialTab={shareTab} id={id} title={calc.title} path={routeFor(id)} mode={mode} values={values} result={result} fields={visible} onClose={closeShare}/>}
@@ -819,6 +829,9 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
             {summary.details.map(m => <div className="metric" key={m.label}><span>{m.label}</span><strong>{formatMetric(m)}</strong></div>)}
           </details>}
           <div className="result-actions">
+            {id === "amortization" && Boolean(result.rows?.length) && (
+              <button type="button" aria-controls="amortization-schedule" onClick={viewMonthlySchedule}>View monthly schedule</button>
+            )}
             {enhancedSharing?(!showResultShare&&<button type="button" onClick={()=>setShareTab('Share')}>Share / Export</button>):<button onClick={() => window.print()}>Print</button>}
             {result.rows && !wideReports && !enhancedSharing && <button onClick={() => download()}>Download CSV</button>}
           </div>
@@ -836,7 +849,7 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
         {id === "mortgage-recast" && result.additionalTables?.[0] && <RecastComparison table={result.additionalTables[0]} onDownload={() => download(result.additionalTables![0])}/>}
         {incomeTimeline?<CoastIncomeResults values={values} result={result} onDownload={download}/>:<ResultTrend key={mode.id + "-chart"} id={id} mode={mode.id} values={values} result={result} wide report/>}
         {prominentTables&&Boolean(result.additionalTables?.length)&&<section className="workspace-report" aria-label="Comparison and reconciliation tables"><ResultTables tables={result.additionalTables!} onDownload={download}/></section>}
-        <section className="workspace-report workspace-report-details" aria-label="Calculation details">
+        <section id={id === "amortization" ? "amortization-schedule" : undefined} className="workspace-report workspace-report-details" aria-label="Calculation details">
           {calculationDetails}
         </section>
       </>}
@@ -848,13 +861,15 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
       {id === "mortgage" && shortcuts.length > 0 && <nav className="task-shortcuts" aria-label="Calculation shortcuts">{shortcuts.map(task=><button type="button" key={task.keyword} onClick={()=>openShortcut(task)}>{task.keyword}</button>)}</nav>}
       <section className="explanation">
         <h2>How to use this calculator</h2>
-        <p>
+        {id === "amortization" ? (
+          <p>For an existing loan, use the unpaid principal and the number of years and months left. Leave extra payments at zero for a baseline. Select Calculate, then View monthly schedule. To compare plans, download the CSV before changing the extra payment amount or start month.</p>
+        ) : <p>
           {mode.description} Enter amounts in the units shown, select the
           applicable options, and click Calculate.{" "}
           {id === "vat" || (id === "commission" && mode.id === "any-two")
             ? "Use Clear to empty the fields."
             : "Use Reset to restore the starting values."}
-        </p>
+        </p>}
         <h3>Calculation formula</h3>
         <p className="formula">{mode.formula}</p>
         {!compactReadingIds.includes(id)&&<><h3>Assumptions and accuracy</h3>

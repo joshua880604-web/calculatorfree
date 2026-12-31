@@ -29,3 +29,26 @@
   .card-minimum-examples table { font-size: .875rem; }
   .card-minimum-examples :is(th, td) { padding: .5rem .25rem; }
 }
+
+.amortization-example :is(h2, h3), #amortization-schedule { scroll-margin-top: 5rem; }
+.amortization-example .table-scroll { max-width: 100%; border-radius: 8px; }
+.amortization-example table {
+  white-space: normal;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.amortization-example caption { text-align: left; padding: .75rem; font-weight: 600; }
+.amortization-example th { position: static; }
+.amortization-example th, .amortization-example th a { overflow-wrap: normal; }
+.amortization-example td { white-space: nowrap; }
+.amortization-example tbody th { background: inherit; color: inherit; font-weight: 500; }
+html[data-theme="classic-blue"] .amortization-example .table-scroll tbody th {
+  background: #fff;
+  border-color: #ccc;
+  color: #003366;
+}
+.amortization-example tbody a { display: block; padding-block: .4rem; text-decoration: underline; }
+@media (max-width: 480px) {
+  .amortization-example table { font-size: .875rem; }
+  .amortization-example :is(th, td) { padding: .5rem .25rem; }
+}
