@@ -1,29 +1,10 @@
+import CardMinimumExamples from "./CardMinimumExamples";
 import SiteLink from "./SiteLink";
 import { routeFor } from "@/lib/catalog";
 import { calculatorPresetHref } from "@/lib/preset-links";
 
 export default function FinancingExamples({ id }: { id: string }) {
-  if (id === "credit-card-minimum-payment") {
-    const zeroAprExample = calculatorPresetHref(routeFor(id), "minimum", {
-      principal: 3000,
-      rate: 0,
-      minimum: 2,
-      floor: 25,
-      interest_extra: "Yes",
-      extra: 0,
-    });
-    return (
-      <section className="search-tasks repayment-task-links" aria-labelledby="minimum-payment-example-heading">
-        <h2 id="minimum-payment-example-heading">How much is my credit card minimum payment?</h2>
-        <p>Use your statement balance and the APR that applies to it. Check your card agreement for the percentage, dollar floor and whether to add interest. With an example rule of 2% of the opening balance plus interest and a $25 floor, a $3,000 balance at 24% APR gives a first modeled minimum of <strong>$120</strong>. That is $60 toward principal and $60 in interest. Use the minimum due on your statement for the actual payment.</p>
-        <h3>What is the minimum payment on a 0% credit card?</h3>
-        <p>The same balance at 0% APR starts at <strong>$60</strong> under that example rule. Paying the recalculated minimum for 12 months leaves $2,354.15, while paying a fixed $250 each month clears the balance in 12 months. Both estimates assume 0% throughout the year and no new spending or fees.</p>
-        <p>Check when your offer ends and which balance it covers. For a full transfer, use the <SiteLink href={routeFor("balance-transfer")}>balance transfer calculator</SiteLink> to model the fee, balance at expiry and later APR.</p>
-        <p><SiteLink href={zeroAprExample}>Try the 0% APR example</SiteLink></p>
-        <p><SiteLink href="https://www.moneyhelper.org.uk/en/everyday-money/credit/deciding-whether-to-transfer-your-credit-card-balance">MoneyHelper guidance on balance transfer promotions</SiteLink></p>
-      </section>
-    );
-  }
+  if (id === "credit-card-minimum-payment") return <CardMinimumExamples />;
 
   if (id === "amortization") {
     return (

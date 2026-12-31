@@ -581,7 +581,7 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
               )}
             </>
           )}
-          {!prominentTables && <ResultTables tables={result.additionalTables?.filter((_, index) => !['coast-fire','lean-fire','fat-fire','debt-snowball','debt-avalanche'].includes(id) && (id !== "mortgage-recast" || index !== 0))??[]} onDownload={download} label={id==='credit-card-minimum-payment'&&isCreditMinimumComparison(result)?'Download monthly schedule CSV':id==='coast-fire'?'Download comparison CSV':id==='balance-transfer'?'Download repayment CSV':['inventory-turnover','sba-loan','cd-ladder','npv','lease-vs-buy-car','mortgage-comparison','1031-exchange','home-maintenance-cost','vacancy-rate','credit-utilization','dca','rule-of-72','capital-gains-tax'].includes(id)?'Download comparison CSV':'Download retirement CSV'}/>}
+          {!prominentTables && <ResultTables tables={result.additionalTables?.filter((_, index) => !['coast-fire','lean-fire','fat-fire','debt-snowball','debt-avalanche'].includes(id) && (id !== "mortgage-recast" || index !== 0))??[]} onDownload={download} label={id==='credit-card-minimum-payment'&&isCreditMinimumComparison(result)?'Download monthly schedule CSV':['coast-fire','credit-card-minimum-payment'].includes(id)?'Download comparison CSV':id==='balance-transfer'?'Download repayment CSV':['inventory-turnover','sba-loan','cd-ladder','npv','lease-vs-buy-car','mortgage-comparison','1031-exchange','home-maintenance-cost','vacancy-rate','credit-utilization','dca','rule-of-72','capital-gains-tax'].includes(id)?'Download comparison CSV':'Download retirement CSV'}/>}
 
           </CalculationDetails>
   );
@@ -602,7 +602,9 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
   const reviewGroups=inputReviewGroups(id,mode.id,visible,advanced);
   return (
     <>
-      <div className={"calculator-intro-row"+(motherCopy?" mother-page-intro":"")}><p className="intro">{motherCopy?.intro??calc.intro}</p>{enhancedSharing?<div className="calculator-utility-actions enhanced-sharing-actions"><FavoriteButton id={id}/><button type="button" className="calculator-share-launch" aria-haspopup="dialog" onClick={()=>setShareTab('Share')}>Share / Export</button></div>:<FavoriteButton id={id}/>}</div>
+      <div className={"calculator-intro-row"+(motherCopy?" mother-page-intro":"")}><p className="intro">{motherCopy?.intro??calc.intro}
+        {id === "credit-card-minimum-payment" && <> <SiteLink href="#minimum-payment-example-heading">How to work it out</SiteLink> · <SiteLink href="#zero-apr-minimum">0% APR example</SiteLink></>}
+      </p>{enhancedSharing?<div className="calculator-utility-actions enhanced-sharing-actions"><FavoriteButton id={id}/><button type="button" className="calculator-share-launch" aria-haspopup="dialog" onClick={()=>setShareTab('Share')}>Share / Export</button></div>:<FavoriteButton id={id}/>}</div>
       {shareTab&&enhancedSharing&&<ShareToolsDialog key={shareTab} initialTab={shareTab} id={id} title={calc.title} path={routeFor(id)} mode={mode} values={values} result={result} fields={visible} onClose={closeShare}/>}
       {id !== "mortgage" && (!motherCopy || shortcuts.some(task=>task.values)) && shortcuts.length > 0 && <nav className={"task-shortcuts"+(mobileShortcuts?" mobile-task-shortcuts":"")} aria-label="Calculation shortcuts">{shortcuts.map(task=><button type="button" key={task.keyword} onClick={()=>openShortcut(task)}>{task.keyword}</button>)}</nav>}
       {modes.length > 1 && (

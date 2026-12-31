@@ -10,3 +10,22 @@
 .repayment-task-links ul { padding-left: 1.25rem; }
 .repayment-task-links li { margin: .75rem 0; }
 .repayment-task-links a { display: inline; margin: 0; }
+
+.card-minimum-examples table {
+  white-space: normal;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.card-minimum-examples caption {
+  text-align: left;
+  padding-block: .5rem;
+  font-weight: 600;
+}
+.card-minimum-examples th { position: static; }
+.card-minimum-examples td { white-space: nowrap; }
+.card-minimum-examples td a { display: block; padding-block: .25rem; }
+.card-minimum-examples :is(h2, h3) { scroll-margin-top: 5rem; }
+@media (max-width: 480px) {
+  .card-minimum-examples table { font-size: .875rem; }
+  .card-minimum-examples :is(th, td) { padding: .5rem .25rem; }
+}

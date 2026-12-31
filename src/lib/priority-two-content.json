@@ -248,7 +248,7 @@
     ]
   },
   "credit-card-minimum-payment": {
-    "updatedOn": "2026-10-30",
+    "updatedOn": "2026-12-31",
     "summary": "A minimum payment is an amount due for a billing cycle, not a fixed plan to clear a card quickly. This free calculator estimates your selected rule, follows the changing minimum as a balance falls and compares paying extra. Enter the rule from your agreement; the result cannot replace the amount due on your issuer’s statement.",
     "scope": "One USD card balance, one constant APR and user-selected opening-balance percentage rule. Interest is APR/12 times opening balance; it may be added to the percentage amount before applying a dollar floor. Extra is added to each changing minimum. No fees, new purchases, multiple APR balances, daily billing dates, grace periods or promotional expirations. Internal values retain fractional cents. Unsupported non-amortizing or over-100-year paths raise an error.",
     "sources": [
@@ -317,40 +317,50 @@
         "anchor": "use-card-minimum-formula",
         "queries": [
           "how is credit card minimum payment calculated",
-          "how to calculate minimum payment on credit card"
+          "how to calculate minimum payment on credit card",
+          "how to work out minimum payment on credit card",
+          "how to calculate your minimum credit card payment"
         ],
-        "question": "How is the credit card minimum payment calculated?",
-        "answer": "In this model, calculate a percentage of the opening balance and optionally add monthly interest. Compare that amount with the dollar floor and use the larger, capped at the amount owed. This is one selectable approximation; an issuer may use a different balance definition, fees and rounding.",
+        "question": "How do I calculate my next minimum payment?",
+        "answer": "Start with the balance left after your last payment. If $2,940 remains at 24% APR, the next month’s estimated interest is $58.80. A 2% rule plus interest adds another $58.80, so the second minimum is $117.60 with a $25 floor. This assumes no new spending or fees.",
         "links": [
           {
-            "id": "credit-card",
-            "mode": "payment",
-            "label": "Test a fixed total monthly payment"
-          },
-          {
-            "id": "debt-snowball",
-            "mode": "snowball",
-            "label": "Plan repayment across multiple debts"
+            "id": "credit-card-minimum-payment",
+            "mode": "minimum",
+            "label": "Check month 2 of the $3,000 schedule",
+            "values": {
+              "principal": "3000",
+              "rate": "24",
+              "minimum": "2",
+              "floor": "25",
+              "interest_extra": "Yes",
+              "extra": "0"
+            }
           }
         ]
       },
       {
         "anchor": "use-card-minimum-find-rule",
         "queries": [
-          "how do i find my credit card minimum payment"
+          "how do i find my credit card minimum payment",
+          "what percentage is minimum payment on credit card",
+          "what percentage is the minimum payment on a credit card"
         ],
-        "question": "Where do I find my actual minimum-payment rule?",
-        "answer": "Check your current statement and cardmember agreement. Enter your own percentage, floor and interest treatment. Brand names alone are not enough to choose a rule, so this tool has no issuer preset and does not retrieve your account.",
+        "question": "What percentage should I enter for the minimum payment?",
+        "answer": "Use the percentage in your agreement. Dividing the minimum due by your balance can be misleading. A $25 minimum on $500 looks like 5%, but it can come from a 2% rule with a $25 floor. Check whether the agreement adds interest or fees separately.",
         "links": [
           {
-            "id": "credit-card",
-            "mode": "payment",
-            "label": "Test a fixed total monthly payment"
-          },
-          {
-            "id": "debt-snowball",
-            "mode": "snowball",
-            "label": "Plan repayment across multiple debts"
+            "id": "credit-card-minimum-payment",
+            "mode": "minimum",
+            "label": "See why a $25 floor applies on $500",
+            "values": {
+              "principal": "500",
+              "rate": "0",
+              "minimum": "2",
+              "floor": "25",
+              "interest_extra": "Yes",
+              "extra": "0"
+            }
           }
         ]
       },
@@ -360,17 +370,20 @@
           "how long to pay off credit card with minimum payments"
         ],
         "question": "How long will it take to pay off a card with minimum payments?",
-        "answer": "It depends on the balance, APR, floor and percentage rule. Calculate to see a month-by-month schedule and total interest. The minimum can fall as debt falls, which can make repayment much longer than maintaining the first payment as a fixed monthly amount.",
+        "answer": "A $5,000 balance at 24% APR takes 138 months to repay with a 2% minimum plus monthly interest and a $25 floor. The first payment is $200, but the next is $196. With no new spending, fees or rate changes, estimated interest totals $4,625.07.",
         "links": [
           {
-            "id": "credit-card",
-            "mode": "payment",
-            "label": "Test a fixed total monthly payment"
-          },
-          {
-            "id": "debt-snowball",
-            "mode": "snowball",
-            "label": "Plan repayment across multiple debts"
+            "id": "credit-card-minimum-payment",
+            "mode": "minimum",
+            "label": "Follow the 138 monthly payments",
+            "values": {
+              "principal": "5000",
+              "rate": "24",
+              "minimum": "2",
+              "floor": "25",
+              "interest_extra": "Yes",
+              "extra": "0"
+            }
           }
         ]
       },
@@ -379,18 +392,23 @@
         "queries": [
           "paying more than minimum credit card payment calculator"
         ],
-        "question": "What happens if I pay more than the minimum?",
-        "answer": "The selected extra is added to every recalculated minimum. The comparison table tests minimum only and several extra amounts with the same APR and balance. This does not hold the total payment constant. Use the fixed-payment tool if that is your intended budget.",
+        "question": "How much interest could I save by paying $50 extra?",
+        "answer": "On $5,000 at 24% APR, adding $50 to each 2% minimum plus interest cuts estimated interest from $4,625.07 to $2,273.94. That saves $2,351.13 and reduces repayment from 138 to 53 months. Both plans assume a $25 floor and no new charges.",
         "links": [
           {
-            "id": "credit-card",
-            "mode": "payment",
-            "label": "Test a fixed total monthly payment"
-          },
-          {
-            "id": "debt-snowball",
-            "mode": "snowball",
-            "label": "Plan repayment across multiple debts"
+            "id": "credit-card-minimum-payment",
+            "mode": "compare-strategies",
+            "label": "Compare the minimum, $50 extra and a fixed $250",
+            "values": {
+              "principal": "5000",
+              "rate": "24",
+              "minimum": "2",
+              "floor": "25",
+              "interest_extra": "Yes",
+              "extra": "50",
+              "fixed_basis": "Enter fixed amount",
+              "fixed_payment": "250"
+            }
           }
         ]
       },
@@ -400,37 +418,37 @@
           "does minimum payment include interest"
         ],
         "question": "Does a minimum payment include interest?",
-        "answer": "That depends on the agreement. Here Yes adds modeled monthly interest to the percentage amount before applying the floor. No uses the percentage alone before the floor. Interest is still charged in both cases; the switch changes the payment rule, not whether borrowing has interest.",
+        "answer": "Interest can be part of the payment even when the rule uses a percentage alone. With a $3,000 balance at 24% APR, a 3% payment is $90. About $60 covers interest, leaving $30 for principal. Select Yes only when the agreement adds interest on top of the percentage.",
         "links": [
           {
-            "id": "credit-card",
-            "mode": "payment",
-            "label": "Test a fixed total monthly payment"
-          },
-          {
-            "id": "debt-snowball",
-            "mode": "snowball",
-            "label": "Plan repayment across multiple debts"
+            "id": "credit-card-minimum-payment",
+            "mode": "minimum",
+            "label": "Check the $90 payment breakdown",
+            "values": {
+              "principal": "3000",
+              "rate": "24",
+              "minimum": "3",
+              "floor": "25",
+              "interest_extra": "No",
+              "extra": "0"
+            }
           }
         ]
       },
       {
         "anchor": "use-card-minimum-zero",
         "queries": [
-          "minimum payment calculator 0 apr"
+          "minimum payment calculator 0 apr",
+          "how to work out minimum payment on 0% credit card",
+          "how to calculate minimum payment on credit card 0"
         ],
-        "question": "Can I calculate a card with 0% APR?",
-        "answer": "Yes. Enter 0% and a rule that repays principal. The tool keeps that rate for the whole schedule. It does not model a promotional period ending, a balance-transfer fee or deferred interest becoming due.",
+        "question": "How do I work out the payment before my 0% offer ends?",
+        "answer": "Divide the eligible balance by the number of payments left at 0% and check the result against the minimum on each statement. For $3,000 with 12 payments left, that is $250 a month assuming no fees or new purchases. Use the offer end date to count payment dates.",
         "links": [
           {
-            "id": "credit-card",
-            "mode": "payment",
-            "label": "Test a fixed total monthly payment"
-          },
-          {
-            "id": "debt-snowball",
-            "mode": "snowball",
-            "label": "Plan repayment across multiple debts"
+            "id": "balance-transfer",
+            "mode": "transfer",
+            "label": "Model a transfer fee and the rate after the offer"
           }
         ]
       },
@@ -440,17 +458,20 @@
           "minimum payment does not cover interest"
         ],
         "question": "Why does the calculator say the payment does not cover interest?",
-        "answer": "The selected rule plus extra is too small to reduce the balance. A zero-interest, zero-payment rule also cannot repay a positive balance. The tool reports an error rather than inventing a payoff date; increase the payment or check the rule. Paths longer than 100 years are outside its supported estimate.",
+        "answer": "A payment equal to monthly interest leaves the balance unchanged. At 24% APR, interest on $5,000 is about $100 for one month. A 2% payment alone is also $100. Check the interest setting or add an extra payment to see a payoff schedule.",
         "links": [
           {
-            "id": "credit-card",
-            "mode": "payment",
-            "label": "Test a fixed total monthly payment"
-          },
-          {
-            "id": "debt-snowball",
-            "mode": "snowball",
-            "label": "Plan repayment across multiple debts"
+            "id": "credit-card-minimum-payment",
+            "mode": "minimum",
+            "label": "Try 2% alone with $50 extra",
+            "values": {
+              "principal": "5000",
+              "rate": "24",
+              "minimum": "2",
+              "floor": "25",
+              "interest_extra": "No",
+              "extra": "50"
+            }
           }
         ]
       },
@@ -460,17 +481,12 @@
           "why is my credit card minimum payment different"
         ],
         "question": "Why is this estimate different from my statement?",
-        "answer": "Actual billing can use daily balances, different cycle lengths, fees, multiple APRs and statement rounding. This worksheet uses a constant monthly rate and no new activity. The current statement is the source for the payment you must make.",
+        "answer": "Check the balance date first. Your current balance can include purchases made after the statement closed. This estimate uses one opening balance and APR divided by 12. Daily interest, cycle length, fees, overdue amounts, separate rates and rounding can all change the bill.",
         "links": [
           {
-            "id": "credit-card",
-            "mode": "payment",
-            "label": "Test a fixed total monthly payment"
-          },
-          {
-            "id": "debt-snowball",
-            "mode": "snowball",
-            "label": "Plan repayment across multiple debts"
+            "id": "average-daily-balance",
+            "mode": "ledger",
+            "label": "Check interest using daily balances"
           }
         ]
       },
@@ -480,17 +496,12 @@
           "does paying minimum affect credit score"
         ],
         "question": "Does this calculator predict my credit score?",
-        "answer": "No. It estimates a payment path and borrowing cost. It does not model credit utilization reporting, payment history, scoring rules or lender decisions. A calculated payoff schedule is not an affordability or credit-score assessment.",
+        "answer": "No. It shows how payments affect your interest and balance. To estimate credit utilization, compare the balance reported on each card with its credit limit.",
         "links": [
           {
-            "id": "credit-card",
-            "mode": "payment",
-            "label": "Test a fixed total monthly payment"
-          },
-          {
-            "id": "debt-snowball",
-            "mode": "snowball",
-            "label": "Plan repayment across multiple debts"
+            "id": "credit-utilization",
+            "mode": "cards",
+            "label": "Calculate credit utilization across cards"
           }
         ]
       }

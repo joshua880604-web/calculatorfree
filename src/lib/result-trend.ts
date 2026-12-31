@@ -106,6 +106,11 @@ export function resultTrend(id: string, mode: string, values: Values, result: Re
     start = { x: 0, balance: firstBalance + firstPrincipal };
     title = "Remaining loan balance"; xLabel = "Payment number"; balanceLabel = "Remaining principal";
     help = "Principal remaining after each payment; interest and ownership costs are separate.";
+    if (id === "credit-card-minimum-payment") {
+      title = "Remaining credit card balance";
+      balanceLabel = "Card balance";
+      help = "Each point shows the balance after a payment. The minimum can shrink as the balance falls.";
+    }
     if (id === "pmi") help = "Underlying loan principal only. PMI premiums and cancellation scenarios appear separately in results and calculation details.";
     if (id === "biweekly-mortgage") help = "Principal after each credited biweekly payment, using 26 equal modeled periods per year. Taxes, insurance and PMI are excluded.";
     if (id === "refinance") help = "New loan principal after each payment, including any financed closing costs or cash-out. This is not the old-loan schedule.";

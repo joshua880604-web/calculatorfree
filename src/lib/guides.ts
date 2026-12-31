@@ -1091,7 +1091,7 @@ for(const id of relatedCalculatorIds["cobra-cost"])relatedCalculatorIds[id]=[...
 for(const id of ['amortization','credit-card-minimum-payment'] as const){
  guides[id].summary=repaymentComparisons[id].summary;
  guides[id].examples.push(...repaymentExamples[id]);
- guides[id].checkedOn='2026-11-19';
+ guides[id].checkedOn = id === 'credit-card-minimum-payment' ? priorityContent[id].updatedOn : '2026-11-19';
 }
 guides.amortization.questions.push(
  {question:'Is $100 extra monthly the same as $1,200 extra at year-end?',answer:'They use the same annual extra budget for a complete year, but the timing differs. Earlier principal reduction changes interest. In the stated $100,000, 6%, ten-year example, the monthly-extra plan ends in 107 payments and the yearly-extra plan in 108. Their final-year extra amounts can differ because the final payment is capped.'},

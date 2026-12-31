@@ -34,7 +34,7 @@ const titles: Record<string, string> = {
 };
 // Page summaries describe the supported task without changing search-mode labels.
 const descriptions: Record<string,string> = {
- 'credit-card-minimum-payment':'Estimate a changing credit card minimum, payoff time and interest from your rule. Compare minimum-only payments with extra above each minimum.',
+ 'credit-card-minimum-payment':'Calculate your credit card minimum payment from your balance, APR and card terms. See 0% APR examples and compare minimum, extra and fixed payments.',
  'boat-loan':'Estimate boat loan payments, total interest and an amortization schedule. Include down payment, trade-in and entered taxes or fees; rates are assumed.',
  'down-payment':'Calculate a home down payment plus entered closing costs. Or use available cash to solve for a home price or down-payment percentage.',
  'capital-gains-tax':'Use the Capital Gains Tax Calculator to estimate incremental 2025 or 2026 U.S. federal tax on a sale, including optional NIIT. See scope and exclusions.',
@@ -209,6 +209,10 @@ export function calculatorSchema(calc: Calculator, config = siteConfig()) {
       mainEntity: { "@id": url + "#calculator" },
       isPartOf: { "@type": "WebPage", url: absoluteURL(directoryPath, config) },
       hasPart: calc.directory ? undefined : [
+        ...(calc.id === "credit-card-minimum-payment" ? [
+          { "@type": "WebPageElement", "@id": url + "#minimum-payment-example-heading", name: "How do I work out the minimum payment on my credit card?" },
+          { "@type": "WebPageElement", "@id": url + "#zero-apr-minimum", name: "What is the minimum payment on a 0% credit card?" },
+        ] : []),
         ...(calc.id in guideInsights ? [
           { "@type": "WebPageElement", "@id": url + "#reading-results", name: "Reading your result" },
           { "@type": "WebPageElement", "@id": url + "#compare-scenarios", name: "Compare two scenarios" },
@@ -492,3 +496,5 @@ for(const path of ['/interest-calculator.html','/compound-interest-calculator.ht
 
 // Sourced investment-fee comparisons and model-scope guidance were reviewed today.
 recordWordingUpdate('/investment-fee-calculator.html','2026-12-04');
+
+recordWordingUpdate('/credit-card-minimum-payment-calculator.html','2026-12-31');
