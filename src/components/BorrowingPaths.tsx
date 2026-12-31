@@ -27,11 +27,9 @@ export default function BorrowingPaths({id}:{id:string}){
  </section>;
  if(id==='boat-loan')return <section className="borrowing-paths" aria-labelledby="payment-paths">
   <h2 id="payment-paths">Buying a boat or paying off an existing loan?</h2>
-  <p>For a new or used boat purchase, use Monthly Payment above with your quoted price, rate and term. Review the payment, total interest and amortization schedule. The entered interest rate is an assumption, not a live quote.</p>
-  <ul>
-   <li>Have a monthly loan budget instead of a purchase price? <SiteLink href={calculatorPresetHref(routeFor('boat-loan'),'price',{payment:700,down:10000,trade:0,tax:7,fees:500,finance:'Yes',rate:7,years:10})}>Try a $700 monthly-budget example</SiteLink> in Boat Price mode, then enter your own assumptions. Insurance, storage, fuel and maintenance are separate from that loan budget.</li>
-   <li>Already have a loan and want to pay extra? <SiteLink href={calculatorPresetHref(routeFor('repayment'),'extra-payments')}>Estimate payoff with extra payments</SiteLink> using your current loan balance, rate and regular payment. The purchase form above has no extra-payment field; check your contract for prepayment charges.</li>
-  </ul>
+  <p>For a used boat, enter the seller’s price and the rate and term offered for that boat. Check whether the lender requires a survey or insurance before closing.</p>
+  <p>Refinancing? Compare the remaining payments on the current loan with the new loan payments plus any fees paid separately. Extending the term can lower the payment while raising total cost. This purchase calculator does not compare two contracts or estimate a refinance break-even date.</p>
+  <p>To pay down an existing loan faster, <SiteLink href={calculatorPresetHref(routeFor('repayment'),'extra-payments')}>estimate payoff with extra payments</SiteLink> using the current balance, rate and regular payment. Check your contract for prepayment charges.</p>
  </section>;
  return null;
 }

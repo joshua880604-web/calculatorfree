@@ -3,7 +3,7 @@ import type { Result } from './types';
 // Read the calculated monthly row, not the form: inputs can be edited before
 // Calculate is selected, while the displayed result still belongs to the old run.
 export function firstPaymentParts(id: string, result: Result) {
-  if (!['amortization', 'credit-card-minimum-payment'].includes(id)) return null;
+  if (!['amortization', 'credit-card-minimum-payment', 'boat-loan'].includes(id)) return null;
   const row = result.rows?.[0];
   if (!row || !result.columns) return null;
   const read = (label: string) => {

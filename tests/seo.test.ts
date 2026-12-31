@@ -290,3 +290,4 @@ for(const path of ['/credit-card-minimum-payment-calculator.html','/amortization
 for(const path of ['/interest-calculator.html','/compound-interest-calculator.html','/simple-interest-calculator.html'])wordingReviewDates[path]='2026-12-17';
 wordingReviewDates['/credit-card-minimum-payment-calculator.html']='2026-12-31';
 wordingReviewDates['/amortization-calculator.html']='2026-12-31';
+wordingReviewDates['/boat-loan-calculator.html']='2026-12-31';

@@ -29,10 +29,13 @@ function MinimumBreakdown({ rule, interest }: { rule: MinimumPlan; interest: num
 export default function FirstPayment({ id, result }: { id: string; result: Result & { minimumRule?: MinimumPlan } }) {
   const parts = firstPaymentParts(id, result);
   if (!parts) return null;
+  const balanceAtFiveYears = id === 'boat-loan' ? result.rows?.[59]?.[result.columns!.indexOf('Balance')] : undefined;
   return <section className="first-payment-explanation" aria-labelledby="first-payment-heading">
     <h3 id="first-payment-heading">Your first monthly payment</h3>
     {result.minimumRule && <MinimumBreakdown rule={result.minimumRule} interest={parts.interest}/>}
     <p>Of the {usd.format(parts.payment)} payment, <strong>{usd.format(parts.interest)} is interest</strong> and <strong>{usd.format(parts.principal)} reduces principal</strong>. The balance after this payment is {usd.format(parts.balance)}.</p>
-    <p>This includes any extra payment due in the first month. Amounts are rounded to cents.</p>
+    {id === 'boat-loan'
+      ? typeof balanceAtFiveYears === 'number' && <p>After five years (60 payments), your remaining principal is <strong>{usd.format(balanceAtFiveYears)}</strong>.</p>
+      : <p>This includes any extra payment due in the first month. Amounts are rounded to cents.</p>}
   </section>;
 }

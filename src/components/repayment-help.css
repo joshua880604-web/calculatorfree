@@ -52,3 +52,42 @@ html[data-theme="classic-blue"] .amortization-example .table-scroll tbody th {
   .amortization-example table { font-size: .875rem; }
   .amortization-example :is(th, td) { padding: .5rem .25rem; }
 }
+
+.boat-examples :is(h2,h3), #boat-loan-schedule { scroll-margin-top: 5rem; }
+.boat-examples h3 { margin: 1.6rem 0 .5rem; font-size: 1.2rem; line-height: 1.3; }
+.boat-examples p { margin: .65rem 0; }
+.boat-example-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+.boat-examples .boat-example-links a {
+  padding: .5rem .8rem;
+  background: var(--surface);
+  border: 1px solid var(--module-border);
+  border-radius: var(--radius-control);
+  font-weight: 600;
+}
+.boat-examples .table-scroll { border: 1px solid var(--module-border); border-radius: var(--radius-control); }
+.boat-examples table { white-space: normal; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.boat-examples caption { padding: .75rem; text-align: left; font-weight: 600; line-height: 1.5; }
+.boat-examples :is(th,td) { position: static; padding: .7rem; border: 0; border-top: 1px solid var(--module-border); }
+.boat-examples thead th { background: var(--surface); color: var(--ink); }
+.boat-examples tbody tr:nth-child(even) { background: var(--surface); }
+.boat-examples tbody th { background: transparent; color: inherit; padding-block: 0; }
+.boat-examples tbody a { display: block; min-width: 2.5rem; text-decoration: underline; padding-block: .65rem; font-size: inherit; }
+.boat-examples td { white-space: nowrap; }
+@media (max-width: 540px) {
+  .boat-examples table { font-size: .875rem; }
+  .boat-examples :is(th,td) { padding-inline: .28rem; }
+  .boat-examples .boat-example-links a { font-size: .875rem; padding-inline: .48rem; }
+}
+@media (max-width: 365px) {
+  .boat-examples table { font-size: .8125rem; }
+  .boat-example-links { gap: .35rem; }
+  .boat-examples .boat-example-links a { font-size: .8125rem; padding-inline: .4rem; }
+  .boat-examples :is(th,td) { padding-inline: .16rem; }
+}
+
+html[data-theme="classic-blue"] .boat-examples .table-scroll tbody th {
+  background: #fff;
+  border-color: #ccc;
+  color: #003366;
+}
+html[data-theme="default"] .boat-examples a { color: #5142d9; }

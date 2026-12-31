@@ -137,6 +137,9 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
   const hasWorkspace = Boolean(workspace);
   const wideReports = hasWorkspace;
   const prominentTables = ["roth-conversion-ladder","drip","cd","apr","credit-card","self-employment-tax","barista-fire","brrrr","cash-on-cash-return","mortgage-vs-invest","house-hacking","covered-call"].includes(id);
+  const scheduleId = id === "amortization" || id === "boat-loan" ? id + "-schedule" : undefined;
+  // Keep the shared calculation and export metric keys stable.
+  const displayLabel = (label: string) => id === "boat-loan" && label === "Payment per period" ? "Monthly loan payment" : label;
   const summary = result && hasWorkspace ? workspaceMetrics(id, mode.id, result) : null;
   const tableRows =
     yearly && result?.annualRows ? result.annualRows : result?.rows;
@@ -381,7 +384,7 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
     requestAnimationFrame(()=>{details.querySelector<HTMLElement>('summary')?.focus({preventScroll:true});details.scrollIntoView({block:'center',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
   }
   function viewMonthlySchedule() {
-    const details = workspaceRef.current?.querySelector<HTMLDetailsElement>("#amortization-schedule details");
+    const details = workspaceRef.current?.querySelector<HTMLDetailsElement>("#" + scheduleId + " details");
     if (!details) return;
     setYearly(false);
     details.open = true;
@@ -521,7 +524,7 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
           ))}
           {result.rows && result.columns && !isCreditMinimumComparison(result) && (
             <>
-              <h3>{id === "amortization" ? "Amortization schedule" : "Calculation details"}</h3>
+              <h3>{scheduleId ? "Amortization schedule" : "Calculation details"}</h3>
               {id === "401k" && mode.id === "projection" && <p className="result-note">Each row represents one projection year. Age is your age at year end; salary and contributions apply to that year. Balance is the account total after annual growth and year-end contributions. Amounts are in USD.</p>}
               <p className="table-help">Scroll horizontally or vertically to see more. Download CSV for the complete schedule.</p>
               {result.annualRows && (
@@ -612,6 +615,7 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
   return (
     <>
       <div className={"calculator-intro-row"+(motherCopy?" mother-page-intro":"")}><p className="intro">{motherCopy?.intro??calc.intro}
+        {id === "boat-loan" && <> <SiteLink href="#boat-payment-example-heading">Compare payments on a $30,000 boat</SiteLink></>}
         {id === "amortization" && <> <SiteLink href="#schedule-example-heading">See the first two payments on a $100,000 loan</SiteLink></>}
         {id === "credit-card-minimum-payment" && <> <SiteLink href="#minimum-payment-example-heading">How to work it out</SiteLink> · <SiteLink href="#zero-apr-minimum">0% APR example</SiteLink></>}
       </p>{enhancedSharing?<div className="calculator-utility-actions enhanced-sharing-actions"><FavoriteButton id={id}/><button type="button" className="calculator-share-launch" aria-haspopup="dialog" onClick={()=>setShareTab('Share')}>Share / Export</button></div>:<FavoriteButton id={id}/>}</div>
@@ -747,7 +751,7 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
                 <div
                   className={i === 0 ? "metric primary" : "metric"}
                 >
-                  <span>{id === "marriage-tax" && i === 0 ? (m.value < -0.005 ? "Estimated annual tax savings after marriage" : m.value > 0.005 ? "Estimated annual additional tax after marriage" : "Estimated annual tax difference after marriage") : m.label}</span>
+                  <span>{id === "marriage-tax" && i === 0 ? (m.value < -0.005 ? "Estimated annual tax savings after marriage" : m.value > 0.005 ? "Estimated annual additional tax after marriage" : "Estimated annual tax difference after marriage") : displayLabel(m.label)}</span>
                   <strong>
                     {m.displayValue ?? (m.format === "money"
                       ? new Intl.NumberFormat("en-US", {
@@ -820,7 +824,7 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
             )}
           </div>
           {context && id !== "mortgage" && <p className="result-context">{context}</p>}
-          {summary && summary.highlights.length > 0 && <dl className="workspace-key-figures" aria-label="Key calculated figures">{summary.highlights.map(m => <div className="metric" key={m.label}><dt><span>{m.label}</span></dt><dd><strong>{formatMetric(m)}</strong></dd></div>)}</dl>}
+          {summary && summary.highlights.length > 0 && <dl className="workspace-key-figures" aria-label="Key calculated figures">{summary.highlights.map(m => <div className="metric" key={m.label}><dt><span>{displayLabel(m.label)}</span></dt><dd><strong>{formatMetric(m)}</strong></dd></div>)}</dl>}
           {context && id === "mortgage" && <p className="result-context">{context}</p>}
           {id === 'credit-card-minimum-payment' && <CreditMinimumComparison mode={mode.id} values={values} result={result}/>}
           <FirstPayment id={id} result={result}/>
@@ -829,8 +833,8 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
             {summary.details.map(m => <div className="metric" key={m.label}><span>{m.label}</span><strong>{formatMetric(m)}</strong></div>)}
           </details>}
           <div className="result-actions">
-            {id === "amortization" && Boolean(result.rows?.length) && (
-              <button type="button" aria-controls="amortization-schedule" onClick={viewMonthlySchedule}>View monthly schedule</button>
+            {scheduleId && Boolean(result.rows?.length) && (
+              <button type="button" aria-controls={scheduleId} onClick={viewMonthlySchedule}>View monthly schedule</button>
             )}
             {enhancedSharing?(!showResultShare&&<button type="button" onClick={()=>setShareTab('Share')}>Share / Export</button>):<button onClick={() => window.print()}>Print</button>}
             {result.rows && !wideReports && !enhancedSharing && <button onClick={() => download()}>Download CSV</button>}
@@ -849,7 +853,7 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
         {id === "mortgage-recast" && result.additionalTables?.[0] && <RecastComparison table={result.additionalTables[0]} onDownload={() => download(result.additionalTables![0])}/>}
         {incomeTimeline?<CoastIncomeResults values={values} result={result} onDownload={download}/>:<ResultTrend key={mode.id + "-chart"} id={id} mode={mode.id} values={values} result={result} wide report/>}
         {prominentTables&&Boolean(result.additionalTables?.length)&&<section className="workspace-report" aria-label="Comparison and reconciliation tables"><ResultTables tables={result.additionalTables!} onDownload={download}/></section>}
-        <section id={id === "amortization" ? "amortization-schedule" : undefined} className="workspace-report workspace-report-details" aria-label="Calculation details">
+        <section id={scheduleId} className="workspace-report workspace-report-details" aria-label="Calculation details">
           {calculationDetails}
         </section>
       </>}
@@ -861,7 +865,9 @@ export default function CalculatorClient({ calc, initialResult, shortcuts = [], 
       {id === "mortgage" && shortcuts.length > 0 && <nav className="task-shortcuts" aria-label="Calculation shortcuts">{shortcuts.map(task=><button type="button" key={task.keyword} onClick={()=>openShortcut(task)}>{task.keyword}</button>)}</nav>}
       <section className="explanation">
         <h2>How to use this calculator</h2>
-        {id === "amortization" ? (
+        {id === "boat-loan" ? (
+          <p>Use Monthly Payment for a purchase quote. If you already know the amount you’ll borrow, enter it as the boat price and set the down payment, trade-in, sales tax and fees to zero. For a price estimate, enter only the amount you can spend on the loan each month in Boat Price. Select Calculate, then View monthly schedule to see principal, interest and balance or download a CSV.</p>
+        ) : id === "amortization" ? (
           <p>For an existing loan, use the unpaid principal and the number of years and months left. Leave extra payments at zero for a baseline. Select Calculate, then View monthly schedule. To compare plans, download the CSV before changing the extra payment amount or start month.</p>
         ) : <p>
           {mode.description} Enter amounts in the units shown, select the

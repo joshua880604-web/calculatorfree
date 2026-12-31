@@ -975,7 +975,7 @@ const boat = tool(
     fields: [
       num(
         id === "payment" ? "price" : "payment",
-        id === "payment" ? "Boat price" : "Monthly budget",
+        id === "payment" ? "Boat price" : "Monthly loan budget",
         id === "payment" ? 50000 : 700,
         "$",
       ),
@@ -988,7 +988,7 @@ const boat = tool(
       num("years", "Loan term", 10, "years", 0.01),
     ],
     description: "Calculate a boat loan payment or affordable purchase price.",
-    formula: "Financed balance = price − down − trade + financed tax and fees.",
+    formula: "Amount financed = boat price − down payment − trade-in value + any financed sales tax and fees.",
     calculate: (v) => {
       const finance = v.finance === "Yes",
         N = n(v, "years") * 12,
@@ -1011,6 +1011,7 @@ const boat = tool(
       const result = loanResult(p, r, N);
       result.metrics.unshift(
         money("Boat price", price),
+        money("Amount financed", p),
         money("Sales tax", tax),
         money(
           "Upfront cash",
@@ -1020,7 +1021,7 @@ const boat = tool(
       return result;
     },
   })),
-  "Estimate your monthly boat loan payment and total interest, or work backward from a loan payment budget to a boat price.",
+  "Enter the boat price, down payment and interest rate to estimate your monthly payment and total interest. Choose Boat Price to work backward from a monthly loan budget.",
 );
 const lease = tool(
   "lease",

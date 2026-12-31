@@ -1106,8 +1106,12 @@ for(const id of ['compound-interest','boat-loan','savings']as const){guides[id].
 guides['compound-interest'].questions.push({question:'Does daily compounding also make my contributions daily?',answer:'No. Contributions retain their monthly or annual schedule. Daily compounding changes the monthly equivalent of the entered nominal annual rate. Compare the same deposits and time horizon, and distinguish a fixed nominal-rate comparison from an equivalent-yield rate conversion.'},{question:'Does inflation reduce the nominal ending balance?',answer:'The inflation input changes the purchasing-power balance, not the nominal account balance or contributions. The comparison table shows both. Use Savings when a bank APY quote or increasing deposits is the input you need.'});
 guides.savings.questions.push({question:'What changes if my savings deadline is three years rather than five?',answer:'For a $20,000 target starting at $2,000, the earlier deadline requires larger monthly deposits under the same rate and timing. Use Required Monthly Deposit for a fixed deadline, or Time Needed for a fixed monthly budget; the comparison table lets you reproduce both.'});
 
-// Keep the detailed, anchored boat answers instead of repeating the same budget/term questions.
-guides['boat-loan'].questions=guides['boat-loan'].questions.filter(q=>!['Is a twenty-year term cheaper than ten years?','What boat price fits a $700 payment?'].includes(q.question));
+// Keep the original anchors on their comparison tables and the $50,000 worked example.
+guides['boat-loan'].questions = guides['boat-loan'].questions.filter(q =>
+ !['use-boat-tax-upfront', 'use-boat-loan-term', 'use-boat-price-budget', 'use-boat-monthly-payment'].includes(q.anchor ?? '') &&
+ !['Is a twenty-year term cheaper than ten years?', 'What boat price fits a $700 payment?', 'Does the boat payment include all ownership costs?'].includes(q.question)
+);
+guides['boat-loan'].checkedOn = '2026-12-31';
 guides['boat-loan'].questions.push({question:'How does increasing the boat down payment change cash and interest?',answer:'In the controlled $50,000 purchase example, increasing cash down from $10,000 to $20,000 reduces financed principal from $44,000 to $34,000. Upfront cash increases by $10,000. The payment and loan interest fall under the same assumed rate and term; that does not make the extra down payment free or replace an ownership budget.'});
 
 // Independent content checks; calculator engines and existing example inputs are unchanged.

@@ -43,6 +43,7 @@ test('The stable index points to the four child XML files, not the content pages
 test('Child XML preserves canonical URLs and leaves unknown update dates absent', async () => {
   const xml = await sitemapResponse('calculators', config).text();
   assert.match(xml, /<urlset xmlns=/);
+  assert.match(xml, /<url><loc>https:\/\/www.calculatorfree.io\/boat-loan-calculator<\/loc><lastmod>2026-12-31<\/lastmod><\/url>/);
   assert.match(xml, /<url><loc>https:\/\/www.calculatorfree.io\/amortization-calculator<\/loc><lastmod>2026-12-31<\/lastmod><\/url>/);
   assert.match(xml, /<url><loc>https:\/\/www.calculatorfree.io\/scientific-calculator<\/loc><\/url>/);
   assert.doesNotMatch(xml, /\.html<\/loc>|<priority>|<changefreq>/);

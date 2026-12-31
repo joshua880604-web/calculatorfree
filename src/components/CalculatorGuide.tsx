@@ -48,7 +48,8 @@ export default function CalculatorGuide({
   const leadIndex=compactReadingLeadExamples[calculator.id]??0;
   const examples=foldExamples&&leadIndex>0&&guide?.examples[leadIndex]
     ? [guide.examples[leadIndex],...guide.examples.filter((_,index)=>index!==leadIndex)] : guide?.examples;
-  const workedExamples=examples?.map((example)=><section className="worked-example" key={example.title}>
+  const workedExamples=examples?.map((example, index)=><section className="worked-example" key={example.title}
+    id={calculator.id === 'boat-loan' && index === 0 ? 'use-boat-monthly-payment' : undefined}>
     <h3>{example.title}</h3><p>{example.inputs}</p>
     <ol>{example.steps.map(step=><li key={step}>{step}</li>)}</ol>
     <p><strong>{example.answer}</strong></p>
@@ -85,7 +86,7 @@ export default function CalculatorGuide({
           {calculator.id === "discount" && <DiscountReference/>}
           {['barista-fire','coast-fire'].includes(calculator.id) && <p>Compare the income and withdrawal assumptions in our <SiteLink href="/guides/barista-fire-vs-coast-fire/">Barista FIRE vs. Coast FIRE guide</SiteLink>.</p>}
           {calculator.id === "house-affordability" && <HouseIncomeReference/>}
-          {["house-affordability","heloc","mortgage","401k","compound-interest","personal-loan","student-loan","business-loan","break-even","annuity","annuity-payout","pension","social-security","home-equity-loan","debt-consolidation","auto-loan","boat-loan","auto-lease","cash-back-or-low-interest","fha-loan","va-mortgage","savings","simple-interest","budget","rent","future-value","present-value"].includes(calculator.id) && (compact||sections.comparisons?<GuideDisclosure title={loanCostComparisonTitle(calculator.id)}><LoanCostReference id={calculator.id}/></GuideDisclosure>:<LoanCostReference id={calculator.id}/>)}
+          {["house-affordability","heloc","mortgage","401k","compound-interest","personal-loan","student-loan","business-loan","break-even","annuity","annuity-payout","pension","social-security","home-equity-loan","debt-consolidation","auto-loan","auto-lease","cash-back-or-low-interest","fha-loan","va-mortgage","savings","simple-interest","budget","rent","future-value","present-value"].includes(calculator.id) && (compact||sections.comparisons?<GuideDisclosure title={loanCostComparisonTitle(calculator.id)}><LoanCostReference id={calculator.id}/></GuideDisclosure>:<LoanCostReference id={calculator.id}/>)}
           {calculator.id==='heloc'&&<HelocCreditReference/>}
           {calculator.id==='pmi' && <PmiRateReference/>}{!hasRepaymentComparison(calculator.id)&&!hasFundFeesCdReference(calculator.id)&&!hasTaxPriceReference(calculator.id)&&<RemainingFinanceReference id={calculator.id}/>}<RepaymentComparison id={calculator.id}/><FundFeesCdReference id={calculator.id}/><RefinancePayoffRentBuyReference id={calculator.id}/><TaxPriceReference id={calculator.id}/><h2 id="worked-examples">Worked examples</h2>
           {foldExamples?<>{workedExamples?.[0]}{workedExamples&&workedExamples.length>1&&<GuideDisclosure title={'More worked examples ('+(workedExamples.length-1)+')'}>{workedExamples.slice(1)}</GuideDisclosure>}</>:workedExamples}

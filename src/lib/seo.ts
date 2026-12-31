@@ -36,7 +36,7 @@ const titles: Record<string, string> = {
 const descriptions: Record<string,string> = {
  amortization:'Build a monthly loan or mortgage amortization schedule. See principal, interest and balance, compare extra payments and download your schedule as a CSV.',
  'credit-card-minimum-payment':'Calculate your credit card minimum payment from your balance, APR and card terms. See 0% APR examples and compare minimum, extra and fixed payments.',
- 'boat-loan':'Estimate boat loan payments, total interest and an amortization schedule. Include down payment, trade-in and entered taxes or fees; rates are assumed.',
+ 'boat-loan':'Estimate your boat loan payment with taxes, fees and a down payment. Compare terms, check your balance after five years and download an amortization schedule.',
  'down-payment':'Calculate a home down payment plus entered closing costs. Or use available cash to solve for a home price or down-payment percentage.',
  'capital-gains-tax':'Use the Capital Gains Tax Calculator to estimate incremental 2025 or 2026 U.S. federal tax on a sale, including optional NIIT. See scope and exclusions.',
  'credit-utilization':'Use the Credit Utilization Calculator to compare overall and per-card ratios and estimate payments to chosen targets. No credit-score prediction.',
@@ -210,6 +210,11 @@ export function calculatorSchema(calc: Calculator, config = siteConfig()) {
       mainEntity: { "@id": url + "#calculator" },
       isPartOf: { "@type": "WebPage", url: absoluteURL(directoryPath, config) },
       hasPart: calc.directory ? undefined : [
+        ...(calc.id === "boat-loan" ? [
+          { "@type": "WebPageElement", "@id": url + "#boat-payment-example-heading", name: "How much is the monthly payment on a $30,000 boat?" },
+          { "@type": "WebPageElement", "@id": url + "#use-boat-loan-term", name: "What if I sell the boat after five years?" },
+          { "@type": "WebPageElement", "@id": url + "#use-boat-price-budget", name: "How much boat can I buy on $700 a month?" },
+        ] : []),
         ...(calc.id === "amortization" ? [
           { "@type": "WebPageElement", "@id": url + "#schedule-example-heading", name: "How to calculate mortgage amortization month by month" },
           { "@type": "WebPageElement", "@id": url + "#first-year-extra-payments", name: "What if I pay $100 extra each month instead of $1,200 at year-end?" },
@@ -504,3 +509,4 @@ recordWordingUpdate('/investment-fee-calculator.html','2026-12-04');
 
 recordWordingUpdate('/credit-card-minimum-payment-calculator.html','2026-12-31');
 recordWordingUpdate('/amortization-calculator.html','2026-12-31');
+recordWordingUpdate('/boat-loan-calculator.html','2026-12-31');
